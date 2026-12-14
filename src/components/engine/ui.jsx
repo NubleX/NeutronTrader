@@ -1,6 +1,6 @@
 // NeutronTrader - small shared pieces for the engine panels.
 
-export const selectStyle = { width: '100%', padding: '8px', background: 'var(--card-bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '4px' };
+export const selectStyle = { width: '100%', padding: '8px', background: 'var(--card-bg)', color: 'var(--text)', border: '1px solid var(--border)', borderRadius: '2px' };
 export const thStyle = { textAlign: 'left', padding: '6px 8px', color: 'var(--text-light)', fontWeight: 'normal', fontSize: '11px', borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap' };
 export const tdStyle = { padding: '5px 8px', borderBottom: '1px solid var(--border)', fontSize: '12px', whiteSpace: 'nowrap' };
 
@@ -41,12 +41,12 @@ export function Table({ columns, rows, empty = 'Nothing yet', maxHeight = 320, r
 }
 
 export function ErrorLine({ error }) {
-  return error ? <div style={{ color: '#f44336', fontSize: '12px', marginTop: '8px' }}>{error}</div> : null;
+  return error ? <div style={{ color: 'var(--red-lit)', fontSize: '12px', marginTop: '8px' }}>{error}</div> : null;
 }
 
-export function Badge({ children, color = '#888' }) {
+export function Badge({ children, color = 'var(--fg-2)' }) {
   return (
-    <span style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '3px', border: `1px solid ${color}`, color, marginLeft: '6px', whiteSpace: 'nowrap' }}>
+    <span style={{ fontSize: '10px', padding: '2px 6px', borderRadius: '2px', border: `1px solid ${color}`, color, marginLeft: '6px', whiteSpace: 'nowrap' }}>
       {children}
     </span>
   );

@@ -17,7 +17,7 @@ import { RpcError, RpcServer, type Emit } from './rpc.ts';
 import { ENGINE_RULES, taIndicators, taSignal } from './ta.ts';
 import { obj, oneOf, optNum, optStr, str } from './validate.ts';
 
-export const ENGINE_VERSION = '0.5.0-alpha.0';
+export const ENGINE_VERSION = '0.5.0';
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
 export interface EngineDeps {

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { carry, engineAvailable, fmtNum, fmtPct, fmtUsd, pnlColor, routes } from '../../services/engineService';
 import { Badge, Card, ErrorLine, SubTabs, Table, selectStyle } from './ui';
 
-const RISK_COLORS = { low: '#4caf50', medium: '#ffb300', high: '#ff7043', block: '#f44336' };
+const RISK_COLORS = { low: '#6f9a64', medium: 'var(--gold-lit)', high: '#a8603f', block: 'var(--red-lit)' };
 
 function RoutesView() {
   const [chains, setChains] = useState([]);
@@ -57,11 +57,11 @@ function RoutesView() {
         <ErrorLine error={error} />
       </Card>
       {answer && (
-        <Card title={`${answer.from} to ${answer.to}, $${answer.sizeUsd}`} right={<span style={{ fontSize: '11px', color: '#888' }}>{answer.hacksKnown} incidents known</span>}>
+        <Card title={`${answer.from} to ${answer.to}, $${answer.sizeUsd}`} right={<span style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{answer.hacksKnown} incidents known</span>}>
           <Table
             rowKey={(q) => `${q.source}:${q.tool}`}
             columns={[
-              { key: 'source', label: 'Source', render: (q) => <span>{q.source}{mark(q).map((m) => <Badge key={m} color={m === 'safe' ? '#4caf50' : '#64b5f6'}>{m}</Badge>)}</span> },
+              { key: 'source', label: 'Source', render: (q) => <span>{q.source}{mark(q).map((m) => <Badge key={m} color={m === 'safe' ? '#6f9a64' : 'var(--gold)'}>{m}</Badge>)}</span> },
               { key: 'tool', label: 'Bridge', render: (q) => q.tool || '-' },
               { key: 'outUsd', label: 'Receive', render: (q) => fmtNum(q.outUsd) },
               { key: 'costBps', label: 'Cost', render: (q) => `${fmtNum(q.costBps, 1)} bps` },
@@ -73,7 +73,7 @@ function RoutesView() {
             empty="No source returned a quote"
           />
           {answer.misses.length > 0 && (
-            <div style={{ fontSize: '11px', color: '#888', marginTop: '8px' }}>
+            <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginTop: '8px' }}>
               No quote: {answer.misses.map((m) => `${m.source} (${m.reason})`).join(', ')}
             </div>
           )}
@@ -151,7 +151,7 @@ function CarryView() {
               ['Max drawdown', fmtUsd(r.maxDrawdownUsd)],
               ['Daily t-stat', fmtNum(r.dailyT)],
             ].map(([k, v]) => (
-              <div key={k}><div style={{ color: '#888', fontSize: '11px' }}>{k}</div><div style={{ fontWeight: 'bold' }}>{v}</div></div>
+              <div key={k}><div style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{k}</div><div style={{ fontWeight: 'bold' }}>{v}</div></div>
             ))}
           </div>
           <div style={{ fontSize: '11px', color: 'var(--text-light)', marginTop: '8px' }}>

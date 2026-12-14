@@ -7,7 +7,7 @@ import { useEngineEvents, useEngineStatus } from '../../hooks/useEngine';
 import { Badge, Card, ErrorLine, SubTabs, Table } from './ui';
 
 const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
-const STATE_COLORS = { trading: '#4caf50', warming: '#ffb300', stopped: '#888', blocked: '#f44336' };
+const STATE_COLORS = { trading: '#6f9a64', warming: 'var(--gold-lit)', stopped: 'var(--fg-2)', blocked: 'var(--red-lit)' };
 
 function NotInstalled({ status }) {
   return (
@@ -15,7 +15,7 @@ function NotInstalled({ status }) {
       <div style={{ fontSize: '13px', color: 'var(--text)', lineHeight: 1.6 }}>
         The Solana launch engine and minter census are an optional module.
         Install it under More &gt; Exchanges &gt; Engine.
-        {status?.state === 'error' && <div style={{ color: '#f44336', marginTop: '6px' }}>Last attempt: {status.reason}</div>}
+        {status?.state === 'error' && <div style={{ color: 'var(--red-lit)', marginTop: '6px' }}>Last attempt: {status.reason}</div>}
       </div>
     </Card>
   );
@@ -67,13 +67,13 @@ function LaunchesView({ status }) {
   return (
     <>
       <Card
-        title={<span>{eng?.label || status.name}<Badge color={STATE_COLORS[eng?.state] || '#888'}>{eng?.state || '-'}</Badge><Badge color="#ffb300">PAPER</Badge></span>}
+        title={<span>{eng?.label || status.name}<Badge color={STATE_COLORS[eng?.state] || 'var(--fg-2)'}>{eng?.state || '-'}</Badge><Badge color="#c4a052">PAPER</Badge></span>}
         right={<button className="primary-btn" onClick={toggle}>{eng?.state === 'stopped' ? 'Switch on' : 'Switch off'}</button>}
       >
         <div style={{ fontSize: '12px', color: 'var(--text-light)', marginBottom: '8px' }}>{eng?.reason}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
           {(eng?.checks || []).map((c) => (
-            <span key={c.id} title={c.detail || ''} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '3px', border: `1px solid ${c.status === 'up' ? '#4caf50' : c.required ? '#f44336' : '#666'}`, color: c.status === 'up' ? '#4caf50' : c.required ? '#f44336' : '#888' }}>
+            <span key={c.id} title={c.detail || ''} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '2px', border: `1px solid ${c.status === 'up' ? '#6f9a64' : c.required ? 'var(--red-lit)' : 'rgba(168, 130, 58, 0.2)'}`, color: c.status === 'up' ? '#6f9a64' : c.required ? 'var(--red-lit)' : 'var(--fg-2)' }}>
               {c.name}{c.detail ? ` ${c.detail}` : ''}
             </span>
           ))}
@@ -111,7 +111,7 @@ function LaunchesView({ status }) {
             { key: 'mint', label: 'Mint', render: (r) => short(r.mint) },
             { key: 'quote', label: 'Quote' },
             { key: 'kind', label: 'Class' },
-            { key: 'decision', label: 'Decision', render: (r) => <span title={r.why}>{r.decision}</span>, style: (r) => ({ color: r.tone === 'bought' ? '#4caf50' : r.tone === 'danger' ? '#f44336' : r.tone === 'reading' ? '#ffb300' : 'var(--text-light)' }) },
+            { key: 'decision', label: 'Decision', render: (r) => <span title={r.why}>{r.decision}</span>, style: (r) => ({ color: r.tone === 'bought' ? '#6f9a64' : r.tone === 'danger' ? 'var(--red-lit)' : r.tone === 'reading' ? 'var(--gold-lit)' : 'var(--text-light)' }) },
             { key: 'why', label: 'Why', render: (r) => <span title={r.why}>{r.why.slice(0, 70)}</span> },
           ]}
           rows={snap?.reads?.rows}
@@ -160,7 +160,7 @@ function WalletIntelView({ status }) {
 
   return (
     <Card title={`Minter census (${snap?.minters?.length || 0} ranked, ${snap?.known ?? 0} tagged wallets)`} right={<button className="clear-button" onClick={load}>Refresh</button>}>
-      {snap?.summary && <div style={{ fontSize: '11px', color: '#888', marginBottom: '8px' }}>{snap.summary}</div>}
+      {snap?.summary && <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginBottom: '8px' }}>{snap.summary}</div>}
       <Table
         maxHeight={520}
         rowKey={(r) => r.address}
@@ -267,7 +267,7 @@ function MarketView() {
             { key: 'liquidityUsd', label: 'Liquidity', render: (r) => fmtUsd(r.liquidityUsd) },
             { key: 'chg', label: '5m', render: (r) => fmtPct(r.priceChange5m, 1), style: (r) => ({ color: pnlColor(r.priceChange5m) }) },
             { key: 'fdv', label: 'FDV', render: (r) => fmtUsd(r.fdv) },
-            { key: 'score', label: 'Momentum', render: (r) => `${fmtNum(r.scored?.score, 0)} ${r.scored?.signal || ''}`, style: (r) => ({ color: r.scored?.signal === 'BUY' ? '#4caf50' : r.scored?.signal === 'SELL' ? '#f44336' : 'var(--text-light)' }) },
+            { key: 'score', label: 'Momentum', render: (r) => `${fmtNum(r.scored?.score, 0)} ${r.scored?.signal || ''}`, style: (r) => ({ color: r.scored?.signal === 'BUY' ? '#6f9a64' : r.scored?.signal === 'SELL' ? 'var(--red-lit)' : 'var(--text-light)' }) },
             { key: 'go', label: '', render: (r) => <button className="clear-button" onClick={() => lookup(r.tokenMint)}>Detail</button> },
           ]}
           rows={rows}

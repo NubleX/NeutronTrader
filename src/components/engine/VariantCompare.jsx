@@ -27,7 +27,7 @@ export function ExitVariantPicker({ value, onChange }) {
 }
 
 export function VariantResults({ replay }) {
-  if (replay.error) return <Card title="Exit policies"><div style={{ color: '#f44336', fontSize: '12px' }}>{replay.error}</div></Card>;
+  if (replay.error) return <Card title="Exit policies"><div style={{ color: 'var(--red-lit)', fontSize: '12px' }}>{replay.error}</div></Card>;
   const rows = replay.variants.map((v) => ({
     variant: v.variant,
     label: v.label,
@@ -39,7 +39,7 @@ export function VariantResults({ replay }) {
     equity: v.stats.equity,
   }));
   return (
-    <Card title="Exit policies on the same signals" right={<span style={{ fontSize: '11px', color: '#888' }}>{replay.note}</span>}>
+    <Card title="Exit policies on the same signals" right={<span style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{replay.note}</span>}>
       <Table
         rowKey={(r) => r.variant}
         columns={[

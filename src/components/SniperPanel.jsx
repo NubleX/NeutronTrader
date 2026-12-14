@@ -27,15 +27,15 @@ function ListingAlert({ alert }) {
   return (
     <div style={{
       display: 'flex', gap: '12px', alignItems: 'center',
-      padding: '8px 12px', background: '#1a2a1a', borderRadius: '6px',
-      border: '1px solid #2a4a2a', marginBottom: '8px', fontSize: '13px'
+      padding: '8px 12px', background: 'rgba(111, 154, 100, 0.12)', borderRadius: '2px',
+      border: '1px solid rgba(111, 154, 100, 0.3)', marginBottom: '8px', fontSize: '13px'
     }}>
-      <span style={{ fontWeight: 'bold', color: '#4caf50', width: '100px' }}>{alert.symbol}</span>
-      <span style={{ color: '#aaa', width: '80px' }}>{alert.exchange}</span>
-      <span style={{ color: '#888', width: '100px' }}>{alert.source}</span>
-      <span style={{ color: '#888', fontSize: '11px' }}>{age < 60 ? `${age}s ago` : `${Math.round(age/60)}m ago`}</span>
+      <span style={{ fontWeight: 'bold', color: '#6f9a64', width: '100px' }}>{alert.symbol}</span>
+      <span style={{ color: 'var(--fg-2)', width: '80px' }}>{alert.exchange}</span>
+      <span style={{ color: 'var(--fg-2)', width: '100px' }}>{alert.source}</span>
+      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{age < 60 ? `${age}s ago` : `${Math.round(age/60)}m ago`}</span>
       {alert.title && (
-        <span style={{ color: '#aaa', fontSize: '11px', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ color: 'var(--fg-2)', fontSize: '11px', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {alert.title}
         </span>
       )}
@@ -50,18 +50,18 @@ function SnipeRow({ entry }) {
     <div style={{
       display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr',
       gap: '8px', fontSize: '13px', padding: '6px 0',
-      borderBottom: '1px solid #2a2a2a', alignItems: 'center'
+      borderBottom: '1px solid rgba(168, 130, 58, 0.2)', alignItems: 'center'
     }}>
       <span style={{ fontWeight: 'bold' }}>{entry.symbol}</span>
-      <span style={{ color: '#aaa' }}>{entry.exchange}</span>
+      <span style={{ color: 'var(--fg-2)' }}>{entry.exchange}</span>
       <span>${fmt(entry.entryPrice || 0)}</span>
-      <span style={{ color: isPending ? '#ff9800' : (pnl >= 0 ? '#4caf50' : '#f44336') }}>
+      <span style={{ color: isPending ? 'var(--gold-lit)' : (pnl >= 0 ? '#6f9a64' : 'var(--red-lit)') }}>
         {entry.dryRun ? 'DRY RUN' : isPending ? 'OPEN' : `${pnl >= 0 ? '+' : ''}${fmt(pnl)} USDT`}
       </span>
-      <span style={{ color: '#888', fontSize: '11px' }}>
+      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
         {entry.source || '—'}
       </span>
-      <span style={{ color: '#888', fontSize: '11px' }}>
+      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
         {entry.executedAt ? new Date(entry.executedAt).toLocaleTimeString() : '—'}
       </span>
     </div>
@@ -143,11 +143,11 @@ export default function SniperPanel() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h2 style={{ margin: 0 }}>Listing Sniper</h2>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '12px', color: '#888' }}>Detector:</span>
+          <span style={{ fontSize: '12px', color: 'var(--fg-2)' }}>Detector:</span>
           <span style={{
-            padding: '3px 10px', borderRadius: '4px', fontSize: '12px',
-            background: detecting ? '#1a4a1a' : '#2a2a2a',
-            color: detecting ? '#4caf50' : '#888'
+            padding: '3px 10px', borderRadius: '2px', fontSize: '12px',
+            background: detecting ? 'rgba(111, 154, 100, 0.14)' : 'var(--walnut)',
+            color: detecting ? '#6f9a64' : 'var(--fg-2)'
           }}>
             {detecting ? 'ON' : 'OFF'}
           </span>
@@ -156,17 +156,17 @@ export default function SniperPanel() {
             : <button onClick={handleStartDetector} className="primary-btn" style={{ fontSize: '12px', padding: '4px 10px' }}>Start Detector</button>
           }
 
-          <span style={{ fontSize: '12px', color: '#888', marginLeft: '8px' }}>Auto-Sniper:</span>
+          <span style={{ fontSize: '12px', color: 'var(--fg-2)', marginLeft: '8px' }}>Auto-Sniper:</span>
           <span style={{
-            padding: '3px 10px', borderRadius: '4px', fontSize: '12px',
-            background: running ? '#4a1a1a' : '#2a2a2a',
-            color: running ? '#f44336' : '#888'
+            padding: '3px 10px', borderRadius: '2px', fontSize: '12px',
+            background: running ? 'rgba(150, 35, 35, 0.22)' : 'var(--walnut)',
+            color: running ? 'var(--red-lit)' : 'var(--fg-2)'
           }}>
             {running ? 'ARMED' : 'OFF'}
           </span>
           {running
-            ? <button onClick={handleStopSniper} style={{ background: '#f44336', color: '#fff', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}>Disarm</button>
-            : <button onClick={handleStartSniper} style={{ background: '#ff9800', color: '#000', border: 'none', padding: '4px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '12px' }}>Arm Sniper</button>
+            ? <button onClick={handleStopSniper} style={{ background: 'var(--red)', color: 'var(--cream)', border: 'none', padding: '4px 10px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px' }}>Disarm</button>
+            : <button onClick={handleStartSniper} style={{ background: 'var(--bark)', color: 'var(--cream)', border: 'none', padding: '4px 10px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px' }}>Arm Sniper</button>
           }
         </div>
       </div>
@@ -176,12 +176,12 @@ export default function SniperPanel() {
         {[
           { label: 'Total Snipes', value: stats.total },
           { label: 'Win Rate', value: stats.total ? `${winRate}%` : '—' },
-          { label: 'Total P&L', value: `${stats.totalPnl >= 0 ? '+' : ''}${fmt(stats.totalPnl)} USDT`, color: stats.totalPnl >= 0 ? '#4caf50' : '#f44336' },
+          { label: 'Total P&L', value: `${stats.totalPnl >= 0 ? '+' : ''}${fmt(stats.totalPnl)} USDT`, color: stats.totalPnl >= 0 ? '#6f9a64' : 'var(--red-lit)' },
           { label: 'Listings Detected', value: alerts.length },
         ].map(({ label, value, color }) => (
           <div key={label} className="card" style={{ padding: '12px' }}>
-            <div style={{ fontSize: '11px', color: '#888', marginBottom: '4px' }}>{label}</div>
-            <div style={{ fontSize: '20px', fontWeight: 'bold', color: color || '#fff' }}>{value}</div>
+            <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginBottom: '4px' }}>{label}</div>
+            <div style={{ fontSize: '20px', fontWeight: 'bold', color: color || 'var(--cream)' }}>{value}</div>
           </div>
         ))}
       </div>
@@ -191,13 +191,13 @@ export default function SniperPanel() {
         {['alerts', 'history', 'config'].map(t => (
           <button key={t} onClick={() => setTab(t)} style={{
             padding: '8px 16px', border: 'none', cursor: 'pointer',
-            background: tab === t ? '#1a3a5a' : '#1a1a1a',
-            color: tab === t ? '#2196f3' : '#888',
-            borderBottom: tab === t ? '2px solid #2196f3' : '2px solid transparent'
+            background: tab === t ? 'var(--walnut)' : 'var(--obsidian)',
+            color: tab === t ? 'var(--gold)' : 'var(--fg-2)',
+            borderBottom: tab === t ? '2px solid var(--gold)' : '2px solid transparent'
           }}>
             {t.charAt(0).toUpperCase() + t.slice(1)}
             {t === 'alerts' && alerts.length > 0 && (
-              <span style={{ marginLeft: '6px', background: '#4caf50', color: '#000', borderRadius: '10px', padding: '1px 6px', fontSize: '11px' }}>
+              <span style={{ marginLeft: '6px', background: '#2c3a26', color: 'var(--cream)', borderRadius: '2px', padding: '1px 6px', fontSize: '11px' }}>
                 {alerts.length}
               </span>
             )}
@@ -207,11 +207,11 @@ export default function SniperPanel() {
 
       {tab === 'alerts' && (
         <div className="card">
-          <div style={{ fontSize: '12px', color: '#888', marginBottom: '12px' }}>
+          <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginBottom: '12px' }}>
             Live listing alerts from exchange APIs, announcement scrapers, and webhooks (localhost:7890)
           </div>
           {alerts.length === 0 ? (
-            <div style={{ color: '#555', padding: '20px 0', textAlign: 'center' }}>
+            <div style={{ color: 'var(--fg-2)', padding: '20px 0', textAlign: 'center' }}>
               {detecting ? 'Watching for new listings...' : 'Start the detector to watch for listings'}
             </div>
           ) : (
@@ -226,13 +226,13 @@ export default function SniperPanel() {
         <div className="card">
           <div style={{
             display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr',
-            gap: '8px', fontSize: '11px', color: '#888', padding: '4px 0',
-            borderBottom: '1px solid #333', marginBottom: '4px'
+            gap: '8px', fontSize: '11px', color: 'var(--fg-2)', padding: '4px 0',
+            borderBottom: '1px solid rgba(168, 130, 58, 0.2)', marginBottom: '4px'
           }}>
             <span>SYMBOL</span><span>EXCHANGE</span><span>ENTRY</span><span>P&L</span><span>SOURCE</span><span>TIME</span>
           </div>
           {history.length === 0 ? (
-            <div style={{ color: '#555', padding: '20px 0', textAlign: 'center' }}>No snipes executed yet</div>
+            <div style={{ color: 'var(--fg-2)', padding: '20px 0', textAlign: 'center' }}>No snipes executed yet</div>
           ) : (
             history.map((e, i) => <SnipeRow key={i} entry={e} />)
           )}

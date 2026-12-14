@@ -1,6 +1,6 @@
 .live-pairs-selector {
     background: var(--card-bg);
-    border-radius: 12px;
+    border-radius: 2px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     margin-bottom: 2rem;
@@ -12,7 +12,7 @@
     align-items: center;
     padding: 1.5rem;
     border-bottom: 1px solid var(--border);
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    background: linear-gradient(135deg, var(--mahogany) 0%, var(--mahogany) 100%);
 }
 
 .header-title h3 {
@@ -41,7 +41,7 @@
 .refresh-btn {
     background: none;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 0.5rem;
     cursor: pointer;
     font-size: 1rem;
@@ -76,7 +76,7 @@
 .pairs-filters {
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--border);
-    background: #fafbfc;
+    background: var(--mahogany);
 }
 
 .search-box {
@@ -87,7 +87,7 @@
     width: 100%;
     padding: 0.75rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 2px;
     font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -95,7 +95,7 @@
 .search-input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(41, 98, 255, 0.1);
+    box-shadow: 0 0 0 3px rgba(168, 130, 58, 0.1);
 }
 
 .filter-controls {
@@ -109,7 +109,7 @@
 .risk-select {
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: white;
     font-size: 0.875rem;
     cursor: pointer;
@@ -131,7 +131,7 @@
 
 .pair-card {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 2px;
     margin-bottom: 0.5rem;
     padding: 1rem;
     background: white;
@@ -142,14 +142,14 @@
 
 .pair-card:hover:not(.disabled) {
     border-color: var(--primary);
-    box-shadow: 0 2px 8px rgba(41, 98, 255, 0.15);
+    box-shadow: 0 2px 8px rgba(168, 130, 58, 0.15);
     transform: translateY(-1px);
 }
 
 .pair-card.selected {
     border-color: var(--primary);
-    background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
-    box-shadow: 0 2px 12px rgba(41, 98, 255, 0.2);
+    background: linear-gradient(135deg, var(--mahogany) 0%, var(--mahogany) 100%);
+    box-shadow: 0 2px 12px rgba(168, 130, 58, 0.2);
 }
 
 .pair-card.disabled {
@@ -191,7 +191,7 @@
 .category-badge,
 .risk-badge {
     padding: 0.25rem 0.5rem;
-    border-radius: 12px;
+    border-radius: 2px;
     font-size: 0.75rem;
     font-weight: 500;
     color: white;
@@ -221,8 +221,8 @@
     font-size: 0.875rem;
     font-weight: 500;
     padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.8);
+    border-radius: 2px;
+    background: rgba(21, 13, 6, 0.8);
 }
 
 .volume-info {
@@ -244,7 +244,7 @@
 .details-toggle {
     background: none;
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 2px;
     padding: 0.25rem 0.5rem;
     cursor: pointer;
     font-size: 0.75rem;
@@ -290,8 +290,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.5rem;
-    background: #f8f9fa;
-    border-radius: 4px;
+    background: var(--mahogany);
+    border-radius: 2px;
 }
 
 .detail-item .label {
@@ -304,7 +304,7 @@
     font-size: 0.875rem;
     color: var(--text);
     font-weight: 500;
-    font-family: monospace;
+    font-family: var(--mono);
 }
 
 .volatility-indicator {
@@ -312,8 +312,8 @@
     align-items: center;
     gap: 1rem;
     padding: 0.75rem;
-    background: #f8f9fa;
-    border-radius: 6px;
+    background: var(--mahogany);
+    border-radius: 2px;
 }
 
 .volatility-indicator .label {
@@ -326,8 +326,8 @@
 .volatility-bar {
     flex: 1;
     height: 6px;
-    background: #e0e0e0;
-    border-radius: 3px;
+    background: var(--bark);
+    border-radius: 2px;
     overflow: hidden;
     position: relative;
 }
@@ -335,7 +335,7 @@
 .volatility-fill {
     height: 100%;
     transition: width 0.3s ease;
-    border-radius: 3px;
+    border-radius: 2px;
 }
 
 .volatility-text {
@@ -350,7 +350,7 @@
 .pairs-footer {
     padding: 1rem 1.5rem;
     border-top: 1px solid var(--border);
-    background: #fafbfc;
+    background: var(--mahogany);
     text-align: center;
 }
 
@@ -386,7 +386,7 @@
 .loading-spinner .spinner {
     width: 40px;
     height: 40px;
-    border: 3px solid #f3f3f3;
+    border: 3px solid rgba(168, 130, 58, 0.2);
     border-top: 3px solid var(--primary);
     border-radius: 50%;
     animation: spin 1s linear infinite;
@@ -425,7 +425,7 @@
     background: var(--primary);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 2px;
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 500;
@@ -485,38 +485,38 @@
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
     .pairs-header {
-        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        background: linear-gradient(135deg, var(--walnut) 0%, var(--walnut) 100%);
     }
 
     .pairs-filters {
-        background: #2c3e50;
+        background: var(--walnut);
     }
 
     .pairs-footer {
-        background: #2c3e50;
+        background: var(--walnut);
     }
 
     .pair-card {
-        background: #34495e;
-        border-color: #4a5f7a;
+        background: var(--walnut);
+        border-color: rgba(168, 130, 58, 0.2);
     }
 
     .pair-card.selected {
-        background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+        background: linear-gradient(135deg, var(--bronze) 0%, var(--bronze) 100%);
     }
 
     .search-input,
     .sort-select,
     .category-select,
     .risk-select {
-        background: #34495e;
+        background: var(--walnut);
         color: white;
-        border-color: #4a5f7a;
+        border-color: rgba(168, 130, 58, 0.2);
     }
 
     .detail-item,
     .volatility-indicator {
-        background: #2c3e50;
+        background: var(--walnut);
     }
 }
 

@@ -95,16 +95,16 @@ export default function StrategyComposer() {
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto' }}>
       <h2 style={{ marginBottom: '8px' }}>Strategy Composer</h2>
-      <p style={{ color: '#888', fontSize: '13px', marginBottom: '20px' }}>
+      <p style={{ color: 'var(--fg-2)', fontSize: '13px', marginBottom: '20px' }}>
         Combine indicators with guardrails. Invalid configs cannot be saved for live trading.
       </p>
 
       {validationErrors.length > 0 && (
-        <div className="card" style={{ padding: '12px', marginBottom: '16px', border: '1px solid #4a1a1a' }}>
-          <div style={{ color: '#f44336', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>
+        <div className="card" style={{ padding: '12px', marginBottom: '16px', border: '1px solid var(--gold)' }}>
+          <div style={{ color: 'var(--red-lit)', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>
             Validation errors — fix before saving:
           </div>
-          <ul style={{ margin: 0, paddingLeft: '18px', color: '#ff8a80', fontSize: '12px' }}>
+          <ul style={{ margin: 0, paddingLeft: '18px', color: 'var(--red-lit)', fontSize: '12px' }}>
             {validationErrors.map((err, i) => <li key={i} style={{ marginBottom: '4px' }}>{err}</li>)}
           </ul>
         </div>
@@ -123,7 +123,7 @@ export default function StrategyComposer() {
               <HelpIcon text={STRATEGY_HELP.combineMode} />
             </label>
             <select value={combineMode} onChange={e => setCombineMode(e.target.value)}
-              style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
               <option value="AND">AND — all must agree</option>
               <option value="OR">OR — any triggers</option>
               <option value="MAJORITY">MAJORITY — weighted vote</option>
@@ -133,14 +133,14 @@ export default function StrategyComposer() {
           {rules.map((rule, idx) => {
             const def = STRATEGY_OPTIONS.find(s => s.id === rule.strategy);
             return (
-              <div key={idx} style={{ border: '1px solid #333', borderRadius: '6px', padding: '12px', marginBottom: '12px' }}>
+              <div key={idx} style={{ border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px', padding: '12px', marginBottom: '12px' }}>
                 <div className="form-group">
                   <label style={{ display: 'flex', alignItems: 'center' }}>
                     Strategy {idx + 1}
                     <HelpIcon text={STRATEGY_HELP_MAP[rule.strategy] || 'Technical indicator rule'} />
                   </label>
                   <select value={rule.strategy} onChange={e => updateRule(idx, 'strategy', e.target.value)}
-                    style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+                    style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
                     {STRATEGY_OPTIONS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
                   </select>
                 </div>
@@ -163,7 +163,7 @@ export default function StrategyComposer() {
                 )}
                 {rules.length > 1 && (
                   <button onClick={() => setRules(prev => prev.filter((_, i) => i !== idx))}
-                    style={{ fontSize: '12px', color: '#f44336', background: 'none', border: 'none', cursor: 'pointer' }}>
+                    style={{ fontSize: '12px', color: 'var(--red-lit)', background: 'none', border: 'none', cursor: 'pointer' }}>
                     Remove
                   </button>
                 )}
@@ -196,24 +196,24 @@ export default function StrategyComposer() {
           <button className="primary-btn" onClick={handleSave} disabled={!canSave} style={{ opacity: canSave ? 1 : 0.5 }}>
             Save Config
           </button>
-          {message && <div style={{ marginTop: '8px', fontSize: '13px', color: validationErrors.length ? '#f44336' : '#4caf50' }}>{message}</div>}
+          {message && <div style={{ marginTop: '8px', fontSize: '13px', color: validationErrors.length ? 'var(--red-lit)' : '#6f9a64' }}>{message}</div>}
         </div>
 
         <div>
           <div className="card" style={{ padding: '16px', marginBottom: '16px' }}>
             <h3 style={{ fontSize: '14px', marginBottom: '12px' }}>Saved Configs</h3>
             {configs.length === 0 ? (
-              <div style={{ color: '#555' }}>No saved configs yet</div>
+              <div style={{ color: 'var(--fg-2)' }}>No saved configs yet</div>
             ) : (
               configs.map(c => (
-                <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #2a2a2a' }}>
+                <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid rgba(168, 130, 58, 0.2)' }}>
                   <div>
                     <div style={{ fontWeight: 'bold' }}>{c.name}</div>
-                    <div style={{ fontSize: '11px', color: '#888' }}>{c.combineMode} — {c.rules.length} rules</div>
+                    <div style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{c.combineMode} — {c.rules.length} rules</div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <button onClick={() => loadConfig(c)} style={{ fontSize: '12px', cursor: 'pointer' }}>Load</button>
-                    <button onClick={() => handleDelete(c.name)} style={{ fontSize: '12px', color: '#f44336', cursor: 'pointer' }}>Delete</button>
+                    <button onClick={() => handleDelete(c.name)} style={{ fontSize: '12px', color: 'var(--red-lit)', cursor: 'pointer' }}>Delete</button>
                   </div>
                 </div>
               ))

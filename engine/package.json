@@ -1,6 +1,6 @@
 {
   "name": "neutron-engine",
-  "version": "0.5.0-alpha.0",
+  "version": "0.5.0",
   "description": "NeutronTrader engine sidecar: paper broker, TA, Solana market data, routes and carry (Bun, stdio RPC)",
   "private": true,
   "type": "module",

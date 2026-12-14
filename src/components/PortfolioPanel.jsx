@@ -5,7 +5,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 import { getPortfolioSnapshot, getBscBalances } from '../services/portfolioService';
 import WalletButton from './WalletButton';
 
-const COLORS = ['#2196f3', '#4caf50', '#ff9800', '#f44336', '#9c27b0', '#00bcd4'];
+const COLORS = ['#a8823a', '#6f9a64', '#4b9a92', '#6f87a6', '#9479c9', '#a8603f'];
 
 function fmt(n, d = 2) {
   if (n == null || isNaN(n)) return '—';
@@ -112,18 +112,18 @@ export default function PortfolioPanel() {
       </div>
 
       {error && !walletAddress && (
-        <div className="card" style={{ padding: '12px', color: '#ff9800', marginBottom: '16px' }}>
+        <div className="card" style={{ padding: '12px', color: 'var(--gold-lit)', marginBottom: '16px' }}>
           {error}
         </div>
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
         <div className="card" style={{ padding: '16px' }}>
-          <div style={{ fontSize: '11px', color: '#888', marginBottom: '4px' }}>TOTAL VALUE (USDT)</div>
-          <div style={{ fontSize: '28px', fontWeight: 'bold', color: '#4caf50' }}>
+          <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginBottom: '4px' }}>TOTAL VALUE (USDT)</div>
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: '#6f9a64' }}>
             ${fmt(totalUSDT)}
           </div>
-          <div style={{ fontSize: '11px', color: '#666', marginTop: '8px' }}>
+          <div style={{ fontSize: '11px', color: 'var(--fg-3)', marginTop: '8px' }}>
             CEX: {(snapshot?.exchanges || []).join(', ') || 'none'}
             {walletAddress && <span> · BSC: {walletAddress.slice(0, 8)}...</span>}
           </div>
@@ -142,7 +142,7 @@ export default function PortfolioPanel() {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div style={{ color: '#555', textAlign: 'center', paddingTop: '60px' }}>No asset data</div>
+            <div style={{ color: 'var(--fg-2)', textAlign: 'center', paddingTop: '60px' }}>No asset data</div>
           )}
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function PortfolioPanel() {
       {bscData && (
         <div className="card" style={{ padding: '16px', marginBottom: '16px' }}>
           <h3 style={{ fontSize: '14px', marginBottom: '8px' }}>BSC Wallet</h3>
-          <div style={{ fontSize: '12px', color: '#888', marginBottom: '8px' }}>
+          <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginBottom: '8px' }}>
             BNB: {fmt(bscData.bnb, 6)} · Tokens: {bscData.tokens?.length || 0}
           </div>
         </div>
@@ -159,24 +159,24 @@ export default function PortfolioPanel() {
       <div className="card">
         <div style={{
           display: 'grid', gridTemplateColumns: '80px 1fr 1fr 1fr',
-          gap: '8px', fontSize: '11px', color: '#888', padding: '4px 0',
-          borderBottom: '1px solid #333', marginBottom: '4px'
+          gap: '8px', fontSize: '11px', color: 'var(--fg-2)', padding: '4px 0',
+          borderBottom: '1px solid rgba(168, 130, 58, 0.2)', marginBottom: '4px'
         }}>
           <span>ASSET</span><span>FREE</span><span>LOCKED</span><span>USDT VALUE</span>
         </div>
         {allAssets.length === 0 ? (
-          <div style={{ color: '#555', padding: '20px 0', textAlign: 'center' }}>No balances found</div>
+          <div style={{ color: 'var(--fg-2)', padding: '20px 0', textAlign: 'center' }}>No balances found</div>
         ) : (
           allAssets.map(a => (
             <div key={a.asset} style={{
               display: 'grid', gridTemplateColumns: '80px 1fr 1fr 1fr',
               gap: '8px', fontSize: '13px', padding: '8px 0',
-              borderBottom: '1px solid #2a2a2a'
+              borderBottom: '1px solid rgba(168, 130, 58, 0.2)'
             }}>
               <span style={{ fontWeight: 'bold' }}>{a.asset}</span>
               <span>{fmt(a.free, 6)}</span>
               <span>{fmt(a.locked, 6)}</span>
-              <span style={{ color: '#4caf50' }}>${fmt(a.usdtValue)}</span>
+              <span style={{ color: '#6f9a64' }}>${fmt(a.usdtValue)}</span>
             </div>
           ))
         )}

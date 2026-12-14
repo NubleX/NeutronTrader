@@ -1,19 +1,19 @@
 /* src/styles/App.css */
 :root {
-  --primary: #2962ff;
-  --primary-light: #5b9eff;
-  --primary-dark: #0039cb;
-  --secondary: #ff6d00;
-  --secondary-light: #ff9e40;
-  --secondary-dark: #c43c00;
-  --background: #f5f7fa;
-  --card-bg: #ffffff;
-  --text: #333333;
-  --text-light: #757575;
-  --success: #00c853;
-  --warning: #ffab00;
-  --error: #d50000;
-  --border: #e0e0e0;
+  --primary: var(--gold);
+  --primary-light: var(--gold);
+  --primary-dark: var(--gold);
+  --secondary: var(--gold-lit);
+  --secondary-light: var(--gold-lit);
+  --secondary-dark: var(--gold-lit);
+  --background: var(--mahogany);
+  --card-bg: var(--mahogany);
+  --text: var(--cream);
+  --text-light: var(--fg-2);
+  --success: #6f9a64;
+  --warning: var(--gold-lit);
+  --error: var(--red-lit);
+  --border: rgba(168, 130, 58, 0.2);
   --header-height: 60px;
 }
 
@@ -75,7 +75,7 @@ nav {
   min-width: 190px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 2px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
@@ -142,7 +142,7 @@ main {
 /* Card Styles */
 .card {
   background-color: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   padding: 1.5rem;
   margin-bottom: 2rem;
@@ -154,7 +154,7 @@ main {
   margin: 2rem auto;
   background-color: var(--card-bg);
   padding: 2rem;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
@@ -184,7 +184,7 @@ label {
 input, select {
   padding: 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 1rem;
   transition: border-color 0.3s;
 }
@@ -192,13 +192,13 @@ input, select {
 input:focus, select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(41, 98, 255, 0.2);
+  box-shadow: 0 0 0 2px rgba(168, 130, 58, 0.2);
 }
 
 button {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -220,7 +220,7 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .stop-bot:hover {
-  background-color: #b50000;
+  background-color: var(--red);
 }
 
 /* Dashboard Styles */
@@ -239,7 +239,7 @@ button[type="submit"]:hover, .start-bot:hover {
 .balance-overview {
   background-color: var(--card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
@@ -269,7 +269,7 @@ button[type="submit"]:hover, .start-bot:hover {
 .price-chart {
   background-color: var(--card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   grid-column: 1 / -1;
 }
@@ -298,9 +298,9 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .strategy-description {
-  background-color: #f0f8ff;
+  background-color: var(--mahogany);
   padding: 1rem;
-  border-radius: 4px;
+  border-radius: 2px;
   margin-top: 0.5rem;
   font-size: 0.9rem;
   color: var(--text-light);
@@ -310,8 +310,8 @@ button[type="submit"]:hover, .start-bot:hover {
 .bot-status {
   margin-top: 2rem;
   padding: 1.5rem;
-  border-radius: 8px;
-  background-color: #f0f8ff;
+  border-radius: 2px;
+  background-color: var(--mahogany);
   border-left: 4px solid var(--primary);
 }
 
@@ -323,13 +323,13 @@ button[type="submit"]:hover, .start-bot:hover {
 .status-message {
   margin: 1rem 0;
   padding: 1rem;
-  border-radius: 4px;
-  background-color: #f0f8ff;
+  border-radius: 2px;
+  background-color: var(--mahogany);
   color: var(--primary);
 }
 
 .status-message.active {
-  background-color: #e8f5e9;
+  background-color: rgba(111, 154, 100, 0.12);
   color: var(--success);
 }
 
@@ -347,7 +347,7 @@ button[type="submit"]:hover, .start-bot:hover {
   margin-bottom: 2rem;
   background-color: var(--card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
@@ -361,7 +361,7 @@ button[type="submit"]:hover, .start-bot:hover {
 .stat {
   background-color: var(--card-bg);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   text-align: center;
 }
@@ -389,13 +389,13 @@ button[type="submit"]:hover, .start-bot:hover {
   width: 100%;
   border-collapse: collapse;
   background-color: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 2px;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 .trades-table thead {
-  background-color: #f5f5f5;
+  background-color: var(--mahogany);
 }
 
 .trades-table th, .trades-table td {
@@ -405,7 +405,7 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .trades-table tbody tr:hover {
-  background-color: #f9f9f9;
+  background-color: var(--mahogany);
 }
 
 .trades-table th {
@@ -418,7 +418,7 @@ button[type="submit"]:hover, .start-bot:hover {
   text-align: center;
   padding: 2rem;
   background-color: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
@@ -446,10 +446,10 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .balance-percent-btn {
-  background-color: #f5f7fa;
+  background-color: var(--mahogany);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 0.3rem 0.6rem;
   font-size: 0.85rem;
   cursor: pointer;
@@ -465,7 +465,7 @@ button[type="submit"]:hover, .start-bot:hover {
 /* Testnet Warning */
 .testnet-warning {
   margin-top: 2rem;
-  background-color: #fff8e1;
+  background-color: rgba(168, 130, 58, 0.12);
   border-left: 4px solid var(--warning);
 }
 
@@ -492,34 +492,34 @@ button[type="submit"]:hover, .start-bot:hover {
 .api-status {
   padding: 1rem;
   margin: 1rem 0;
-  border-radius: 8px;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
 .api-status.error {
-  background-color: #ffebee;
-  color: #c62828;
-  border-left: 4px solid #c62828;
+  background-color: rgba(150, 35, 35, 0.18);
+  color: var(--red-lit);
+  border-left: 4px solid var(--red-lit);
 }
 
 .api-status.success {
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  border-left: 4px solid #2e7d32;
+  background-color: rgba(111, 154, 100, 0.12);
+  color: #6f9a64;
+  border-left: 4px solid #6f9a64;
 }
 
 .api-status.warning {
-  background-color: #fff8e1;
-  color: #ff8f00;
-  border-left: 4px solid #ff8f00;
+  background-color: rgba(168, 130, 58, 0.12);
+  color: var(--gold-lit);
+  border-left: 4px solid var(--gold-lit);
 }
 
 .api-status.info {
-  background-color: #e3f2fd;
-  color: #1565c0;
-  border-left: 4px solid #1565c0;
+  background-color: var(--mahogany);
+  color: var(--gold);
+  border-left: 4px solid var(--gold);
 }
 
 .api-status-icon {
@@ -543,7 +543,7 @@ button[type="submit"]:hover, .start-bot:hover {
   font-size: 0.85rem;
   background: none;
   border: 1px solid currentColor;
-  border-radius: 4px;
+  border-radius: 2px;
   cursor: pointer;
   color: inherit;
 }
@@ -560,7 +560,7 @@ button[type="submit"]:hover, .start-bot:hover {
   justify-content: center;
   padding: 2rem;
   background-color: var(--card-bg);
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   text-align: center;
 }
@@ -568,7 +568,7 @@ button[type="submit"]:hover, .start-bot:hover {
 .spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid #f3f3f3;
+  border: 3px solid rgba(168, 130, 58, 0.2);
   border-top: 3px solid var(--primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -606,7 +606,7 @@ button[type="submit"]:hover, .start-bot:hover {
 .test-button, .clear-button {
   padding: 0.75rem 1rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 2px;
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -623,12 +623,12 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .clear-button {
-  background-color: #f5f5f5;
+  background-color: var(--mahogany);
   color: var(--text);
 }
 
 .clear-button:hover {
-  background-color: #e0e0e0;
+  background-color: var(--bark);
 }
 
 .test-button:disabled, .clear-button:disabled {
@@ -637,25 +637,25 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .test-results {
-  background-color: #2b2b2b;
-  color: #f0f0f0;
-  border-radius: 8px;
+  background-color: var(--walnut);
+  color: var(--cream);
+  border-radius: 2px;
   padding: 1rem;
-  font-family: monospace;
+  font-family: var(--mono);
   margin-bottom: 1.5rem;
   max-height: 300px;
   overflow-y: auto;
 }
 
 .test-results h3 {
-  color: #f0f0f0;
+  color: var(--cream);
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-size: 1rem;
 }
 
 .no-results {
-  color: #a0a0a0;
+  color: var(--fg-2);
   font-style: italic;
 }
 
@@ -670,11 +670,11 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .result-item.error {
-  color: #ff6b6b;
+  color: var(--red-lit);
 }
 
 .result-time {
-  color: #a0a0a0;
+  color: var(--fg-2);
   margin-right: 0.5rem;
 }
 
@@ -690,10 +690,10 @@ button[type="submit"]:hover, .start-bot:hover {
 }
 
 .important-note {
-  background-color: #fff8e1;
+  background-color: rgba(168, 130, 58, 0.12);
   border-left: 4px solid var(--warning);
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: 2px;
 }
 
 .important-note h3 {

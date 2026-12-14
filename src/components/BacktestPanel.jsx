@@ -68,7 +68,7 @@ export default function BacktestPanel() {
           <div className="form-group">
             <label>Exchange</label>
             <select value={config.exchange} onChange={e => setConfig(p => ({ ...p, exchange: e.target.value }))}
-              style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
               {['binance', 'bybit', 'okx', 'kraken', 'coinbase'].map(ex => (
                 <option key={ex} value={ex}>{ex}</option>
               ))}
@@ -81,7 +81,7 @@ export default function BacktestPanel() {
           <div className="form-group">
             <label>Interval</label>
             <select value={config.interval} onChange={e => setConfig(p => ({ ...p, interval: e.target.value }))}
-              style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
               {['1m', '5m', '15m', '30m', '1h', '4h', '1d'].map(i => (
                 <option key={i} value={i}>{i}</option>
               ))}
@@ -94,7 +94,7 @@ export default function BacktestPanel() {
               const params = Object.fromEntries((next?.params || []).map(x => [x.key, x.default]));
               setConfig(p => ({ ...p, strategy: e.target.value, strategyParams: params }));
             }}
-              style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
               {STRATEGY_OPTIONS.map(s => (
                 <option key={s.id} value={s.id}>{s.label}</option>
               ))}
@@ -108,7 +108,7 @@ export default function BacktestPanel() {
                 const c = savedConfigs.find(x => x.name === e.target.value);
                 if (c) setConfig(p => ({ ...p, composedConfig: c, strategy: 'composed' }));
               }}
-                style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
+                style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
                 <option value="">Select...</option>
                 {savedConfigs.map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
               </select>
@@ -133,7 +133,7 @@ export default function BacktestPanel() {
           <button className="primary-btn" onClick={handleRun} disabled={running} style={{ marginTop: '8px' }}>
             {running ? `Running... ${progress}%` : 'Run Backtest'}
           </button>
-          {error && <div style={{ color: '#f44336', marginTop: '8px', fontSize: '13px' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red-lit)', marginTop: '8px', fontSize: '13px' }}>{error}</div>}
         </div>
 
         {result && (
@@ -149,7 +149,7 @@ export default function BacktestPanel() {
                 ['Trades', result.metrics.totalTrades],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <div style={{ color: '#888', fontSize: '11px' }}>{label}</div>
+                  <div style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{label}</div>
                   <div style={{ fontWeight: 'bold' }}>{value}</div>
                 </div>
               ))}
@@ -166,7 +166,7 @@ export default function BacktestPanel() {
               <XAxis dataKey="timestamp" hide />
               <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10 }} />
               <Tooltip formatter={(v) => `$${fmt(v)}`} />
-              <Line type="monotone" dataKey="value" stroke="#4caf50" dot={false} />
+              <Line type="monotone" dataKey="value" stroke="#6f9a64" dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -179,10 +179,10 @@ export default function BacktestPanel() {
           <h3 style={{ fontSize: '14px', marginBottom: '8px' }}>Trades ({result.trades.length})</h3>
           <div style={{ maxHeight: '200px', overflow: 'auto' }}>
             {result.trades.map((t, i) => (
-              <div key={i} style={{ fontSize: '12px', padding: '4px 0', borderBottom: '1px solid #2a2a2a' }}>
-                <span style={{ color: t.side === 'BUY' ? '#4caf50' : '#f44336', fontWeight: 'bold' }}>{t.side}</span>
+              <div key={i} style={{ fontSize: '12px', padding: '4px 0', borderBottom: '1px solid rgba(168, 130, 58, 0.2)' }}>
+                <span style={{ color: t.side === 'BUY' ? '#6f9a64' : 'var(--red-lit)', fontWeight: 'bold' }}>{t.side}</span>
                 {' '}@ ${fmt(t.price)} — {t.reason}
-                {t.pnl != null && <span style={{ color: t.pnl >= 0 ? '#4caf50' : '#f44336' }}> ({fmt(t.pnl)} USDT)</span>}
+                {t.pnl != null && <span style={{ color: t.pnl >= 0 ? '#6f9a64' : 'var(--red-lit)' }}> ({fmt(t.pnl)} USDT)</span>}
               </div>
             ))}
           </div>

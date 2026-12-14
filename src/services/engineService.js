@@ -74,4 +74,4 @@ export const fmtUsd = (n) => {
   return `$${v.toFixed(2)}`;
 };
 export const short = (s, n = 6) => (s && s.length > n * 2 + 1 ? `${s.slice(0, n)}..${s.slice(-4)}` : s || '-');
-export const pnlColor = (n) => (n > 0 ? '#4caf50' : n < 0 ? '#f44336' : 'var(--text-light)');
+export const pnlColor = (n) => (n > 0 ? '#6f9a64' : n < 0 ? 'var(--red-lit)' : 'var(--text-light)');

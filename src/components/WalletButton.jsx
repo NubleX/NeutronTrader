@@ -45,10 +45,10 @@ export default function WalletButton({ onAccountChange }) {
         disabled={isConnecting}
         style={{
           display: 'inline-flex', alignItems: 'center', gap: '8px',
-          padding: '8px 14px', borderRadius: '20px',
-          border: account ? '1px solid rgba(200,140,255,0.55)' : '1px solid rgba(140,90,210,0.4)',
-          background: 'rgba(140,90,210,0.12)',
-          color: account ? 'rgba(220,170,255,0.95)' : 'rgba(180,120,255,0.8)',
+          padding: '8px 14px', borderRadius: '2px',
+          border: account ? '1px solid var(--border-lit)' : '1px solid var(--border-md)',
+          background: 'var(--walnut)',
+          color: account ? 'var(--gold-lit)' : 'var(--cream)',
           cursor: isConnecting ? 'not-allowed' : 'pointer',
           fontSize: '13px', opacity: isConnecting ? 0.5 : 1,
         }}
@@ -72,7 +72,7 @@ export default function WalletButton({ onAccountChange }) {
             onClick={e => e.stopPropagation()}
           >
             <h3 style={{ margin: '0 0 8px', fontSize: '16px' }}>Connect BSC Wallet</h3>
-            <p style={{ color: '#888', fontSize: '13px', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--fg-2)', fontSize: '13px', marginBottom: '16px' }}>
               Paste your EVM wallet address to load BNB and BEP-20 balances. Keys stay on-chain — we only read public balances.
             </p>
             <div className="form-group">
@@ -87,7 +87,7 @@ export default function WalletButton({ onAccountChange }) {
               />
             </div>
             {displayError && (
-              <div style={{ color: '#f44336', fontSize: '12px', marginBottom: '12px' }}>{displayError}</div>
+              <div style={{ color: 'var(--red-lit)', fontSize: '12px', marginBottom: '12px' }}>{displayError}</div>
             )}
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
               <button type="button" onClick={() => setShowModal(false)} style={{ cursor: 'pointer' }}>Cancel</button>

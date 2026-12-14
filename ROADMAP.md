@@ -1,7 +1,10 @@
 # NeutronTrader Roadmap
 
-## v0.5.0-alpha.0 <- current
+## v0.5.0 <- current
 
+- [x] **Dark UI** - ID ArtCraft / Kyber Kraaft somber theme, self-hosted fonts
+- [x] **Dependency security** - all Dependabot alerts closed, `npm audit` clean
+- [x] **Testnet ticker fix** - Binance Spot Testnet stream host (#106)
 - [x] **Engine sidecar** - Bun + strict TypeScript, stdio RPC, supervised and restarted by Electron main
 - [x] **Paper desk** - paper bots with fees, slippage, risk gate and several exit policies booked side by side
 - [x] **Performance reporting** - per strategy / exit / symbol / exchange: win rate, Sharpe per trade, t-stat, max drawdown, profit factor
@@ -28,19 +31,19 @@
 
 What shipped in this release:
 
-- [x] **MACD strategy** — signal/histogram crossover with configurable fast/slow/signal periods
-- [x] **Strategy Composer UI** — combine RSI, SMA, Bollinger Bands, MACD with AND/OR/MAJORITY logic
-- [x] **Backtesting engine** — replay historical candles with equity curve and metrics
-- [x] **Portfolio view** — aggregate CEX balances + BSC wallet via pasted EVM address
-- [x] **Persistent arbitrage history** — filter and replay opportunities with P&L attribution
-- [x] **WebSocket price feed** — REST/WS toggle on Dashboard (Binance, Bybit streams)
-- [x] **Notification system** — desktop alerts for arb, listings, bot signals (respects PAUSE)
-- [x] **Sniper improvements** — multi-exchange filter, dry-run mode, per-listing limits
-- [x] **Mainnet/Testnet toggle** — Binance mode switch on Exchanges tab
-- [x] **Neutron Terminal UX** — live push updates, gross/net spread cards, MIN NET% threshold
-- [x] **Composer guardrails** — validation limits and educational tooltips
-- [x] **Bybit mainnet fix** — price feed uses live API by default (was testnet)
-- [x] **Production build pipeline** — AppImage + .deb via electron-builder
+- [x] **MACD strategy** - signal/histogram crossover with configurable fast/slow/signal periods
+- [x] **Strategy Composer UI** - combine RSI, SMA, Bollinger Bands, MACD with AND/OR/MAJORITY logic
+- [x] **Backtesting engine** - replay historical candles with equity curve and metrics
+- [x] **Portfolio view** - aggregate CEX balances + BSC wallet via pasted EVM address
+- [x] **Persistent arbitrage history** - filter and replay opportunities with P&L attribution
+- [x] **WebSocket price feed** - REST/WS toggle on Dashboard (Binance, Bybit streams)
+- [x] **Notification system** - desktop alerts for arb, listings, bot signals (respects PAUSE)
+- [x] **Sniper improvements** - multi-exchange filter, dry-run mode, per-listing limits
+- [x] **Mainnet/Testnet toggle** - Binance mode switch on Exchanges tab
+- [x] **Neutron Terminal UX** - live push updates, gross/net spread cards, MIN NET% threshold
+- [x] **Composer guardrails** - validation limits and educational tooltips
+- [x] **Bybit mainnet fix** - price feed uses live API by default (was testnet)
+- [x] **Production build pipeline** - AppImage + .deb via electron-builder
 
 ---
 
@@ -57,21 +60,21 @@ What shipped in this release:
 
 ## v0.5.0
 
-- [ ] **TradingView chart integration** — full TradingView widget on Dashboard
-- [ ] **Multi-pair bot** — run scheduled bot on multiple pairs with shared risk budget
-- [ ] **DeFi arbitrage** — CEX spot vs DEX pool price deltas
-- [ ] **Custom strategy JSON** — define strategy logic as JSON rules, no code changes
+- [ ] **TradingView chart integration** - full TradingView widget on Dashboard
+- [ ] **Multi-pair bot** - run scheduled bot on multiple pairs with shared risk budget
+- [ ] **DeFi arbitrage** - CEX spot vs DEX pool price deltas
+- [ ] **Custom strategy JSON** - define strategy logic as JSON rules, no code changes
 - [x] **Performance reporting** - per-strategy win rate, Sharpe, max drawdown (table; charts still open)
 
 ---
 
 ## v1.0.0
 
-- [ ] **Mainnet trading with safety rails** — graduated unlock requiring testnet history
+- [ ] **Mainnet trading with safety rails** - graduated unlock requiring testnet history
 - [ ] **Full audit of key vault and encryption layer**
 - [ ] **Strategy marketplace / import**
 - [ ] **Complete documentation and user guide**
-- [ ] **Automated test suite** (engine done in v0.5.0-alpha.0; Electron main and renderer still open)
+- [ ] **Automated test suite** (engine done in v0.5.0; Electron main and renderer still open)
 
 ---
 

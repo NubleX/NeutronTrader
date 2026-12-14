@@ -110,7 +110,7 @@ function BotForm({ onStarted }) {
         </div>
       </div>
       <button className="primary-btn" onClick={start} disabled={busy || variants === null}>{busy ? 'Starting...' : 'Start paper bot'}</button>
-      <span style={{ fontSize: '11px', color: '#888', marginLeft: '12px' }}>Public candles only; no order reaches an exchange.</span>
+      <span style={{ fontSize: '11px', color: 'var(--fg-2)', marginLeft: '12px' }}>Public candles only; no order reaches an exchange.</span>
       <ErrorLine error={error} />
     </Card>
   );
@@ -125,7 +125,7 @@ function SessionCard({ bot, session, onStop }) {
     >
       <div style={{ fontSize: '12px', color: 'var(--text-light)', marginBottom: '8px' }}>
         last {session?.lastSignal || '-'} @ {fmtNum(session?.lastPrice, 4)} - {session?.lastReason || 'waiting for the first candle'}
-        {bot.lastError && <span style={{ color: '#f44336' }}> - {bot.lastError}</span>}
+        {bot.lastError && <span style={{ color: 'var(--red-lit)' }}> - {bot.lastError}</span>}
       </div>
       <Table
         rowKey={(r) => r.variant}

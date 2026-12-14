@@ -67,7 +67,7 @@ export function EngineSettings() {
           <button className="clear-button" onClick={choose}>Browse</button>
           <button className="primary-btn" onClick={() => run(() => plugin.setPath(path), path ? 'module loaded' : 'module removed')}>{path ? 'Load' : 'Remove'}</button>
         </div>
-        <div style={{ fontSize: '11px', color: pluginStatus?.state === 'error' ? '#f44336' : '#888', marginTop: '4px' }}>
+        <div style={{ fontSize: '11px', color: pluginStatus?.state === 'error' ? 'var(--red-lit)' : 'var(--fg-2)', marginTop: '4px' }}>
           {pluginStatus?.state === 'running' && `${pluginStatus.name} ${pluginStatus.version || ''} running`}
           {pluginStatus?.state === 'error' && pluginStatus.reason}
           {(!pluginStatus || pluginStatus.state === 'none') && 'Not installed: Solana > Launches and Wallet intel stay off. Market data, routes and carry work without it.'}
@@ -85,7 +85,7 @@ export function EngineSettings() {
           </div>
         ))}
       </div>
-      {msg && <div style={{ color: '#4caf50', fontSize: '12px' }}>{msg}</div>}
+      {msg && <div style={{ color: '#6f9a64', fontSize: '12px' }}>{msg}</div>}
       <ErrorLine error={error} />
     </Card>
   );

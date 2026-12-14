@@ -1,0 +1,184 @@
+/* Kyber Kraaft somber register (ID ArtCraft). Tokens first, then the app chrome. */
+:root {
+  /* darks */
+  --void: #050302;
+  --obsidian: #0a0603;
+  --mahogany: #150d06;
+  --walnut: #22150a;
+  --bark: #33240f;
+  /* gold, burnished not lit */
+  --bronze: #5a3a12;
+  --gold-dim: #7f5f25;
+  --gold: #a8823a;
+  --gold-lit: #c4a052;
+  --cream: #d8cfb6;
+  /* red, danger only */
+  --red: #6a1717;
+  --red-mid: #962323;
+  --red-lit: #bf3030;
+  /* text steps (solid, so canvas code can mix them) */
+  --fg-2: #a2957a;
+  --fg-3: #6f6450;
+  --border: rgba(168, 130, 58, 0.1);
+  --border-md: rgba(168, 130, 58, 0.2);
+  --border-lit: rgba(168, 130, 58, 0.38);
+  /* category colours, desaturated so none shouts louder than red */
+  --t-crime: #c43a32;
+  --t-convicted: #a8603f;
+  --t-alleged: #9479c9;
+  --t-case: #73669e;
+  --t-justice: #4b9a92;
+  --t-power: #c4a052;
+  --t-firm: #6f9a64;
+  --t-civil: #c9c0a6;
+  --t-foreign: #6f87a6;
+  /* depth without glow */
+  --shadow-card: 0 10px 34px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.55);
+  --glass: linear-gradient(180deg, rgba(21, 13, 6, 0.96), rgba(8, 5, 2, 0.98));
+  --font: "EB Garamond Variable", "EB Garamond", Georgia, serif;
+  --mono: "Share Tech Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+:root {
+  /* app aliases on top of the brand tokens */
+  --border: rgba(168, 130, 58, 0.2);
+  --up: #6f9a64;
+  --down: #bf3030;
+  --background: var(--void);
+  --card-bg: var(--mahogany);
+}
+
+html, body {
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--font);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--bronze); color: var(--cream); }
+
+h1, h2, h3, h4 { font-family: var(--font); font-weight: 500; color: var(--cream); letter-spacing: 0.01em; }
+h2 { color: var(--gold-lit); }
+
+code, pre, kbd, samp, .mono, table td, table th { font-family: var(--mono); }
+
+/* header */
+.app-header {
+  background: linear-gradient(180deg, var(--obsidian), var(--void));
+  border-bottom: 1px solid var(--border-md);
+  box-shadow: var(--shadow-card);
+}
+.app-header::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+.app-header h1 {
+  color: var(--gold-lit);
+  font-family: var(--font);
+  font-size: 1.45rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+nav button {
+  color: var(--fg-2);
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 0.45rem 0.7rem;
+}
+nav button:hover, nav button.active { color: var(--gold-lit); }
+nav button::after { height: 1px; background-color: var(--gold); transition: width 0.2s ease; }
+.nav-more-menu {
+  background: var(--glass);
+  border: 1px solid var(--border-md);
+  box-shadow: var(--shadow-card);
+}
+.nav-more-menu button { color: var(--cream); }
+.nav-more-menu button:hover { background: var(--walnut); color: var(--gold-lit); }
+.nav-more-menu button::after { display: none; }
+
+/* panels */
+.card, .api-setup, .balance-overview, .trade-history, .trading-history, .settings-panel {
+  background: var(--glass);
+  border: 1px solid var(--border-md);
+  box-shadow: var(--shadow-card);
+}
+
+/* form controls */
+label { color: var(--fg-2); font-weight: 400; }
+input, select, textarea {
+  background: var(--obsidian);
+  color: var(--cream);
+  border: 1px solid var(--border-md);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: none;
+}
+input::placeholder, textarea::placeholder { color: var(--fg-3); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--gold); }
+option { background: var(--obsidian); color: var(--cream); }
+
+/* buttons: quiet by default, gold edge marks the action */
+button {
+  background: var(--walnut);
+  color: var(--cream);
+  border: 1px solid var(--border-md);
+  border-radius: 2px;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+button:hover:not(:disabled) { border-color: var(--border-lit); color: var(--gold-lit); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+nav button, nav button:hover { background: none; border: none; }
+button[type="submit"], .start-bot {
+  background: var(--bronze);
+  color: var(--cream);
+  border-color: var(--gold-dim);
+}
+button[type="submit"]:hover, .start-bot:hover { background: var(--gold-dim); color: var(--cream); }
+.stop-bot { background: var(--red); color: var(--cream); border-color: var(--red-mid); }
+.stop-bot:hover { background: var(--red-mid); }
+
+/* tables */
+table { border-color: var(--border); color: var(--cream); }
+th {
+  color: var(--fg-2);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  border-bottom: 1px solid var(--border-md);
+  background: transparent;
+}
+td { border-bottom: 1px solid var(--border); }
+tr:hover td { background: rgba(168, 130, 58, 0.04); }
+
+/* scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--bark); border: 2px solid var(--void); }
+::-webkit-scrollbar-thumb:hover { background: var(--bronze); }
+
+/* one gentle settle on load */
+main { animation: kk-settle 0.35s ease-out both; }
+@keyframes kk-settle { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+  * { transition: none !important; }
+}
+
+nav button { white-space: nowrap; }
