@@ -77,27 +77,43 @@ Security maintenance release, no feature changes:
 
 <div align="center">
 
-**Neutron Terminal - Live cross-exchange prices and arbitrage detection**
+**Neutron Terminal - live cross-exchange prices and arbitrage detection**
 
-<img src="assets/Screenshot_2026-06-19_05_30_11.png" alt="NeutronTrader Dashboard with live prices, spread cards, and arbitrage table" width="800"/>
+<img src="assets/0.5.0-dashboard.png" alt="Neutron Terminal with live prices across five exchanges, spread cards and net arbitrage" width="800"/>
 
-*Real-time prices across five exchanges, gross/net spread cards, and net-profit arbitrage opportunities.*
-
----
-
-**Strategy Composer - Multi-indicator rules with guardrails**
-
-<img src="assets/Screenshot_2026-06-19_05_33_45.png" alt="Strategy Composer with RSI and MACD, validation, and notification prefs" width="800"/>
-
-*Combine indicators, set combine mode, fix validation errors, and configure desktop notification thresholds.*
+*Live prices across five exchanges, gross and net spread per pair after taker fees, and the best current spread.*
 
 ---
 
-**Listing Sniper - New token detection**
+**Arbitrage - Solana DEX gaps**
 
-<img src="assets/screenshot2_snipe.png" alt="Listing Sniper tab" width="800"/>
+<img src="assets/0.5.0-arbitrage.png" alt="Arbitrage tab with Solana DEX gaps: buy and sell venue, gap, pools, liquidity and volume" width="800"/>
 
-*Monitor exchange symbol lists and announcement feeds for new listings.*
+*Cross-venue gaps on Solana from the web3.idarti.com ledger (or built locally), filtered by depth, volume, quote and venue.*
+
+---
+
+**Markets - cross-chain USDC routes**
+
+<img src="assets/0.5.0-crosschain.png" alt="Cross-chain USDC route quotes from Relay, NEAR Intents, deBridge and LI.FI with cost, ETA and risk" width="800"/>
+
+*Route quotes from several bridges side by side, scored on bridge design and incident history; read-only.*
+
+---
+
+**Strategy Composer - multi-indicator rules with guardrails**
+
+<img src="assets/0.5.0-strategy.png" alt="Strategy Composer with combine mode, MACD settings and notification preferences" width="800"/>
+
+*Combine indicators with AND, OR or a weighted majority, and set notification thresholds.*
+
+---
+
+**Listing Sniper - new listing detection**
+
+<img src="assets/0.5.0-listing-sniper.png" alt="Listing Sniper with the detector on and two Binance listing announcements" width="800"/>
+
+*Exchange symbol lists and announcement feeds watched for new listings; snipes pass an order book depth gate first.*
 
 </div>
 
