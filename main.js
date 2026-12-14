@@ -77,6 +77,7 @@ async function createWindow() {
       height: 900,
       minWidth: 1200,
       minHeight: 800,
+      icon: path.join(__dirname, isDev ? 'public' : 'dist', 'icon-256.png'), // taskbar and window icon
       webPreferences: {
         nodeIntegration: false,
         contextIsolation: true,

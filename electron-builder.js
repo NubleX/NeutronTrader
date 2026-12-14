@@ -22,6 +22,7 @@ module.exports = {
   ],
 
   linux: {
+    icon: 'assets/icons', // 16 to 1024 px PNGs, drawn from assets/icon.svg
     category: 'Finance',
     target: ['AppImage', 'deb']
   },
