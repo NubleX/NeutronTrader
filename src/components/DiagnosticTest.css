@@ -2,8 +2,8 @@
     padding: 2rem;
     max-width: 1200px;
     margin: 0 auto;
-    background: #f8f9fa;
-    border-radius: 12px;
+    background: var(--mahogany);
+    border-radius: 2px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
@@ -13,14 +13,14 @@
 }
 
 .diagnostic-header h2 {
-    color: #2c3e50;
+    color: var(--cream);
     margin-bottom: 0.5rem;
     font-size: 2rem;
     font-weight: 600;
 }
 
 .diagnostic-description {
-    color: #6c757d;
+    color: var(--fg-2);
     font-size: 1.1rem;
     margin: 0;
 }
@@ -39,7 +39,7 @@
 .btn {
     padding: 0.75rem 1.5rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 2px;
     font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
@@ -53,34 +53,34 @@
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #007bff, #0056b3);
+    background: linear-gradient(135deg, var(--bronze), var(--bronze));
     color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #0056b3, #004085);
+    background: linear-gradient(135deg, var(--bronze), var(--bark));
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
 }
 
 .btn-secondary {
-    background: linear-gradient(135deg, #6c757d, #545b62);
+    background: linear-gradient(135deg, var(--bark), var(--bark));
     color: white;
 }
 
 .btn-secondary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #545b62, #495057);
+    background: linear-gradient(135deg, var(--bark), var(--bark));
     transform: translateY(-2px);
 }
 
 .btn-outline {
     background: transparent;
-    border: 2px solid #6c757d;
-    color: #6c757d;
+    border: 2px solid rgba(168, 130, 58, 0.2);
+    color: var(--fg-2);
 }
 
 .btn-outline:hover:not(:disabled) {
-    background: #6c757d;
+    background: var(--bark);
     color: white;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .api-status-section h3 {
-    color: #2c3e50;
+    color: var(--cream);
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
@@ -98,26 +98,26 @@
     display: flex;
     align-items: center;
     padding: 1rem;
-    border-radius: 8px;
+    border-radius: 2px;
     margin-bottom: 1rem;
 }
 
 .api-status.success {
-    background: #d4edda;
-    border: 1px solid #c3e6cb;
-    color: #155724;
+    background: rgba(111, 154, 100, 0.12);
+    border: 1px solid rgba(111, 154, 100, 0.3);
+    color: #6f9a64;
 }
 
 .api-status.warning {
-    background: #fff3cd;
-    border: 1px solid #ffeaa7;
-    color: #856404;
+    background: rgba(168, 130, 58, 0.12);
+    border: 1px solid rgba(168, 130, 58, 0.3);
+    color: var(--gold-lit);
 }
 
 .api-status.error {
-    background: #f8d7da;
-    border: 1px solid #f5c6cb;
-    color: #721c24;
+    background: rgba(150, 35, 35, 0.18);
+    border: 1px solid rgba(150, 35, 35, 0.4);
+    color: var(--red-lit);
 }
 
 .api-status-icon {
@@ -131,14 +131,14 @@
 
 .test-results {
     background: white;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 1.5rem;
     margin-bottom: 2rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .test-results h3 {
-    color: #2c3e50;
+    color: var(--cream);
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
@@ -157,8 +157,8 @@
 .spinner {
     width: 32px;
     height: 32px;
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #007bff;
+    border: 3px solid rgba(168, 130, 58, 0.2);
+    border-top: 3px solid var(--gold);
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin-right: 1rem;
@@ -175,13 +175,13 @@
 }
 
 .loading-message {
-    color: #6c757d;
+    color: var(--fg-2);
     font-weight: 500;
 }
 
 .no-results {
     text-align: center;
-    color: #6c757d;
+    color: var(--fg-2);
     font-style: italic;
     padding: 2rem;
 }
@@ -189,18 +189,18 @@
 .results-list {
     max-height: 400px;
     overflow-y: auto;
-    border: 1px solid #e9ecef;
-    border-radius: 6px;
-    background: #f8f9fa;
+    border: 1px solid rgba(168, 130, 58, 0.2);
+    border-radius: 2px;
+    background: var(--mahogany);
 }
 
 .result-item {
     display: flex;
     align-items: flex-start;
     padding: 0.75rem;
-    border-bottom: 1px solid #e9ecef;
-    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(168, 130, 58, 0.2);
+    font-family: var(--mono);
+    font-size: 1rem;
     line-height: 1.4;
 }
 
@@ -210,16 +210,16 @@
 
 .result-item.success {
     background: rgba(40, 167, 69, 0.05);
-    border-left: 4px solid #28a745;
+    border-left: 4px solid #6f9a64;
 }
 
 .result-item.error {
     background: rgba(220, 53, 69, 0.05);
-    border-left: 4px solid #dc3545;
+    border-left: 4px solid var(--red-lit);
 }
 
 .result-time {
-    color: #6c757d;
+    color: var(--fg-2);
     margin-right: 1rem;
     flex-shrink: 0;
     font-weight: 600;
@@ -232,20 +232,20 @@
 
 .architecture-info {
     background: white;
-    border-radius: 8px;
+    border-radius: 2px;
     padding: 1.5rem;
     margin-bottom: 2rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .architecture-info h3 {
-    color: #2c3e50;
+    color: var(--cream);
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
 
 .architecture-description {
-    color: #495057;
+    color: var(--fg-3);
     line-height: 1.6;
 }
 
@@ -261,15 +261,15 @@
 .flow-step {
     display: flex;
     align-items: center;
-    background: #e9ecef;
+    background: var(--mahogany);
     padding: 0.75rem 1rem;
-    border-radius: 6px;
+    border-radius: 2px;
     min-width: 140px;
     justify-content: center;
 }
 
 .step-number {
-    background: #007bff;
+    background: var(--bronze);
     color: white;
     width: 24px;
     height: 24px;
@@ -277,34 +277,34 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: bold;
     margin-right: 0.5rem;
     flex-shrink: 0;
 }
 
 .step-text {
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: 500;
     text-align: center;
 }
 
 .flow-arrow {
     font-size: 1.5rem;
-    color: #007bff;
+    color: var(--gold);
     font-weight: bold;
     margin: 0 0.5rem;
 }
 
 .troubleshooting-tips {
-    background: #fff;
-    border-radius: 8px;
+    background: var(--mahogany);
+    border-radius: 2px;
     padding: 1.5rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .troubleshooting-tips h3 {
-    color: #2c3e50;
+    color: var(--cream);
     margin-bottom: 1rem;
     font-size: 1.3rem;
 }
@@ -317,11 +317,11 @@
 .troubleshooting-tips li {
     margin-bottom: 0.75rem;
     line-height: 1.5;
-    color: #495057;
+    color: var(--fg-3);
 }
 
 .troubleshooting-tips li strong {
-    color: #2c3e50;
+    color: var(--cream);
 }
 
 /* Responsive design */

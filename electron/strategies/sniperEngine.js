@@ -2,6 +2,7 @@
 
 const { BaseStrategy } = require('./baseStrategy');
 const { storageService } = require('../storageService');
+const { depthGate } = require('./bookDepth');
 
 function normalizeExchanges(exchange) {
   if (Array.isArray(exchange)) return exchange.map(e => e.toLowerCase());
@@ -22,6 +23,12 @@ class SniperEngine extends BaseStrategy {
       stopLossPct:     config.stopLossPct    || 0.10,
       sellAfterMs:     config.sellAfterMs    || 900000,
       dryRun:          config.dryRun         || false,
+      // Depth gate: the allocation must fill at no more than maxSlippagePct average slippage, against at least
+      // minDepthUSDT resting within depthPct of the best ask. The book is retried while a fresh listing fills it.
+      maxSlippagePct:  config.maxSlippagePct ?? 2,
+      depthPct:        config.depthPct       ?? 2,
+      minDepthUSDT:    config.minDepthUSDT   ?? 0,
+      depthChecks:     config.depthChecks    ?? 3,
       ...config,
     };
     this.config.exchange = normalizeExchanges(this.config.exchange);
@@ -87,7 +94,15 @@ class SniperEngine extends BaseStrategy {
       return;
     }
 
-    await new Promise(r => setTimeout(r, 2000));
+    const gate = await this._checkDepth(exchange, symbol, alloc);
+    if (!gate.ok) {
+      console.log(`[SniperEngine] Skipped ${symbol} on ${exchange}: ${gate.reason}`);
+      const skipped = { symbol, exchange, listing, skipped: true, reason: gate.reason, depth: gate, allocationUSDT: alloc, executedAt: Date.now() };
+      this._history.push(skipped);
+      if (this._history.length > 200) this._history.shift();
+      this.emit('skipped', skipped);
+      return;
+    }
 
     const positionId = `sniper_${symbol}_${Date.now()}`;
     this.riskManager.recordOpen(positionId);
@@ -122,6 +137,7 @@ class SniperEngine extends BaseStrategy {
         result,
         dryRun: this.config.dryRun,
         allocationUSDT: alloc,
+        depth: gate,
         executedAt: Date.now(),
       };
 
@@ -140,6 +156,29 @@ class SniperEngine extends BaseStrategy {
     } finally {
       this._openSnipes.delete(positionId);
     }
+  }
+
+  // Reads the book until it passes the depth gate or the checks run out (a fresh listing's book fills in seconds).
+  async _checkDepth(exchange, symbol, alloc) {
+    const adapter = this.orderManager && this.orderManager.adapters && this.orderManager.adapters.get(exchange);
+    if (!adapter || typeof adapter.getOrderBook !== 'function') return { ok: false, reason: `no order book for ${exchange}` };
+    let last = { ok: false, reason: 'order book not read' };
+    for (let i = 0; i < Math.max(1, this.config.depthChecks); i++) {
+      await new Promise(r => setTimeout(r, 2000));
+      if (!this.isRunning()) return { ok: false, reason: 'sniper stopped' };
+      try {
+        last = depthGate(await adapter.getOrderBook(symbol, 100), {
+          sizeQuote: alloc,
+          maxSlippagePct: this.config.maxSlippagePct,
+          depthPct: this.config.depthPct,
+          minDepthQuote: this.config.minDepthUSDT,
+        });
+      } catch (err) {
+        last = { ok: false, reason: `order book read failed: ${err.message}` };
+      }
+      if (last.ok) return last;
+    }
+    return last;
   }
 
   updateConfig(newConfig) {

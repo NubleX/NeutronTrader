@@ -372,6 +372,62 @@ contextBridge.exposeInMainWorld('electronAPI', {
     setPaused: (paused) => ipcRenderer.invoke('dashboard:setPaused', paused),
   },
 
+  // Bun engine sidecar (paper only): paper desk, TA rules, routes, carry,
+  // Solana market data, Solana pools and DEX gaps.
+  // Every call resolves to { success, data } or { success: false, error }.
+  engine: {
+    ping: () => ipcRenderer.invoke('engine:engine.ping'),
+    status: () => ipcRenderer.invoke('engine:engine.status'),
+    hostStatus: () => ipcRenderer.invoke('engine:host:status'),
+    restart: () => ipcRenderer.invoke('engine:host:restart'),
+    listKeys: () => ipcRenderer.invoke('engine:keys:list'),
+    setKey: (name, value) => ipcRenderer.invoke('engine:keys:set', name, value),
+    onEvent: (callback) => {
+      const handler = (_, msg) => callback(msg);
+      ipcRenderer.on('engine:event', handler);
+      return () => ipcRenderer.removeListener('engine:event', handler);
+    },
+  },
+
+  paper: {
+    startBot: (config) => ipcRenderer.invoke('paperbot:start', config),
+    stopBot: (id) => ipcRenderer.invoke('paperbot:stop', id),
+    listBots: () => ipcRenderer.invoke('paperbot:list'),
+    sessions: () => ipcRenderer.invoke('engine:paper.list'),
+    variants: () => ipcRenderer.invoke('engine:paper.variants'),
+    performance: (params) => ipcRenderer.invoke('engine:report.performance', params),
+    tradebook: (params) => ipcRenderer.invoke('engine:report.tradebook', params),
+  },
+
+  ta: {
+    rules: () => ipcRenderer.invoke('engine:ta.rules'),
+    signal: (params) => ipcRenderer.invoke('engine:ta.signal', params),
+    indicators: (params) => ipcRenderer.invoke('engine:ta.indicators', params),
+  },
+
+  routes: {
+    chains: () => ipcRenderer.invoke('engine:routes.chains'),
+    quote: (params) => ipcRenderer.invoke('engine:routes.quote', params),
+  },
+
+  carry: {
+    scan: (params) => ipcRenderer.invoke('engine:carry.scan', params),
+    history: (params) => ipcRenderer.invoke('engine:carry.history', params),
+  },
+
+  solana: {
+    trending: (params) => ipcRenderer.invoke('engine:market.trending', params),
+    mint: (params) => ipcRenderer.invoke('engine:market.mint', params),
+    arb: (params) => ipcRenderer.invoke('engine:market.arb', params),
+    dexGaps: (params) => ipcRenderer.invoke('engine:arb.dexGaps', params),
+  },
+
+  pools: {
+    lookup: (params) => ipcRenderer.invoke('engine:pools.lookup', params),
+    solUsd: () => ipcRenderer.invoke('engine:pools.solUsd'),
+  },
+
+
   // File system operations (for trading logs, configs, etc.)
   fs: {
     // Read file

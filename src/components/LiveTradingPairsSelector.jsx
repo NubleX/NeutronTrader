@@ -7,24 +7,24 @@ import notificationService from '../services/notificationService';
 import { withErrorHandling } from '../utils/errorHandler';
 
 const CATEGORY_COLORS = {
-    major: '#2196F3',
-    defi: '#9C27B0',
-    layer2: '#4CAF50',
-    exchange: '#FF9800',
-    meme: '#E91E63',
-    gaming: '#795548',
-    ai: '#607D8B',
-    privacy: '#424242',
-    other: '#9E9E9E'
+    major: 'var(--gold)',
+    defi: '#9479c9',
+    layer2: '#6f9a64',
+    exchange: 'var(--gold-lit)',
+    meme: '#a8603f',
+    gaming: '#73669e',
+    ai: '#6f87a6',
+    privacy: '#4b9a92',
+    other: 'var(--fg-2)'
 };
 
 const RISK_COLORS = {
-    'very-low': '#4CAF50',
+    'very-low': '#6f9a64',
     'low': '#8BC34A',
-    'medium': '#FF9800',
+    'medium': 'var(--gold-lit)',
     'high': '#FF5722',
-    'very-high': '#F44336',
-    'unknown': '#9E9E9E'
+    'very-high': 'var(--red-lit)',
+    'unknown': 'var(--fg-2)'
 };
 
 export const LiveTradingPairsSelector = ({
@@ -153,7 +153,7 @@ export const LiveTradingPairsSelector = ({
     };
 
     const getPercentageColor = (percent) => {
-        return percent >= 0 ? '#4CAF50' : '#F44336';
+        return percent >= 0 ? '#6f9a64' : 'var(--red-lit)';
     };
 
     if (loading && tradingPairs.length === 0) {
@@ -411,7 +411,7 @@ const TradingPairCard = ({ pair, isSelected, onSelect, disabled, showDetails }) 
                                 className="volatility-fill"
                                 style={{
                                     width: `${Math.min(Math.abs(pair.priceChange24h) * 5, 100)}%`,
-                                    backgroundColor: RISK_COLORS[pair.volatility] || '#9E9E9E'
+                                    backgroundColor: RISK_COLORS[pair.volatility] || 'var(--fg-2)'
                                 }}
                             />
                         </div>

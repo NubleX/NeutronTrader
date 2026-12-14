@@ -16,6 +16,11 @@ module.exports = {
     'package.json'
   ],
 
+  // The Bun engine sidecar (npm run engine:build): one self-contained binary.
+  extraResources: [
+    { from: 'build/engine', to: 'engine', filter: ['neutron-engine'] }
+  ],
+
   linux: {
     category: 'Finance',
     target: ['AppImage', 'deb']

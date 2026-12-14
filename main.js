@@ -30,12 +30,16 @@ const {
   executeRSIStrategy,
   executeBollingerBandsStrategy,
   executeMACDStrategy,
-  executeComposedStrategy,
+  executeComposedStrategyAsync,
   validateComposedConfig,
 } = require('./electron/strategies/technicalStrategies');
 const { setupWebSocketIPC } = require('./electron/websocketHandlers');
 const { notificationService } = require('./electron/notificationService');
 const { BacktestEngine } = require('./electron/backtestEngine');
+const { EngineHost, ENGINE_METHODS, ENGINE_KEY_NAMES } = require('./electron/engineHost');
+const { PaperBotHost } = require('./electron/paperBotHost');
+// Bun engine sidecar (engine/): paper desk, TA rules, routes, carry, Solana market data and pools, DEX gaps.
+const engineHost = new EngineHost({ app, keyVault, storageService });
 const activeBots = new Map();
 
 const ADAPTER_CLASSES = {
@@ -180,6 +184,12 @@ app.whenReady().then(async () => {
     // Create main window
     await createWindow();
 
+    // Start the engine sidecar and forward its pushes to the renderer.
+    engineHost.on('push', (event, data) => {
+      if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('engine:event', { event, data });
+    });
+    engineHost.start();
+
     // Set up application menu
     setupApplicationMenu();
 
@@ -206,6 +216,11 @@ app.whenReady().then(async () => {
       'Failed to initialize the application. Please restart and try again.');
     app.quit();
   }
+});
+
+app.on('before-quit', () => {
+  paperBots.stopAll();
+  engineHost.stop();
 });
 
 app.on('window-all-closed', () => {
@@ -470,10 +485,12 @@ ipcMain.handle('sniper:start', async (event, config) => {
   try {
     if (sniperEngine) sniperEngine.stop();
     sniperEngine = new SniperEngine(listingDetector, riskManager, orderManager, config);
-    sniperEngine.on('sniped', (record) => {
+    const relaySnipe = (record) => {
       const allWindows = require('electron').BrowserWindow.getAllWindows();
       allWindows.forEach(w => w.webContents.send('sniper:alert', record));
-    });
+    };
+    sniperEngine.on('sniped', relaySnipe);
+    sniperEngine.on('skipped', relaySnipe); // the depth gate turned the listing down: record.skipped, record.reason
     sniperEngine.start();
     return { success: true };
   } catch (e) { return { success: false, error: e.message }; }
@@ -731,7 +748,39 @@ ipcMain.handle('portfolio:getBscBalances', async (event, address) => {
 const backtestEngine = new BacktestEngine(async (exchange, symbol, interval, options) => {
   const adapter = getAdapter(exchange);
   return adapter.getCandlesticks(symbol, interval, options);
-});
+}, (method, params) => engineHost.call(method, params));
+
+// ===== ENGINE (Bun sidecar, paper only) =====
+
+const paperBots = new PaperBotHost({ engineHost, getAdapter, storageService });
+
+const engineResult = async (fn) => {
+  try {
+    return { success: true, data: await fn() };
+  } catch (e) {
+    return { success: false, error: e.message, code: e.code };
+  }
+};
+
+// One handler per allowlisted engine method; params pass through, the engine validates them.
+for (const method of ENGINE_METHODS) {
+  ipcMain.handle(`engine:${method}`, (event, params) => engineResult(() => engineHost.call(method, params || {})));
+}
+
+ipcMain.handle('engine:host:status', () => engineResult(async () => engineHost.status()));
+ipcMain.handle('engine:host:restart', () => engineResult(async () => {
+  engineHost.restartNow();
+  return engineHost.status();
+}));
+ipcMain.handle('engine:keys:list', () => engineResult(() => engineHost.keyNames()));
+ipcMain.handle('engine:keys:set', (event, name, value) => engineResult(() => {
+  if (!ENGINE_KEY_NAMES.includes(name)) throw new Error(`unknown key ${name}`);
+  return engineHost.storeKey(name, value);
+}));
+
+ipcMain.handle('paperbot:start', (event, cfg) => engineResult(() => paperBots.start(cfg)));
+ipcMain.handle('paperbot:stop', (event, id) => engineResult(() => paperBots.stop(id)));
+ipcMain.handle('paperbot:list', () => engineResult(async () => paperBots.list()));
 
 ipcMain.handle('backtest:run', async (event, config) => {
   try {
@@ -1323,7 +1372,7 @@ async function executeTradeStrategy(config, botState) {
     const currentPrice = parseFloat(priceResult.price);
 
     // Get historical candles for analysis
-    const candlesResult = await BinanceAPI.getCandlesticks(config.symbol, config.interval, { limit: 50 });
+    const candlesResult = await BinanceAPI.getCandlesticks(config.symbol, config.interval, { limit: 200 });
 
     // candlesResult is already formatted by getCandlesticks
     const candles = candlesResult;
@@ -1345,7 +1394,9 @@ async function executeTradeStrategy(config, botState) {
         signal = executeMACDStrategy(candles, strategyParams.fastPeriod, strategyParams.slowPeriod, strategyParams.signalPeriod);
         break;
       case 'composed':
-        signal = executeComposedStrategy(candles, config.composedConfig, currentPrice);
+        // Engine rules (EMA cross, Supertrend, VWAP, ATR) are evaluated by the Bun engine.
+        signal = await executeComposedStrategyAsync(candles, config.composedConfig, currentPrice, (rule) =>
+          engineHost.call('ta.signal', { rule: rule.strategy, params: rule.params || {}, candles: candles.slice(-200) }));
         break;
       default:
         signal = { action: 'HOLD', reason: 'Unknown strategy' };

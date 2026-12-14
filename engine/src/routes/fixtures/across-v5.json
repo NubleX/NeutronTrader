@@ -1,0 +1,537 @@
+{
+ "expiresAt": "2026-11-14T23:36:31.315Z",
+ "originValidUntil": "2026-11-14T23:46:30.000Z",
+ "expectedFillTimeMs": 1252,
+ "refundTo": [
+  {
+   "token": {
+    "kind": "token",
+    "chainId": 42161,
+    "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://arbiscan.io/token/0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   },
+   "refundAddress": {
+    "address": "0x1111111111111111111111111111111111111111",
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   }
+  },
+  {
+   "token": {
+    "kind": "token",
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "name": "Tether USD",
+    "decimals": 6,
+    "explorerUrl": "https://arbiscan.io/token/0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   },
+   "refundAddress": {
+    "address": "0x1111111111111111111111111111111111111111",
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   }
+  },
+  {
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+    "symbol": "USDT",
+    "name": "Tether USD",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0xfde4c96c8593536e31f229ea8f37b2ada2699bb2",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "refundAddress": {
+    "address": "0x1111111111111111111111111111111111111111",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   }
+  }
+ ],
+ "origin": {
+  "token": {
+   "kind": "token",
+   "chainId": 42161,
+   "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "decimals": 6,
+   "explorerUrl": "https://arbiscan.io/token/0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+   "priceUsd": 0.999657,
+   "priceUsdAt": "2026-11-14T22:56:02.106Z",
+   "chain": {
+    "chainId": 42161,
+    "name": "arbitrum-one",
+    "displayName": "Arbitrum One",
+    "namespace": "evm",
+    "explorerUrl": "https://arbiscan.io",
+    "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+    "nativeToken": {
+     "symbol": "ETH",
+     "decimals": 18
+    },
+    "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+   }
+  },
+  "amount": "1000000000",
+  "amountUsd": "999.657000000000039108",
+  "maxAmount": "1000000000",
+  "maxAmountUsd": "999.657000000000039108",
+  "depositor": {
+   "address": "0x1111111111111111111111111111111111111111",
+   "chain": {
+    "chainId": 42161,
+    "name": "arbitrum-one",
+    "displayName": "Arbitrum One",
+    "namespace": "evm",
+    "explorerUrl": "https://arbiscan.io",
+    "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+    "nativeToken": {
+     "symbol": "ETH",
+     "decimals": 18
+    },
+    "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+   }
+  }
+ },
+ "destination": {
+  "token": {
+   "kind": "token",
+   "chainId": 8453,
+   "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "symbol": "USDC",
+   "name": "USD Coin",
+   "decimals": 6,
+   "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+   "priceUsd": 0.999657,
+   "priceUsdAt": "2026-11-14T22:56:01.988Z",
+   "chain": {
+    "chainId": 8453,
+    "name": "base",
+    "displayName": "Base",
+    "namespace": "evm",
+    "explorerUrl": "https://basescan.org",
+    "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+    "nativeToken": {
+     "symbol": "ETH",
+     "decimals": 18
+    },
+    "publicRpcUrl": "https://mainnet.base.org"
+   }
+  },
+  "grossAmount": "1000000000",
+  "amount": "999865033",
+  "amountUsd": "999.522079293681031231",
+  "recipient": {
+   "address": "0x1111111111111111111111111111111111111111",
+   "chain": {
+    "chainId": 8453,
+    "name": "base",
+    "displayName": "Base",
+    "namespace": "evm",
+    "explorerUrl": "https://basescan.org",
+    "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+    "nativeToken": {
+     "symbol": "ETH",
+     "decimals": 18
+    },
+    "publicRpcUrl": "https://mainnet.base.org"
+   }
+  },
+  "minAmount": "994165996",
+  "minAmountUsd": "993.824997063371938566"
+ },
+ "fee": {
+  "totalFee": {
+   "amount": "134967",
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "priceUsd": 0.999657,
+    "priceUsdAt": "2026-11-14T22:56:01.988Z",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "0.134920706318999994"
+  },
+  "transferFee": {
+   "amount": "134967",
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "priceUsd": 0.999657,
+    "priceUsdAt": "2026-11-14T22:56:01.988Z",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "0.134920706318999994"
+  },
+  "appFee": {
+   "amount": "0",
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "priceUsd": 0.999657,
+    "priceUsdAt": "2026-11-14T22:56:01.988Z",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "0.000000000000000000"
+  },
+  "maxTransferFee": {
+   "amount": "5834004",
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "priceUsd": 0.999657,
+    "priceUsdAt": "2026-11-14T22:56:01.988Z",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "5.832002936628000178"
+  },
+  "maxTotalFee": {
+   "amount": "5834004",
+   "token": {
+    "kind": "token",
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "name": "USD Coin",
+    "decimals": 6,
+    "explorerUrl": "https://basescan.org/token/0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "priceUsd": 0.999657,
+    "priceUsdAt": "2026-11-14T22:56:01.988Z",
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "5.832002936628000178"
+  }
+ },
+ "gasEstimates": [
+  {
+   "leg": "origin",
+   "effect": "included_in_transfer_fee",
+   "amount": "6865267500000",
+   "token": {
+    "kind": "native",
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "ETH",
+    "decimals": 18,
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   },
+   "amountUsd": "0.011966587450000002",
+   "gasUnits": "325000"
+  },
+  {
+   "leg": "destination",
+   "effect": "included_in_transfer_fee",
+   "amount": "1714522656033",
+   "token": {
+    "kind": "native",
+    "chainId": 8453,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "ETH",
+    "decimals": 18,
+    "chain": {
+     "chainId": 8453,
+     "name": "base",
+     "displayName": "Base",
+     "namespace": "evm",
+     "explorerUrl": "https://basescan.org",
+     "logoUrl": "https://alexandria.across.to/assets/chains/base.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://mainnet.base.org"
+    }
+   },
+   "amountUsd": "0.002987724820000000",
+   "gasUnits": "221560"
+  },
+  {
+   "leg": "origin",
+   "effect": "paid_by_wallet",
+   "actionId": "approval",
+   "gasUnits": "70000",
+   "amount": "1408260000000",
+   "token": {
+    "kind": "native",
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "ETH",
+    "decimals": 18,
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   },
+   "amountUsd": "0.002454780253800000"
+  },
+  {
+   "leg": "origin",
+   "effect": "paid_by_wallet",
+   "actionId": "prefunded-store",
+   "gasUnits": "100000",
+   "amount": "2040000000000",
+   "token": {
+    "kind": "native",
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "name": "ETH",
+    "decimals": 18,
+    "chain": {
+     "chainId": 42161,
+     "name": "arbitrum-one",
+     "displayName": "Arbitrum One",
+     "namespace": "evm",
+     "explorerUrl": "https://arbiscan.io",
+     "logoUrl": "https://alexandria.across.to/assets/chains/arbitrum.svg",
+     "nativeToken": {
+      "symbol": "ETH",
+      "decimals": 18
+     },
+     "publicRpcUrl": "https://arb1.arbitrum.io/rpc"
+    }
+   },
+   "amountUsd": "0.003555985200000000"
+  }
+ ],
+ "nextActions": [
+  {
+   "kind": "approve_token",
+   "id": "approval",
+   "chainId": 42161,
+   "spender": "0x794dbdbdbfd3f8a3b887f4513bf5ff29edd04a94",
+   "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+   "estimatedOriginGas": {
+    "gasUnits": "70000",
+    "amount": "1408260000000",
+    "decimals": 18,
+    "token": {
+     "chainId": 42161,
+     "address": "0x0000000000000000000000000000000000000000"
+    },
+    "amountUsd": "0.002454780253800000"
+   },
+   "tokenAddress": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+   "ecosystem": "evm",
+   "authorization": {
+    "type": "approval",
+    "scope": {
+     "token": {
+      "chainId": 42161,
+      "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831"
+     },
+     "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+     "unlimited": true,
+     "spender": "0x794dbdbdbfd3f8a3b887f4513bf5ff29edd04a94"
+    }
+   }
+  },
+  {
+   "kind": "send_transaction",
+   "id": "prefunded-store",
+   "chainId": 42161,
+   "to": "0x794dbdbdbfd3f8a3b887f4513bf5ff29edd04a94",
+   "data": "0x1e04ce086aca40f35712a0898f000e4d0d596a344d420ff4de739b138f02bac4ba16ba6a000000000000000000000000af88d065e77c8cc2239327c5edb3a432268e5831000000000000000000000000000000000000000000000000000000003b9aca00",
+   "value": "0",
+   "estimatedOriginGas": {
+    "gasUnits": "100000",
+    "amount": "2040000000000",
+    "decimals": 18,
+    "token": {
+     "chainId": 42161,
+     "address": "0x0000000000000000000000000000000000000000"
+    },
+    "amountUsd": "0.003555985200000000"
+   },
+   "ecosystem": "evm"
+  }
+ ],
+ "orderId": "0x6aca40f35712a0898f000e4d0d596a344d420ff4de739b138f02bac4ba16ba6a",
+ "amountType": "exact_input",
+ "refundPolicy": {
+  "supported": false,
+  "reason": "irreversible_rail",
+  "message": "This route does not guarantee an automatic refund. If this transfer is never executed, the input held in escrow can still be returned to you; once execution begins, a refund cannot be guaranteed if the transfer then fails to complete. Unfilled Across deposits remain eligible for an origin-chain refund after their SpokePool expiry and refund-bundle settlement."
+ }
+}

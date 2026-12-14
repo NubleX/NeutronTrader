@@ -109,8 +109,9 @@ class BinanceAdapter extends ExchangeAdapter {
   async subscribeToTicker(symbol, callback) {
     const WebSocket = require('ws');
     const stream = `${this.normalizeSymbol(symbol).toLowerCase()}@ticker`;
+    // Spot Testnet streams moved to stream.testnet.binance.vision; the old host answers the upgrade with 404.
     const host = this.isTestnet
-      ? 'wss://testnet.binance.vision/ws'
+      ? 'wss://stream.testnet.binance.vision/ws'
       : 'wss://stream.binance.com:9443/ws';
     const ws = new WebSocket(`${host}/${stream}`);
     const id = `binance_ticker_${stream}_${Date.now()}`;
@@ -126,7 +127,11 @@ class BinanceAdapter extends ExchangeAdapter {
         });
       } catch { /* ignore */ }
     });
-    ws.on('error', () => {});
+    ws.on('unexpected-response', (_req, res) => {
+      console.warn(`[binance] ticker stream ${stream} refused: HTTP ${res.statusCode}`);
+      ws.terminate();
+    });
+    ws.on('error', (err) => console.warn(`[binance] ticker stream ${stream} error: ${err.message}`));
     this._tickerSubs = this._tickerSubs || new Map();
     this._tickerSubs.set(id, ws);
     return id;

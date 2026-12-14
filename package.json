@@ -1,7 +1,7 @@
 {
   "name": "neutron-trader",
-  "version": "0.4.1",
-  "description": "Multi-exchange algorithmic trading platform with arbitrage detection, listing sniper, and DeFi integration",
+  "version": "0.5.0",
+  "description": "Multi-exchange algorithmic trading platform with a paper desk, arbitrage detection, listing sniper, cross-chain routes and DeFi integration",
   "desktopName": "NeutronTrader",
   "author": {
     "name": "Igor Dunaev (NubleX)",
@@ -14,32 +14,49 @@
     "electron-start": "electron .",
     "dev": "concurrently \"npm run react\" \"wait-on http://localhost:5173 && npm run electron-start\"",
     "build": "vite build",
-    "dist": "npm run build && electron-builder --config electron-builder.js",
+    "engine:install": "cd engine && bun install --frozen-lockfile",
+    "engine:test": "cd engine && bun test",
+    "engine:scrub": "cd engine && bun run scripts/scrubCheck.ts",
+    "engine:build": "cd engine && bun build --compile --target=bun-linux-x64 server.ts --outfile ../build/engine/neutron-engine",
+    "dist": "npm run build && npm run engine:build && electron-builder --config electron-builder.js",
     "clean": "rimraf node_modules package-lock.json dist build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/eb-garamond": "^5.3.1",
+    "@fontsource/share-tech-mono": "^5.3.1",
     "electron-is-dev": "^3.0.1",
     "ethers": "^6.17.0",
     "node-schedule": "^2.1.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
-    "recharts": "^3.10.1",
-    "ws": "^8.22.1"
+    "recharts": "^3.11.0",
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@vitejs/plugin-react": "^6.2.1",
-    "concurrently": "^10.0.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "^45.2.1",
+    "electron": "^45.6.1",
     "electron-builder": "^26.18.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-react": "^7.37.5",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "rimraf": "^6.1.4",
-    "vite": "^8.3.5",
+    "vite": "^8.4.1",
     "wait-on": "^9.5.1"
+  },
+  "overrides": {
+    "tar": "^8.1.8",
+    "cross-spawn": "^7.1.2",
+    "glob@^14": "^14.0.7",
+    "minimatch@>=9 <12": "^11.0.13",
+    "ws": "$ws",
+    "@electron/asar": "^4.3.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

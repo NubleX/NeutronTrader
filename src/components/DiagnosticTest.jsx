@@ -152,7 +152,7 @@ function DiagnosticTest({ apiConfig }) {
           </div>
         ) : (
           <div className="api-status warning">
-            <div className="api-status-icon">⚠️</div>
+            <div className="api-status-icon">!</div>
             <div className="api-status-message">
               API not configured. Please enter your API keys in the Setup tab.
             </div>

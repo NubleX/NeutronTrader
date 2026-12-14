@@ -1,0 +1,90 @@
+/* NeutronTrader theme variants over the Kyber Kraaft tokens (theme.css). Picked with <html data-theme="...">. */
+
+/* A - Granite gold: cool granite greys instead of brown, gold for structure, red for the brand rule and danger. */
+html[data-theme="granite-gold"] {
+  --void: #08090b;
+  --obsidian: #0d0f12;
+  --mahogany: #13161a;
+  --walnut: #1b1f24;
+  --bark: #262b31;
+  --bronze: #3a3226;
+  --cream: #dedad2;
+  --fg-2: #a3a39c;
+  --fg-3: #6e6f6c;
+  --border: rgba(168, 130, 58, 0.14);
+  --border-md: rgba(168, 130, 58, 0.24);
+  --border-lit: rgba(168, 130, 58, 0.42);
+  --glass: linear-gradient(180deg, rgba(20, 23, 27, 0.97), rgba(11, 12, 15, 0.98));
+  --card-bg: var(--mahogany);
+}
+html[data-theme="granite-gold"] .app-header::before { background: var(--red-lit); opacity: 0.85; height: 2px; }
+
+/* B - Granite red: granite greys, red is the action colour (buttons, active tab, selection); gold for the wordmark only. */
+html[data-theme="granite-red"] {
+  --void: #08090b;
+  --obsidian: #0d0f12;
+  --mahogany: #13161a;
+  --walnut: #1b1f24;
+  --bark: #262b31;
+  --cream: #e0ddd6;
+  --fg-2: #a4a49e;
+  --fg-3: #6e6f6c;
+  --border: rgba(190, 196, 204, 0.09);
+  --border-md: rgba(190, 196, 204, 0.16);
+  --border-lit: rgba(191, 48, 48, 0.55);
+  --glass: linear-gradient(180deg, rgba(20, 23, 27, 0.97), rgba(11, 12, 15, 0.98));
+  --card-bg: var(--mahogany);
+}
+html[data-theme="granite-red"] .app-header::before { background: var(--red-lit); opacity: 1; height: 2px; }
+html[data-theme="granite-red"] nav button:hover,
+html[data-theme="granite-red"] nav button.active { color: var(--cream); }
+html[data-theme="granite-red"] nav button::after { background-color: var(--red-lit); height: 2px; }
+html[data-theme="granite-red"] h2 { color: var(--cream); }
+html[data-theme="granite-red"] button:hover:not(:disabled) { color: var(--cream); }
+html[data-theme="granite-red"] input:focus,
+html[data-theme="granite-red"] select:focus { border-color: var(--red-lit); }
+html[data-theme="granite-red"] a { color: #d9746c; border-bottom-color: rgba(191, 48, 48, 0.35); }
+html[data-theme="granite-red"] ::selection { background: var(--red); }
+html[data-theme="granite-red"] input[type="checkbox"] { accent-color: var(--red-lit); }
+
+/* C - Obsidian blood: near-black neutral, panels edged in deep red, gold kept for titles; the most dramatic. */
+html[data-theme="obsidian-red"] {
+  --void: #050505;
+  --obsidian: #0a0a0a;
+  --mahogany: #101010;
+  --walnut: #181616;
+  --bark: #231c1c;
+  --cream: #e4ded3;
+  --fg-2: #a8a098;
+  --fg-3: #706862;
+  --border: rgba(150, 35, 35, 0.22);
+  --border-md: rgba(150, 35, 35, 0.38);
+  --border-lit: rgba(191, 48, 48, 0.65);
+  --glass: linear-gradient(180deg, rgba(18, 14, 14, 0.97), rgba(8, 7, 7, 0.98));
+  --card-bg: var(--mahogany);
+}
+html[data-theme="obsidian-red"] .app-header::before { background: var(--red-lit); opacity: 1; height: 2px; }
+html[data-theme="obsidian-red"] nav button::after { background-color: var(--red-lit); height: 2px; }
+html[data-theme="obsidian-red"] .card,
+html[data-theme="obsidian-red"] .nav-more-menu { border-top: 1px solid var(--red-mid); }
+html[data-theme="obsidian-red"] input:focus,
+html[data-theme="obsidian-red"] select:focus { border-color: var(--red-lit); }
+
+/* D - Steel: lighter blue-grey granite, red actions, gold accents; the calmest for long sessions. */
+html[data-theme="steel"] {
+  --void: #0e1115;
+  --obsidian: #141820;
+  --mahogany: #1a1f27;
+  --walnut: #222832;
+  --bark: #2e3540;
+  --cream: #e6e8ea;
+  --fg-2: #a9b0b8;
+  --fg-3: #737b85;
+  --border: rgba(170, 182, 196, 0.1);
+  --border-md: rgba(170, 182, 196, 0.18);
+  --border-lit: rgba(196, 160, 82, 0.5);
+  --glass: linear-gradient(180deg, rgba(28, 33, 41, 0.97), rgba(18, 21, 27, 0.98));
+  --card-bg: var(--mahogany);
+}
+html[data-theme="steel"] .app-header::before { background: var(--red-lit); opacity: 1; height: 2px; }
+html[data-theme="steel"] nav button::after { background-color: var(--red-lit); height: 2px; }
