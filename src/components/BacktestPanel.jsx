@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { runBacktest, onBacktestProgress } from '../services/backtestService';
 import { listStrategyConfigs, STRATEGY_OPTIONS } from '../services/strategyService';
+import { ExitVariantPicker, VariantResults } from './engine/VariantCompare';
 
 function fmt(n, d = 2) {
   if (n == null || isNaN(n)) return '—';
@@ -18,6 +19,7 @@ const DEFAULT_CONFIG = {
   initialCapital: 10000,
   feeRate: 0.001,
   strategyParams: { fastPeriod: 12, slowPeriod: 26, signalPeriod: 9 },
+  exitVariants: [],
 };
 
 export default function BacktestPanel() {
@@ -40,7 +42,7 @@ export default function BacktestPanel() {
     setResult(null);
     setProgress(0);
     try {
-      const payload = { ...config };
+      const payload = { ...config, strategyParams: { ...config.strategyParams } };
       if (config.strategy === 'composed' && config.composedConfig) {
         payload.composedConfig = config.composedConfig;
       }
@@ -87,7 +89,11 @@ export default function BacktestPanel() {
           </div>
           <div className="form-group">
             <label>Strategy</label>
-            <select value={config.strategy} onChange={e => setConfig(p => ({ ...p, strategy: e.target.value }))}
+            <select value={config.strategy} onChange={e => {
+              const next = STRATEGY_OPTIONS.find(s => s.id === e.target.value);
+              const params = Object.fromEntries((next?.params || []).map(x => [x.key, x.default]));
+              setConfig(p => ({ ...p, strategy: e.target.value, strategyParams: params }));
+            }}
               style={{ width: '100%', padding: '8px', background: '#1a1a1a', color: '#fff', border: '1px solid #333', borderRadius: '4px' }}>
               {STRATEGY_OPTIONS.map(s => (
                 <option key={s.id} value={s.id}>{s.label}</option>
@@ -123,6 +129,7 @@ export default function BacktestPanel() {
             <input type="number" value={config.initialCapital}
               onChange={e => setConfig(p => ({ ...p, initialCapital: parseFloat(e.target.value) }))} />
           </div>
+          <ExitVariantPicker value={config.exitVariants} onChange={v => setConfig(p => ({ ...p, exitVariants: v }))} />
           <button className="primary-btn" onClick={handleRun} disabled={running} style={{ marginTop: '8px' }}>
             {running ? `Running... ${progress}%` : 'Run Backtest'}
           </button>
@@ -164,6 +171,8 @@ export default function BacktestPanel() {
           </ResponsiveContainer>
         </div>
       )}
+
+      {result?.variants && <VariantResults replay={result.variants} />}
 
       {result?.trades?.length > 0 && (
         <div className="card" style={{ padding: '16px' }}>

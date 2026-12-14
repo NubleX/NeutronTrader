@@ -151,6 +151,9 @@ function runStrategy(strategyName, candles, params = {}, currentPrice) {
   return runner(candles, params, currentPrice);
 }
 
+// Rules evaluated by the Bun engine (engine/src/neutron/ta.ts) instead of here.
+const ENGINE_RULES = ['emaCross', 'supertrend', 'vwapReversion', 'atrBreakout'];
+
 function executeComposedStrategy(candles, config, currentPrice) {
   if (!config?.rules?.length) {
     return { action: 'HOLD', reason: 'No strategy rules configured' };
@@ -161,10 +164,29 @@ function executeComposedStrategy(candles, config, currentPrice) {
     weight: rule.weight || 1,
     strategy: rule.strategy,
   }));
+  return combineSignals(signals, config.combineMode);
+}
 
+// Composed strategy where some rules run in the engine. `engineSignal(rule)`
+// resolves to { action, reason } for an engine rule (main.js passes a function
+// that calls the engine's ta.signal); local rules run here as before.
+async function executeComposedStrategyAsync(candles, config, currentPrice, engineSignal) {
+  if (!config?.rules?.length) {
+    return { action: 'HOLD', reason: 'No strategy rules configured', signals: [] };
+  }
+  const signals = await Promise.all(config.rules.map(async rule => {
+    const base = ENGINE_RULES.includes(rule.strategy)
+      ? await engineSignal(rule).catch(e => ({ action: 'HOLD', reason: `engine: ${e.message}` }))
+      : runStrategy(rule.strategy, candles, rule.params || {}, currentPrice);
+    return { ...base, weight: rule.weight || 1, strategy: rule.strategy };
+  }));
+  return { ...combineSignals(signals, config.combineMode), signals };
+}
+
+function combineSignals(signals, combineMode) {
   const buys = signals.filter(s => s.action === 'BUY');
   const sells = signals.filter(s => s.action === 'SELL');
-  const mode = config.combineMode || 'AND';
+  const mode = combineMode || 'AND';
 
   if (mode === 'OR') {
     if (buys.length > 0) {
@@ -269,6 +291,38 @@ function validateComposedConfig(config, options = {}) {
         errors.push(`Rule ${n} (MACD): fast period (${fast}) must be less than slow period (${slow}) — standard MACD requires fast < slow.`);
       }
     }
+
+    if (rule.strategy === 'emaCross') {
+      const fast = p.fastPeriod ?? 9;
+      const slow = p.slowPeriod ?? 21;
+      if (fast >= slow) {
+        errors.push(`Rule ${n} (EMA cross): fast period (${fast}) must be less than slow period (${slow}).`);
+      }
+      if (slow > CANDLE_WINDOW * 4) {
+        errors.push(`Rule ${n} (EMA cross): slow period (${slow}) needs more candles than the bot fetches (${CANDLE_WINDOW * 4}).`);
+      }
+    }
+
+    if (rule.strategy === 'supertrend') {
+      const mult = p.multiplier ?? 3;
+      if (mult < 0.5 || mult > 10) {
+        errors.push(`Rule ${n} (Supertrend): multiplier (${mult}) must be between 0.5 and 10.`);
+      }
+    }
+
+    if (rule.strategy === 'vwapReversion') {
+      const band = p.bandPct ?? 1;
+      if (band < 0.05 || band > 20) {
+        errors.push(`Rule ${n} (VWAP): band (${band}%) must be between 0.05% and 20%.`);
+      }
+    }
+
+    if (rule.strategy === 'atrBreakout') {
+      const k = p.k ?? 1.5;
+      if (k < 0.1 || k > 10) {
+        errors.push(`Rule ${n} (ATR breakout): k (${k}) must be between 0.1 and 10.`);
+      }
+    }
   });
 
   // Detect contradictory strategy pairs under AND mode
@@ -293,6 +347,9 @@ module.exports = {
   executeMACDStrategy,
   runStrategy,
   executeComposedStrategy,
+  executeComposedStrategyAsync,
+  combineSignals,
   validateComposedConfig,
+  ENGINE_RULES,
   STRATEGY_RUNNERS,
 };

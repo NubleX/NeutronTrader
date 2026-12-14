@@ -1,6 +1,23 @@
 # NeutronTrader Roadmap
 
-## v0.4.2 <- current
+## v0.5.0-alpha.0 <- current
+
+- [x] **Engine sidecar** - Bun + strict TypeScript, stdio RPC, supervised and restarted by Electron main
+- [x] **Paper desk** - paper bots with fees, slippage, risk gate and several exit policies booked side by side
+- [x] **Performance reporting** - per strategy / exit / symbol / exchange: win rate, Sharpe per trade, t-stat, max drawdown, profit factor
+- [x] **More indicators** - EMA cross, Supertrend, session VWAP, ATR breakout in Composer, bot and backtest
+- [x] **Backtest exit policies** - the same signals replayed through each exit policy
+- [x] **Cross-chain routes** - risk-scored USDC route quotes (read-only)
+- [x] **Funding carry** - Hyperliquid funding scan and carry replay (read-only)
+- [x] **Solana market data** - trending pools, per-mint view, cross-venue spread alerts
+- [x] **Optional engine modules** - a Solana launch engine module can be installed under Exchanges > Engine
+- [x] **Automated test suite (engine)** - bun test over the engine modules
+- [x] **Durable paper sessions** - bots, open positions, cash and risk state survive engine and app restarts
+- [ ] DeFi arbitrage: CEX spot vs DEX pool deltas through the engine's market-data peers
+
+---
+
+## v0.4.2
 
 - [x] **Dependency security sweep** - `npm audit fix` across the lockfile (shell-quote, axios, undici, tar, joi, brace-expansion, electron)
 - [ ] Remaining: 7 moderate `sprintf-js` findings via electron-builder (build-time only; awaiting upstream fix)
@@ -44,7 +61,7 @@ What shipped in this release:
 - [ ] **Multi-pair bot** — run scheduled bot on multiple pairs with shared risk budget
 - [ ] **DeFi arbitrage** — CEX spot vs DEX pool price deltas
 - [ ] **Custom strategy JSON** — define strategy logic as JSON rules, no code changes
-- [ ] **Performance reporting** — per-strategy win rate, Sharpe, max drawdown charts
+- [x] **Performance reporting** - per-strategy win rate, Sharpe, max drawdown (table; charts still open)
 
 ---
 
@@ -54,7 +71,7 @@ What shipped in this release:
 - [ ] **Full audit of key vault and encryption layer**
 - [ ] **Strategy marketplace / import**
 - [ ] **Complete documentation and user guide**
-- [ ] **Automated test suite**
+- [ ] **Automated test suite** (engine done in v0.5.0-alpha.0; Electron main and renderer still open)
 
 ---
 

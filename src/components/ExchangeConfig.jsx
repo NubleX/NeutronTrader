@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { listExchanges, configureExchange, pingExchange, setExchangeMode } from '../services/multiExchangeService';
+import { EngineSettings } from './engine/EngineSettings';
 
 const SUPPORTED_EXCHANGES = [
   { id: 'binance',  label: 'Binance',   hasPassphrase: false, supportsModeToggle: true, testnetNote: 'testnet.binance.vision' },
@@ -185,6 +186,8 @@ export default function ExchangeConfig() {
           onModeChange={handleModeChange}
         />
       ))}
+
+      <EngineSettings />
 
       {Object.keys(pingResults).length > 0 && (
         <div className="card" style={{ marginTop: '16px' }}>

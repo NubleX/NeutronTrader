@@ -1,10 +1,10 @@
 <div align="center">
   <img src="assets/neutron_logo.jpg" alt="NeutronTrader Logo" width="600"/>
 
-# NeutronTrader v0.4.2
+# NeutronTrader v0.5.0-alpha.0
 
 ![License](https://img.shields.io/badge/license-GPL%20v3-blue.svg)
-![Version](https://img.shields.io/badge/version-0.4.2-orange.svg)
+![Version](https://img.shields.io/badge/version-0.5.0--alpha.0-orange.svg)
 ![Platform](https://img.shields.io/badge/platform-Linux-lightgrey.svg)
 ![Language](https://img.shields.io/badge/language-JavaScript%20%2B%20React-yellow.svg)
 ![Status](https://img.shields.io/badge/status-alpha--development-orange.svg)
@@ -13,7 +13,7 @@
 
 ## ⚠️ ALPHA VERSION WARNING ⚠️
 
-### Version: 0.4.2
+### Version: 0.5.0-alpha.0
 
 **A multi-exchange algorithmic trading desktop platform with live arbitrage detection, listing sniper, strategy backtesting, and DeFi integration — built with Electron and React.**
 
@@ -28,6 +28,19 @@ NeutronTrader started as a single-exchange Binance testnet bot and has grown int
 Everything runs as a desktop app via Electron — no cloud dependency, no subscription, no custody of your keys.
 
 ---
+
+## What's New in v0.5.0-alpha.0
+
+A Bun engine sidecar joins the Electron app. It runs paper trading, extra indicators, cross-chain routes, funding carry and Solana market data, and can load a private strategy plugin. Everything in it is paper or read-only: it holds no signing key and places no order.
+
+- **Paper desk** (Paper tab) - paper bots on public candles from any of the five exchanges. Each signal is booked through several exit policies side by side (signal exits, take-profit plus trail, ATR stop and trail, time stop) by a paper broker with fees, slippage and a risk gate. Bots, open positions and trades survive restarts.
+- **Performance report** - per strategy, exit policy, symbol or exchange: win rate, net P&L, average return, per-trade Sharpe and t-stat, max drawdown, profit factor.
+- **Engine indicators** - EMA cross, Supertrend, session VWAP reversion and ATR breakout, usable in the Strategy Composer, the bot and the backtest.
+- **Backtest exit policies** - replay the same backtest signals through the exit policies and compare them.
+- **Markets tab** - risk-scored cross-chain USDC routes (LI.FI, deBridge, Relay, NEAR Intents, Across with a key), each scored on bridge design and incident history; Hyperliquid funding rates with a 30-day carry replay after fees.
+- **Solana tab** - trending pools from GeckoTerminal and DexScreener with a momentum score, per-mint lookup across sources, cross-venue spread alerts. With the optional launch engine module installed: a Solana launch engine (paper) and a minter census.
+- **Optional engine modules** - Exchanges > Engine can load an extra engine module from a folder (with a confirmation). None ships with NeutronTrader; everything else works without one.
+- **Engine tests** - `npm run engine:test` (bun test).
 
 ## What's New in v0.4.2
 
@@ -127,6 +140,7 @@ Security maintenance release, no feature changes:
 
 - Node.js v18 or higher
 - npm
+- [Bun](https://bun.sh) 1.3+ (runs and builds the engine sidecar; the packaged app ships a compiled engine and needs Bun only for an optional engine module)
 
 ### Build from source
 
@@ -134,6 +148,7 @@ Security maintenance release, no feature changes:
 git clone https://github.com/NubleX/NeutronTrader.git
 cd NeutronTrader
 npm install
+npm run engine:install
 ```
 
 ### Running
@@ -142,8 +157,12 @@ npm install
 # Development (Vite dev server + Electron, hot-reload)
 npm run dev
 
-# Production build (React → dist/, then package)
+# Production build (React → dist/, compiled engine → build/engine/, then package)
 npm run dist
+
+# Engine tests and the scrub check run before committing engine/
+npm run engine:test
+npm run engine:scrub
 ```
 
 The dev server runs on port **5173**. On Linux, Electron may need `--no-sandbox` if running as root (Kali):
@@ -222,7 +241,19 @@ electron/
   defi/                  ← chainManager, walletManager (lazy-loaded)
   security/              ← keyVault (AES-256-GCM)
   storageService.js      ← Trade history and settings (JSON file DB)
+  engineHost.js          ← Spawns and supervises the Bun engine; stdio JSON RPC; restarts it on a crash
+  paperBotHost.js        ← Paper bots: public candles → strategy → engine paper desk
   preload.js             ← contextBridge → window.electronAPI
+
+engine/                  ← Bun + strict TypeScript sidecar (paper and read-only)
+  server.ts              ← Newline-delimited JSON RPC on stdin/stdout, no network port
+  src/neutron/           ← RPC methods, paper desk, exit variants, TA rules, performance, routes, carry
+  src/paper/ exec/ risk/ ← Paper ledger and broker, executor seam, risk manager
+  src/signals/           ← Indicators (EMA, ATR, Supertrend, VWAP) and the momentum display score
+  src/data/              ← Rate governor, Solana market-data peers (GeckoTerminal, DexScreener, Birdeye)
+  src/routes/ carry/     ← Cross-chain route quotes and risk; Hyperliquid funding
+  src/plugin/            ← Contract and loader for optional engine modules
+  scripts/scrubCheck.ts  ← Fails on unreviewed addresses, secrets, home paths and research figures in engine/
 
 src/
   App.jsx                ← Tab navigation

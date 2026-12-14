@@ -35,3 +35,13 @@ testnetconnection.js
 main_backup.js
 
 CLAUDE.md
+
+# Session memory of the remember plugin
+.remember/
+
+# Private notes and prototypes, never published
+/addresses
+/src/components/enhanced/core/
+
+# Local Claude Code settings
+.claude/settings.local.json

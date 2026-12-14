@@ -14,21 +14,58 @@ import ExchangeConfig from './components/ExchangeConfig';
 import PortfolioPanel from './components/PortfolioPanel';
 import BacktestPanel from './components/BacktestPanel';
 import StrategyComposer from './components/StrategyComposer';
+import { PaperPanel } from './components/engine/PaperPanel';
+import { SolanaPanel } from './components/engine/SolanaPanel';
+import { MarketsPanel } from './components/engine/MarketsPanel';
+import { EngineStatusBadge } from './components/engine/EngineStatusBadge';
 import './styles';
 
+// The main row; the rest sits under "More" so the header fits a laptop screen.
 const TABS = [
   { id: 'dashboard',  label: 'Dashboard' },
-  { id: 'portfolio',  label: 'Portfolio' },
-  { id: 'setup',      label: 'Setup' },
+  { id: 'paper',      label: 'Paper' },
   { id: 'composer',   label: 'Composer' },
   { id: 'backtest',   label: 'Backtest' },
+  { id: 'solana',     label: 'Solana' },
+  { id: 'markets',    label: 'Markets' },
   { id: 'history',    label: 'History' },
+];
+
+const MORE_TABS = [
+  { id: 'portfolio',  label: 'Portfolio' },
+  { id: 'setup',      label: 'Setup (testnet bot)' },
   { id: 'arbitrage',  label: 'Arbitrage' },
   { id: 'sniper',     label: 'Sniper' },
   { id: 'wallets',    label: 'Wallets' },
   { id: 'exchanges',  label: 'Exchanges' },
   { id: 'diagnostic', label: 'Diagnostic' },
 ];
+
+function MoreMenu({ activeTab, onSelect }) {
+  const [open, setOpen] = useState(false);
+  const current = MORE_TABS.find(t => t.id === activeTab);
+  return (
+    <div className="nav-more" onMouseLeave={() => setOpen(false)}>
+      <button className={current ? 'active' : ''} onClick={() => setOpen(o => !o)} aria-haspopup="menu" aria-expanded={open}>
+        {current ? current.label : 'More'} ▾
+      </button>
+      {open && (
+        <div className="nav-more-menu" role="menu">
+          {MORE_TABS.map(tab => (
+            <button
+              key={tab.id}
+              role="menuitem"
+              className={activeTab === tab.id ? 'active' : ''}
+              onClick={() => { onSelect(tab.id); setOpen(false); }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -37,7 +74,10 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>NeutronTrader</h1>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <h1>NeutronTrader</h1>
+          <EngineStatusBadge />
+        </div>
         <nav>
           {TABS.map(tab => (
             <button
@@ -48,6 +88,7 @@ function App() {
               {tab.label}
             </button>
           ))}
+          <MoreMenu activeTab={activeTab} onSelect={setActiveTab} />
         </nav>
       </header>
 
@@ -72,6 +113,9 @@ function App() {
         {activeTab === 'composer'   && <StrategyComposer />}
         {activeTab === 'backtest'  && <BacktestPanel />}
         {activeTab === 'history'    && <TradingHistory apiConfig={{}} />}
+        {activeTab === 'paper'      && <PaperPanel />}
+        {activeTab === 'solana'     && <SolanaPanel />}
+        {activeTab === 'markets'    && <MarketsPanel />}
         {activeTab === 'arbitrage'  && <ArbitragePanel />}
         {activeTab === 'sniper'     && <SniperPanel />}
         {activeTab === 'wallets'    && <WalletManager />}

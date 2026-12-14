@@ -1,0 +1,185 @@
+[
+ {
+  "date": 1647475200,
+  "name": "ApeCoin",
+  "classification": "Governance",
+  "technique": "Flashloan Governance Attack",
+  "amount": 820000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "Token",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "2665",
+  "language": null
+ },
+ {
+  "date": 1642464000,
+  "name": "Multichain",
+  "classification": "Input Validation",
+  "technique": "Missing Input Validation",
+  "amount": 1400000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "591",
+  "language": "Solidity"
+ },
+ {
+  "date": 1680480000,
+  "name": "MEV-Boost Relay",
+  "classification": "Frontend & Infrastructure",
+  "technique": "Key Leaked via Infrastructure",
+  "amount": 20000000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "Other",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": null
+ },
+ {
+  "date": 1784246400,
+  "name": "Across",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Spoofed Event Log",
+  "amount": 4500000,
+  "chain": [
+   "Solana"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "1207",
+  "language": "Rust"
+ },
+ {
+  "date": 1721088000,
+  "name": "LiFi Finance",
+  "classification": "Access Control",
+  "technique": "Token Approval Abuse",
+  "amount": 9730000,
+  "chain": [
+   "zkSync Era",
+   "Linea",
+   "Metis"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Solidity"
+ },
+ {
+  "date": 1688688000,
+  "name": "Multichain",
+  "classification": "Key Compromise",
+  "technique": "Validator Key Compromised",
+  "amount": 126000000,
+  "chain": [
+   "Moonriver",
+   "BSC",
+   "Fantom"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "591",
+  "language": null
+ },
+ {
+  "date": 1647820800,
+  "name": "LI.FI",
+  "classification": "Access Control",
+  "technique": "Token Approval Abuse",
+  "amount": 600000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": false,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": null,
+  "language": "Solidity"
+ },
+ {
+  "date": 1625875200,
+  "name": "Multichain",
+  "classification": "Key Compromise",
+  "technique": "Weak Key Generation",
+  "amount": 7900000,
+  "chain": [
+   "Ethereum",
+   "BSC",
+   "Fantom"
+  ],
+  "bridgeHack": true,
+  "targetType": "CEX",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "591",
+  "language": "Solidity"
+ },
+ {
+  "date": 1676419200,
+  "name": "Multichain",
+  "classification": "Input Validation",
+  "technique": "Signature Verification Flaw",
+  "amount": 130000,
+  "chain": [
+   "Ethereum"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "591",
+  "language": "Solidity"
+ },
+ {
+  "date": 1794268800,
+  "name": "Across",
+  "classification": "Frontend & Infrastructure",
+  "technique": "DNS Hijack",
+  "amount": null,
+  "chain": [
+   "Plasma"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "1207",
+  "language": null
+ },
+ {
+  "date": 1790812800,
+  "name": "NEAR Intents",
+  "classification": "Bridge & Cross-Chain",
+  "technique": "Bridge Logic Flaw",
+  "amount": 3800000,
+  "chain": [
+   "BSC"
+  ],
+  "bridgeHack": true,
+  "targetType": "DeFi Protocol",
+  "source": "",
+  "returnedFunds": null,
+  "defillamaId": "6225",
+  "parentProtocolId": "parent#near-protocol",
+  "language": "Solidity"
+ }
+]

@@ -60,14 +60,40 @@ body {
 
 nav {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.nav-more {
+  position: relative;
+}
+
+.nav-more-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 190px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  z-index: 200;
+}
+
+.nav-more-menu button {
+  text-align: left;
+  width: 100%;
+  font-size: 0.95rem;
 }
 
 nav button {
   background: none;
   border: none;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
   cursor: pointer;
   position: relative;
   color: var(--text);

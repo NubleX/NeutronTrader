@@ -28,6 +28,10 @@ export const STRATEGY_HELP = {
   sma: 'Compares short-term vs long-term average price. Bullish when short MA crosses above long MA. Short period must be less than long period.',
   bollingerBands: 'Buys when price hits the lower band (statistically cheap), sells at upper band. Period must fit within the candle window (50 bars).',
   macd: 'Trend-following momentum indicator. Buy on bullish crossover (MACD line crosses above signal). Fast EMA must be less than slow EMA.',
+  emaCross: 'Engine rule. Buy when the fast EMA crosses above the slow EMA on the last closed bar, sell on the cross below. Fast must be below slow.',
+  supertrend: 'Engine rule. ATR-based trend line: buy when it flips up, sell when it flips down. A higher multiplier flips less often.',
+  vwapReversion: 'Engine rule. Session VWAP (resets 00:00 UTC): buy a stretch of band % below it, sell the same stretch above it.',
+  atrBreakout: 'Engine rule. A close that moves more than k x ATR from the previous close: buy on the up move, sell on the down move.',
 };
 
 export async function validateStrategyConfig(config, options = {}) {
@@ -54,5 +58,21 @@ export const STRATEGY_OPTIONS = [
     { key: 'fastPeriod', label: 'Fast EMA', type: 'number', default: 12 },
     { key: 'slowPeriod', label: 'Slow EMA', type: 'number', default: 26 },
     { key: 'signalPeriod', label: 'Signal', type: 'number', default: 9 },
+  ]},
+  // Engine rules: evaluated by the Bun engine (engine/src/neutron/ta.ts).
+  { id: 'emaCross', label: 'EMA Cross (engine)', engine: true, params: [
+    { key: 'fastPeriod', label: 'Fast EMA', type: 'number', default: 9 },
+    { key: 'slowPeriod', label: 'Slow EMA', type: 'number', default: 21 },
+  ]},
+  { id: 'supertrend', label: 'Supertrend (engine)', engine: true, params: [
+    { key: 'atrPeriod', label: 'ATR Period', type: 'number', default: 10 },
+    { key: 'multiplier', label: 'Multiplier', type: 'number', default: 3 },
+  ]},
+  { id: 'vwapReversion', label: 'VWAP Reversion (engine)', engine: true, params: [
+    { key: 'bandPct', label: 'Band %', type: 'number', default: 1 },
+  ]},
+  { id: 'atrBreakout', label: 'ATR Breakout (engine)', engine: true, params: [
+    { key: 'period', label: 'ATR Period', type: 'number', default: 14 },
+    { key: 'k', label: 'k x ATR', type: 'number', default: 1.5 },
   ]},
 ];
