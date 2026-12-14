@@ -373,7 +373,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
 
   // Bun engine sidecar (paper only): paper desk, TA rules, routes, carry,
-  // Solana market data and the optional private strategy plugin.
+  // Solana market data, Solana pools and DEX gaps.
   // Every call resolves to { success, data } or { success: false, error }.
   engine: {
     ping: () => ipcRenderer.invoke('engine:engine.ping'),
@@ -419,18 +419,14 @@ contextBridge.exposeInMainWorld('electronAPI', {
     trending: (params) => ipcRenderer.invoke('engine:market.trending', params),
     mint: (params) => ipcRenderer.invoke('engine:market.mint', params),
     arb: (params) => ipcRenderer.invoke('engine:market.arb', params),
+    dexGaps: (params) => ipcRenderer.invoke('engine:arb.dexGaps', params),
   },
 
-  plugin: {
-    status: () => ipcRenderer.invoke('engine:plugin.status'),
-    start: () => ipcRenderer.invoke('engine:plugin.start'),
-    stop: () => ipcRenderer.invoke('engine:plugin.stop'),
-    snapshot: (params) => ipcRenderer.invoke('engine:plugin.snapshot', params),
-    command: (params) => ipcRenderer.invoke('engine:plugin.command', params),
-    getPath: () => ipcRenderer.invoke('engine:plugin:getPath'),
-    setPath: (dir) => ipcRenderer.invoke('engine:plugin:setPath', dir),
-    chooseFolder: () => ipcRenderer.invoke('engine:plugin:choose'),
+  pools: {
+    lookup: (params) => ipcRenderer.invoke('engine:pools.lookup', params),
+    solUsd: () => ipcRenderer.invoke('engine:pools.solUsd'),
   },
+
 
   // File system operations (for trading logs, configs, etc.)
   fs: {

@@ -9,7 +9,7 @@
 import { RiskManager } from '../risk/riskManager.ts';
 import { PaperLedger, type Position, type TierRule } from './ledger.ts';
 import type { Scored } from '../signals/momentum.ts';
-import { DEFAULT_EXIT_POLICY, evaluateExit, type ExitPolicy, type ExitReason } from './exitPolicy.ts';
+import { DEFAULT_EXIT_POLICY, evaluateExit, markSplitDue, tookProfit, venueChanged, type ExitPolicy, type ExitReason } from './exitPolicy.ts';
 import { PaperExecutor, driveSync, type Decision, type Fill, type OrderIntent, type PositionBook, type SyncExecutor } from '../exec/executor.ts';
 
 // Per-call market context. Everything is optional so a bare step() keeps
@@ -21,12 +21,14 @@ export interface StepContext {
   stopPct?: number; // initial stop for a position opened by this call (negative %)
   size?: number; // gross size for a position opened by this call; defaults to the ledger's size
   atrPct?: number | null; // 1m ATR % at entry, stored on a position opened by this call (chandelier trail)
+  progress?: number | null; // 0..1 toward the market's known end (progress-mark exit)
+  venue?: string | null; // where the market trades now (venue-change rule)
 }
 
 // Whether a SELL signal may close this position now: the exit policy can ask for a minimum hold, several
 // consecutive SELLs, and leave a free-rolling remainder (first tier taken) to the trail.
 export function signalSellAllowed(pos: Position, nowMs: number, exits: ExitPolicy): boolean {
-  if (exits.freeRoll && pos.tiersHit.length > 0) return false;
+  if (exits.freeRoll && tookProfit(pos)) return false;
   if (exits.minHoldMin > 0 && nowMs - pos.openedAtMs < exits.minHoldMin * 60_000) return false;
   return pos.sellStreak >= Math.max(1, exits.sellConfirmSteps);
 }
@@ -42,7 +44,8 @@ export type BrokerEvent =
   | { type: 'open'; pool: string; price: number; score: number }
   | { type: 'cooldown'; pool: string }
   | { type: 'close'; pool: string; price: number; pnl: number; reason: string; frac?: number }
-  | { type: 'risk-rejected'; pool: string; reason: string };
+  | { type: 'risk-rejected'; pool: string; reason: string }
+  | { type: 'venue'; pool: string; from: string; to: string; price: number };
 
 export class PaperBroker {
   readonly risk: RiskManager;
@@ -131,13 +134,31 @@ export class PaperBroker {
       const changePct = (priceNow / pos.entryPrice - 1) * 100;
 
       const roundTripFeePct = (book.cfg.swapFeePct + pos.transferTaxPct) * 2 * 100;
-      const exit = evaluateExit(pos, { priceNow, nowMs, liquidityUsd: ctx.liquidityUsd, hazard: ctx.hazard }, this.exits, roundTripFeePct);
+      // The market moved venue: with 'hold' the position stays and its trail re-arms from the new venue's price.
+      if (venueChanged(pos, ctx.venue) && this.exits.onVenueChange === 'hold') {
+        events.push({ type: 'venue', pool: scored.pool, from: pos.venue!, to: ctx.venue!, price: priceNow });
+        pos.venue = ctx.venue!;
+        pos.highWaterPrice = priceNow;
+      } else if (!pos.venue && ctx.venue) pos.venue = ctx.venue;
+      const exit = evaluateExit(pos, { priceNow, nowMs, liquidityUsd: ctx.liquidityUsd, hazard: ctx.hazard, progress: ctx.progress, venue: ctx.venue }, this.exits, roundTripFeePct);
       if (exit) {
         const fill: Fill = yield intent({ side: 'sell', reason: exit.reason });
         if (!fill.ok) return events;
         if (fill.closed) events.push({ type: 'close', pool: scored.pool, price: priceNow, pnl: fill.closed.pnl, reason: exit.reason });
         this.risk.recordClose(scored.pool, fill.closed?.pnl ?? 0);
         return events;
+      }
+
+      const splitFrac = markSplitDue(pos, ctx.progress, this.exits);
+      if (splitFrac !== null) {
+        const fill: Fill = yield intent({ side: 'sell', reason: 'progress-mark', frac: splitFrac });
+        const trade = fill.ok ? fill.closed : undefined;
+        if (trade) {
+          pos.markHit = true;
+          events.push({ type: 'close', pool: scored.pool, price: priceNow, pnl: trade.pnl, reason: 'progress-mark', frac: trade.frac });
+          if (book.open.has(scored.pool)) this.risk.recordPartial(scored.pool, trade.pnl);
+          else this.risk.recordClose(scored.pool, trade.pnl);
+        }
       }
 
       for (const tier of pos.tiers) {
@@ -200,7 +221,7 @@ export class PaperBroker {
       open: {
         tiers,
         transferTaxPct,
-        options: { stopPct: ctx.stopPct, entryLiquidityUsd: ctx.liquidityUsd ?? null, nowMs, atrPct: ctx.atrPct ?? null },
+        options: { stopPct: ctx.stopPct, entryLiquidityUsd: ctx.liquidityUsd ?? null, nowMs, atrPct: ctx.atrPct ?? null, venue: ctx.venue ?? null },
       },
     });
     if (!fill.ok) {

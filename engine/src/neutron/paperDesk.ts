@@ -32,6 +32,10 @@ export interface SessionConfig {
   slippageBps: number;
   variants: string[];
   dayLossQuote: number;
+  // Market-event exits applied on top of every variant (off unless set): see ExitPolicy.
+  progressMark?: number;
+  markSplitFrac?: number;
+  onVenueChange?: 'hold' | 'exit';
 }
 
 interface Book {
@@ -87,7 +91,8 @@ function makeBooks(cfg: SessionConfig, maxConsecutiveLosses: number): Book[] {
   return cfg.variants.map((vid) => {
     const variant = VARIANTS[vid]!;
     const ledger = new PaperLedger({ size: cfg.sizeQuote, swapFeePct: cfg.feePct, startingBalance: cfg.startBalance, stopLossPct: variant.stopPct(null) }, 0);
-    const broker = new PaperBroker({ perTrade: cfg.sizeQuote, dayLoss: cfg.dayLossQuote, maxOpen: 1, maxConsecutiveLosses }, undefined, variant.exits);
+    const exits = { ...variant.exits, progressMark: cfg.progressMark ?? 0, markSplitFrac: cfg.markSplitFrac ?? 1, onVenueChange: cfg.onVenueChange ?? 'hold' };
+    const broker = new PaperBroker({ perTrade: cfg.sizeQuote, dayLoss: cfg.dayLossQuote, maxOpen: 1, maxConsecutiveLosses }, undefined, exits);
     return { variant, ledger, broker };
   });
 }
@@ -183,6 +188,9 @@ export class PaperDesk {
       slippageBps: optNum(o, 'slippageBps', { min: 0, max: 500 }) ?? 5,
       variants: [...new Set(variants)],
       dayLossQuote: optNum(o, 'dayLossQuote', { min: 0, max: 1e9 }) ?? sizeQuote * 3,
+      progressMark: optNum(o, 'progressMark', { min: 0, max: 1 }) ?? 0,
+      markSplitFrac: optNum(o, 'markSplitFrac', { min: 0.01, max: 1 }) ?? 1,
+      onVenueChange: o.onVenueChange === undefined ? 'hold' : oneOf(o, 'onVenueChange', ['hold', 'exit'] as const),
     };
     const id = `pb-${Date.now().toString(36)}-${(this.seq++).toString(36)}`;
     const books = makeBooks(cfg, 6);
@@ -202,6 +210,8 @@ export class PaperDesk {
     const reason = optStr(o, 'reason', { max: 300 }) ?? '';
     const nowMs = optNum(o, 'nowMs', { min: 0 }) ?? Date.now();
     const nowIso = new Date(nowMs).toISOString();
+    const progress = optNum(o, 'progress', { min: 0, max: 1 }) ?? null;
+    const venue = optStr(o, 'venue', { max: 60 }) ?? null;
     const bars = o.candles === undefined ? [] : toBars(arr(o, 'candles', 5000));
     const atrPct = bars.length ? atrPctOf(bars) : null;
     const pool = `${session.cfg.exchange}:${session.cfg.symbol}`;
@@ -217,7 +227,7 @@ export class PaperDesk {
     const out: Array<BrokerEvent & { variant: string }> = [];
     for (const book of session.books) {
       const exec = new RecordingExecutor(book.ledger, { slippageBps: session.cfg.slippageBps });
-      const events = book.broker.step(book.ledger, scored, price, nowIso, book.variant.tiers, 0, { nowMs, atrPct, stopPct: book.variant.stopPct(atrPct) }, exec);
+      const events = book.broker.step(book.ledger, scored, price, nowIso, book.variant.tiers, 0, { nowMs, atrPct, stopPct: book.variant.stopPct(atrPct), progress, venue }, exec);
       for (const t of exec.closes) {
         this.tradebook.record({
           pool,

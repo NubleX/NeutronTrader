@@ -6,8 +6,8 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export type SourceId = 'gecko' | 'coingecko' | 'dexscreener' | 'birdeye' | 'solanatracker' | 'solanatracker_trades' | 'solanatracker_trending' | 'jupiter' | 'raydium' | 'orca' | 'meteora' | 'helius_launch' | 'metadata' | 'hyperliquid' | 'defillama' | 'goplus';
-export const SOURCE_IDS: readonly SourceId[] = ['gecko', 'coingecko', 'dexscreener', 'birdeye', 'solanatracker', 'solanatracker_trades', 'solanatracker_trending', 'jupiter', 'raydium', 'orca', 'meteora', 'helius_launch', 'metadata', 'hyperliquid', 'defillama', 'goplus'];
+export type SourceId = 'gecko' | 'coingecko' | 'dexscreener' | 'birdeye' | 'solanatracker' | 'solanatracker_trades' | 'solanatracker_trending' | 'jupiter' | 'raydium' | 'orca' | 'meteora' | 'solana_rpc' | 'hyperliquid' | 'defillama' | 'goplus';
+export const SOURCE_IDS: readonly SourceId[] = ['gecko', 'coingecko', 'dexscreener', 'birdeye', 'solanatracker', 'solanatracker_trades', 'solanatracker_trending', 'jupiter', 'raydium', 'orca', 'meteora', 'solana_rpc', 'hyperliquid', 'defillama', 'goplus'];
 
 export interface SourceLimit {
   perMin: number;
@@ -28,9 +28,8 @@ export const SOURCE_LIMITS: Record<SourceId, SourceLimit> = {
   raydium: { perMin: 20, burst: 3 },
   orca: { perMin: 20, burst: 3 },
   meteora: { perMin: 20, burst: 3 },
-  // Helius RPC reads (Solana launch data for a strategy plugin).
-  helius_launch: { perMin: 600, burst: 60 },
-  metadata: { perMin: 180, burst: 20 }, // launch metadata JSON (IPFS gateways, launcher hosts), websites and RDAP
+  // Solana JSON-RPC reads (pool accounts): public mainnet RPC or a Helius key.
+  solana_rpc: { perMin: 120, burst: 20 },
   // Carry: Hyperliquid's public /info allows 1200 weight per minute per IP (fundingHistory and l2Book weigh 20); DefiLlama
   // free about 500 calls per 5 minutes.
   hyperliquid: { perMin: 40, burst: 10 },
@@ -41,14 +40,14 @@ export const SOURCE_LIMITS: Record<SourceId, SourceLimit> = {
 // SolanaTracker Data API free plan: 2,500 credits/month (~1 credit per call).
 // CoinGecko Demo plan: 10,000 calls/month (cap leaves headroom).
 // Chart + trades caps leave headroom; counters persist across restarts.
-// Helius free plan: about 1M credits a month; NEUTRON_HELIUS_MONTHLY_CAP caps what this source may spend.
-const heliusLaunchCap = Number(process.env.NEUTRON_HELIUS_MONTHLY_CAP);
+// Helius free plan: about 1M credits a month; NEUTRON_RPC_MONTHLY_CAP caps what Solana RPC reads may spend.
+const rpcCap = Number(process.env.NEUTRON_RPC_MONTHLY_CAP);
 export const SOURCE_MONTHLY_CAPS: Partial<Record<SourceId, number>> = {
   solanatracker: 1500,
   solanatracker_trades: 500,
   solanatracker_trending: 100,
   coingecko: 9000,
-  helius_launch: Number.isFinite(heliusLaunchCap) && heliusLaunchCap >= 0 ? heliusLaunchCap : 300_000,
+  solana_rpc: Number.isFinite(rpcCap) && rpcCap >= 0 ? rpcCap : 300_000,
 };
 export const DEFAULT_USAGE_PATH = 'data/governorUsage.json';
 const USAGE_SAVE_MIN_MS = 10_000;
@@ -94,12 +93,24 @@ export class SourceCoolingError extends Error {
   }
 }
 
+// A URL safe to log: query values whose name looks like a credential are masked (Helius, for one, takes its key as
+// ?api-key=), so an HTTP error never carries a key into the feed, logs or a screenshot.
+export function redactUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    for (const name of [...u.searchParams.keys()]) if (/key|token|secret|auth|sig/i.test(name)) u.searchParams.set(name, '***');
+    return u.toString().replaceAll('%2A%2A%2A', '***');
+  } catch {
+    return url.replace(/([?&][^=&]*(?:key|token|secret|auth|sig)[^=&]*=)[^&]*/gi, '$1***');
+  }
+}
+
 export class SourceHttpError extends Error {
   readonly source: SourceId;
   readonly status: number;
   readonly body: string;
   constructor(source: SourceId, status: number, url: string, body = '') {
-    super(`${source} HTTP ${status} ${url.slice(0, 80)}`);
+    super(`${source} HTTP ${status} ${redactUrl(url).slice(0, 100)}`);
     this.name = 'SourceHttpError';
     this.source = source;
     this.status = status;
@@ -135,7 +146,7 @@ export interface GovernorDeps {
 
 export interface GovernedOpts {
   timeoutMs?: number;
-  // The source is a bag of unrelated hosts (metadata: IPFS gateways, launcher sites, RDAP): a 429 cools only the host
+  // The source is a bag of unrelated hosts: a 429 cools only the host
   // that sent it, silently, instead of the whole source.
   perHost?: boolean;
 }
@@ -439,7 +450,7 @@ export function createGovernor(deps: GovernorDeps = {}): Governor {
 // Process-wide instance used by all data modules.
 export const governor: Governor = createGovernor({ usagePath: DEFAULT_USAGE_PATH });
 
-const SHORT: Record<SourceId, string> = { gecko: 'GT', coingecko: 'CG', dexscreener: 'DS', birdeye: 'BE', solanatracker: 'ST', solanatracker_trades: 'SX', solanatracker_trending: 'TR', jupiter: 'JU', raydium: 'RA', orca: 'OR', meteora: 'ME', helius_launch: 'HL', metadata: 'MD', hyperliquid: 'HY', defillama: 'DL', goplus: 'GP' };
+const SHORT: Record<SourceId, string> = { gecko: 'GT', coingecko: 'CG', dexscreener: 'DS', birdeye: 'BE', solanatracker: 'ST', solanatracker_trades: 'SX', solanatracker_trending: 'TR', jupiter: 'JU', raydium: 'RA', orca: 'OR', meteora: 'ME', solana_rpc: 'RP', hyperliquid: 'HY', defillama: 'DL', goplus: 'GP' };
 
 export function formatSourceHealth(
   h: Record<SourceId, SourceHealth>,

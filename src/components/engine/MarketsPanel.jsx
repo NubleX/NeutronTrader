@@ -7,7 +7,7 @@ import { Badge, Card, ErrorLine, SubTabs, Table, selectStyle } from './ui';
 
 const RISK_COLORS = { low: '#6f9a64', medium: 'var(--gold-lit)', high: '#a8603f', block: 'var(--red-lit)' };
 
-function RoutesView() {
+export function RoutesView() {
   const [chains, setChains] = useState([]);
   const [form, setForm] = useState({ from: 'ethereum', to: 'base', sizeUsd: 1000 });
   const [answer, setAnswer] = useState(null);
@@ -50,14 +50,14 @@ function RoutesView() {
           </div>
           <button className="primary-btn" onClick={quote} disabled={busy}>{busy ? 'Quoting...' : 'Quote'}</button>
         </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-light)', marginTop: '8px' }}>
+        <div style={{ fontSize: '12px', color: 'var(--text-light)', marginTop: '8px' }}>
           Quotes from LI.FI, deBridge, Relay, Across (needs a key) and NEAR Intents, with placeholder addresses. Each route is scored on bridge design and incident history (DefiLlama hacks).
           <b>safe</b> is the lowest-risk route paying within 5 bps of the best output.
         </div>
         <ErrorLine error={error} />
       </Card>
       {answer && (
-        <Card title={`${answer.from} to ${answer.to}, $${answer.sizeUsd}`} right={<span style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{answer.hacksKnown} incidents known</span>}>
+        <Card title={`${answer.from} to ${answer.to}, $${answer.sizeUsd}`} right={<span style={{ fontSize: '12px', color: 'var(--fg-2)' }}>{answer.hacksKnown} incidents known</span>}>
           <Table
             rowKey={(q) => `${q.source}:${q.tool}`}
             columns={[
@@ -73,7 +73,7 @@ function RoutesView() {
             empty="No source returned a quote"
           />
           {answer.misses.length > 0 && (
-            <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginTop: '8px' }}>
+            <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginTop: '8px' }}>
               No quote: {answer.misses.map((m) => `${m.source} (${m.reason})`).join(', ')}
             </div>
           )}
@@ -136,11 +136,11 @@ function CarryView() {
           rows={scan?.rows}
           empty={busy ? 'Loading...' : 'No data'}
         />
-        <div style={{ fontSize: '11px', color: 'var(--text-light)', marginTop: '6px' }}>APR is the next hourly rate x 8760, before costs. A positive rate pays shorts.</div>
+        <div style={{ fontSize: '12px', color: 'var(--text-light)', marginTop: '6px' }}>APR is the next hourly rate x 8760, before costs. A positive rate pays shorts.</div>
       </Card>
       {r && (
         <Card title={`${hist.coin}: always-in delta-neutral carry, last ${hist.days} days (${hist.points} hourly points)`}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', fontSize: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', fontSize: '14px' }}>
             {[
               ['Net APR on capital', fmtPct(r.netAprPct)],
               ['Gross APR (funding)', fmtPct(r.grossAprPct)],
@@ -151,10 +151,10 @@ function CarryView() {
               ['Max drawdown', fmtUsd(r.maxDrawdownUsd)],
               ['Daily t-stat', fmtNum(r.dailyT)],
             ].map(([k, v]) => (
-              <div key={k}><div style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{k}</div><div style={{ fontWeight: 'bold' }}>{v}</div></div>
+              <div key={k}><div style={{ color: 'var(--fg-2)', fontSize: '12px' }}>{k}</div><div style={{ fontWeight: 'bold' }}>{v}</div></div>
             ))}
           </div>
-          <div style={{ fontSize: '11px', color: 'var(--text-light)', marginTop: '8px' }}>
+          <div style={{ fontSize: '12px', color: 'var(--text-light)', marginTop: '8px' }}>
             Notional ${hist.costs.notionalUsd} per leg, {hist.costs.leverage}x perp leverage, Hyperliquid base taker fees ({hist.costs.perpFeePct}% perp, {hist.costs.spotFeePct}% spot), {hist.costs.slippagePct}% slippage per fill. Past funding, not a forecast.
           </div>
         </Card>

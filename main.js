@@ -38,7 +38,7 @@ const { notificationService } = require('./electron/notificationService');
 const { BacktestEngine } = require('./electron/backtestEngine');
 const { EngineHost, ENGINE_METHODS, ENGINE_KEY_NAMES } = require('./electron/engineHost');
 const { PaperBotHost } = require('./electron/paperBotHost');
-// Bun engine sidecar (engine/): paper desk, TA rules, routes, carry, Solana market data, optional private plugin.
+// Bun engine sidecar (engine/): paper desk, TA rules, routes, carry, Solana market data and pools, DEX gaps.
 const engineHost = new EngineHost({ app, keyVault, storageService });
 const activeBots = new Map();
 
@@ -485,10 +485,12 @@ ipcMain.handle('sniper:start', async (event, config) => {
   try {
     if (sniperEngine) sniperEngine.stop();
     sniperEngine = new SniperEngine(listingDetector, riskManager, orderManager, config);
-    sniperEngine.on('sniped', (record) => {
+    const relaySnipe = (record) => {
       const allWindows = require('electron').BrowserWindow.getAllWindows();
       allWindows.forEach(w => w.webContents.send('sniper:alert', record));
-    });
+    };
+    sniperEngine.on('sniped', relaySnipe);
+    sniperEngine.on('skipped', relaySnipe); // the depth gate turned the listing down: record.skipped, record.reason
     sniperEngine.start();
     return { success: true };
   } catch (e) { return { success: false, error: e.message }; }
@@ -774,30 +776,6 @@ ipcMain.handle('engine:keys:list', () => engineResult(() => engineHost.keyNames(
 ipcMain.handle('engine:keys:set', (event, name, value) => engineResult(() => {
   if (!ENGINE_KEY_NAMES.includes(name)) throw new Error(`unknown key ${name}`);
   return engineHost.storeKey(name, value);
-}));
-ipcMain.handle('engine:plugin:getPath', () => engineResult(() => engineHost.getPluginPath()));
-// Loading a plugin runs that folder's code in the engine, so main asks the user natively; a compromised renderer
-// cannot skip this dialog.
-ipcMain.handle('engine:plugin:setPath', (event, dir) => engineResult(async () => {
-  const clean = typeof dir === 'string' ? dir.trim() : '';
-  if (clean) {
-    if (!path.isAbsolute(clean)) throw new Error('the module folder must be an absolute path');
-    const { response } = await dialog.showMessageBox(mainWindow, {
-      type: 'warning',
-      buttons: ['Cancel', 'Load plugin'],
-      defaultId: 0,
-      cancelId: 0,
-      title: 'Load engine module',
-      message: 'Load and run the engine module in this folder?',
-      detail: `${clean}\n\nThe engine will import and run ${path.join(clean, 'src/neutron/plugin.ts')}. Only load code you trust.`,
-    });
-    if (response !== 1) throw new Error('module load cancelled');
-  }
-  return engineHost.setPluginPath(clean);
-}));
-ipcMain.handle('engine:plugin:choose', () => engineResult(async () => {
-  const { canceled, filePaths } = await dialog.showOpenDialog(mainWindow, { title: 'Folder of the strategy plugin checkout', properties: ['openDirectory'] });
-  return canceled ? null : filePaths[0];
 }));
 
 ipcMain.handle('paperbot:start', (event, cfg) => engineResult(() => paperBots.start(cfg)));

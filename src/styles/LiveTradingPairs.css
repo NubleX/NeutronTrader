@@ -23,7 +23,7 @@
 }
 
 .last-updated {
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     color: var(--text-light);
 }
 
@@ -64,7 +64,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     color: var(--text);
     cursor: pointer;
 }
@@ -111,7 +111,7 @@
     border: 1px solid var(--border);
     border-radius: 2px;
     background: white;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     cursor: pointer;
     transition: border-color 0.2s;
 }
@@ -192,7 +192,7 @@
 .risk-badge {
     padding: 0.25rem 0.5rem;
     border-radius: 2px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 500;
     color: white;
     text-transform: capitalize;
@@ -218,7 +218,7 @@
 }
 
 .price-change {
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 500;
     padding: 0.25rem 0.5rem;
     border-radius: 2px;
@@ -229,7 +229,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
 }
 
 .volume-label {
@@ -247,7 +247,7 @@
     border-radius: 2px;
     padding: 0.25rem 0.5rem;
     cursor: pointer;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--text-light);
     transition: all 0.2s;
     margin-left: 1rem;
@@ -295,13 +295,13 @@
 }
 
 .detail-item .label {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--text-light);
     font-weight: 500;
 }
 
 .detail-item .value {
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     color: var(--text);
     font-weight: 500;
     font-family: var(--mono);
@@ -317,7 +317,7 @@
 }
 
 .volatility-indicator .label {
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     color: var(--text-light);
     font-weight: 500;
     min-width: 70px;
@@ -339,7 +339,7 @@
 }
 
 .volatility-text {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--text);
     font-weight: 500;
     text-transform: capitalize;
@@ -356,7 +356,7 @@
 
 .pairs-footer p {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     color: var(--text-light);
 }
 
@@ -427,7 +427,7 @@
     border: none;
     border-radius: 2px;
     padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s;

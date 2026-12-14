@@ -50,17 +50,12 @@ export const solana = {
   trending: (params) => unwrap(need().solana.trending(params || {})),
   mint: (mint) => unwrap(need().solana.mint({ mint })),
   arb: (mint) => unwrap(need().solana.arb({ mint })),
+  dexGaps: (filters) => unwrap(need().solana.dexGaps(filters || {})),
 };
 
-export const plugin = {
-  status: () => unwrap(need().plugin.status()),
-  start: () => unwrap(need().plugin.start()),
-  stop: () => unwrap(need().plugin.stop()),
-  snapshot: (kind, params) => unwrap(need().plugin.snapshot({ kind, params })),
-  command: (name, params) => unwrap(need().plugin.command({ name, params })),
-  getPath: () => unwrap(need().plugin.getPath()),
-  setPath: (dir) => unwrap(need().plugin.setPath(dir)),
-  chooseFolder: () => unwrap(need().plugin.chooseFolder()),
+export const pools = {
+  lookup: (mint) => unwrap(need().pools.lookup({ mint })),
+  solUsd: () => unwrap(need().pools.solUsd()),
 };
 
 export const fmtNum = (n, d = 2) => (n == null || !Number.isFinite(Number(n)) ? '-' : Number(n).toFixed(d));

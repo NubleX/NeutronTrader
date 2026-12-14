@@ -3,10 +3,9 @@
 import { useEffect, useState } from 'react';
 import { engine, engineAvailable } from '../services/engineService';
 
-// Host state (up / starting / restarting / down) plus plugin status, kept fresh from push events.
+// Host state (up / starting / restarting / down), kept fresh from push events.
 export function useEngineStatus() {
   const [host, setHost] = useState(null);
-  const [pluginStatus, setPluginStatus] = useState(null);
 
   useEffect(() => {
     if (!engineAvailable()) return undefined;
@@ -15,10 +14,6 @@ export function useEngineStatus() {
       try {
         const h = await engine.hostStatus();
         if (alive) setHost(h);
-        if (h.state === 'up') {
-          const s = await engine.status();
-          if (alive) setPluginStatus(s.plugin);
-        }
       } catch {
         /* the next event or tick retries */
       }
@@ -26,7 +21,6 @@ export function useEngineStatus() {
     refresh();
     const off = engine.onEvent(({ event, data }) => {
       if (event === 'engine:state') setHost(data);
-      if (event === 'plugin:status') setPluginStatus(data);
       if (event === 'engine:ready') setTimeout(refresh, 1500);
     });
     const timer = setInterval(refresh, 15000);
@@ -37,7 +31,7 @@ export function useEngineStatus() {
     };
   }, []);
 
-  return { host, pluginStatus };
+  return { host };
 }
 
 // Subscribe to engine push events whose name starts with one of the prefixes.

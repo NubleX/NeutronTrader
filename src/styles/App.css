@@ -302,7 +302,7 @@ button[type="submit"]:hover, .start-bot:hover {
   padding: 1rem;
   border-radius: 2px;
   margin-top: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-light);
   border-left: 3px solid var(--primary-light);
 }
@@ -451,7 +451,7 @@ button[type="submit"]:hover, .start-bot:hover {
   border: 1px solid var(--border);
   border-radius: 2px;
   padding: 0.3rem 0.6rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -540,7 +540,7 @@ button[type="submit"]:hover, .start-bot:hover {
 
 .api-status button {
   padding: 0.5rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   background: none;
   border: 1px solid currentColor;
   border-radius: 2px;
@@ -607,7 +607,7 @@ button[type="submit"]:hover, .start-bot:hover {
   padding: 0.75rem 1rem;
   border: none;
   border-radius: 2px;
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;

@@ -17,7 +17,7 @@ export function ExitVariantPicker({ value, onChange }) {
         Compare exit policies (engine)
       </label>
       {variants.map((v) => (
-        <label key={v.id} style={{ display: 'flex', gap: '6px', alignItems: 'center', fontSize: '12px', color: 'var(--text)', margin: '2px 0' }}>
+        <label key={v.id} style={{ display: 'flex', gap: '6px', alignItems: 'center', fontSize: '14px', color: 'var(--text)', margin: '2px 0' }}>
           <input type="checkbox" checked={value.includes(v.id)} onChange={() => toggle(v.id)} style={{ width: 'auto' }} />
           <b>{v.id}</b> - {v.label}
         </label>
@@ -27,7 +27,7 @@ export function ExitVariantPicker({ value, onChange }) {
 }
 
 export function VariantResults({ replay }) {
-  if (replay.error) return <Card title="Exit policies"><div style={{ color: 'var(--red-lit)', fontSize: '12px' }}>{replay.error}</div></Card>;
+  if (replay.error) return <Card title="Exit policies"><div style={{ color: 'var(--red-lit)', fontSize: '14px' }}>{replay.error}</div></Card>;
   const rows = replay.variants.map((v) => ({
     variant: v.variant,
     label: v.label,
@@ -39,7 +39,7 @@ export function VariantResults({ replay }) {
     equity: v.stats.equity,
   }));
   return (
-    <Card title="Exit policies on the same signals" right={<span style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{replay.note}</span>}>
+    <Card title="Exit policies on the same signals" right={<span style={{ fontSize: '12px', color: 'var(--fg-2)' }}>{replay.note}</span>}>
       <Table
         rowKey={(r) => r.variant}
         columns={[

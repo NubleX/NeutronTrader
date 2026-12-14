@@ -50,7 +50,7 @@ export default function WalletButton({ onAccountChange }) {
           background: 'var(--walnut)',
           color: account ? 'var(--gold-lit)' : 'var(--cream)',
           cursor: isConnecting ? 'not-allowed' : 'pointer',
-          fontSize: '13px', opacity: isConnecting ? 0.5 : 1,
+          fontSize: '15px', opacity: isConnecting ? 0.5 : 1,
         }}
         title={account ? `Connected: ${account}\nClick to disconnect` : 'Connect BSC/EVM wallet'}
       >
@@ -72,7 +72,7 @@ export default function WalletButton({ onAccountChange }) {
             onClick={e => e.stopPropagation()}
           >
             <h3 style={{ margin: '0 0 8px', fontSize: '16px' }}>Connect BSC Wallet</h3>
-            <p style={{ color: 'var(--fg-2)', fontSize: '13px', marginBottom: '16px' }}>
+            <p style={{ color: 'var(--fg-2)', fontSize: '15px', marginBottom: '16px' }}>
               Paste your EVM wallet address to load BNB and BEP-20 balances. Keys stay on-chain — we only read public balances.
             </p>
             <div className="form-group">
@@ -87,7 +87,7 @@ export default function WalletButton({ onAccountChange }) {
               />
             </div>
             {displayError && (
-              <div style={{ color: 'var(--red-lit)', fontSize: '12px', marginBottom: '12px' }}>{displayError}</div>
+              <div style={{ color: 'var(--red-lit)', fontSize: '14px', marginBottom: '12px' }}>{displayError}</div>
             )}
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>
               <button type="button" onClick={() => setShowModal(false)} style={{ cursor: 'pointer' }}>Cancel</button>

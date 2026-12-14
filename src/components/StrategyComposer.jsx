@@ -95,16 +95,16 @@ export default function StrategyComposer() {
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto' }}>
       <h2 style={{ marginBottom: '8px' }}>Strategy Composer</h2>
-      <p style={{ color: 'var(--fg-2)', fontSize: '13px', marginBottom: '20px' }}>
+      <p style={{ color: 'var(--fg-2)', fontSize: '15px', marginBottom: '20px' }}>
         Combine indicators with guardrails. Invalid configs cannot be saved for live trading.
       </p>
 
       {validationErrors.length > 0 && (
         <div className="card" style={{ padding: '12px', marginBottom: '16px', border: '1px solid var(--gold)' }}>
-          <div style={{ color: 'var(--red-lit)', fontWeight: 'bold', fontSize: '13px', marginBottom: '8px' }}>
+          <div style={{ color: 'var(--red-lit)', fontWeight: 'bold', fontSize: '15px', marginBottom: '8px' }}>
             Validation errors — fix before saving:
           </div>
-          <ul style={{ margin: 0, paddingLeft: '18px', color: 'var(--red-lit)', fontSize: '12px' }}>
+          <ul style={{ margin: 0, paddingLeft: '18px', color: 'var(--red-lit)', fontSize: '14px' }}>
             {validationErrors.map((err, i) => <li key={i} style={{ marginBottom: '4px' }}>{err}</li>)}
           </ul>
         </div>
@@ -112,7 +112,7 @@ export default function StrategyComposer() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
         <div className="card" style={{ padding: '16px' }}>
-          <h3 style={{ fontSize: '14px', marginBottom: '12px' }}>Build Strategy</h3>
+          <h3 style={{ fontSize: '16px', marginBottom: '12px' }}>Build Strategy</h3>
           <div className="form-group">
             <label>Config Name</label>
             <input value={name} onChange={e => setName(e.target.value)} placeholder="My RSI+MACD" />
@@ -123,7 +123,7 @@ export default function StrategyComposer() {
               <HelpIcon text={STRATEGY_HELP.combineMode} />
             </label>
             <select value={combineMode} onChange={e => setCombineMode(e.target.value)}
-              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
+              style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid var(--border-md)', borderRadius: '2px' }}>
               <option value="AND">AND — all must agree</option>
               <option value="OR">OR — any triggers</option>
               <option value="MAJORITY">MAJORITY — weighted vote</option>
@@ -133,14 +133,14 @@ export default function StrategyComposer() {
           {rules.map((rule, idx) => {
             const def = STRATEGY_OPTIONS.find(s => s.id === rule.strategy);
             return (
-              <div key={idx} style={{ border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px', padding: '12px', marginBottom: '12px' }}>
+              <div key={idx} style={{ border: '1px solid var(--border-md)', borderRadius: '2px', padding: '12px', marginBottom: '12px' }}>
                 <div className="form-group">
                   <label style={{ display: 'flex', alignItems: 'center' }}>
                     Strategy {idx + 1}
                     <HelpIcon text={STRATEGY_HELP_MAP[rule.strategy] || 'Technical indicator rule'} />
                   </label>
                   <select value={rule.strategy} onChange={e => updateRule(idx, 'strategy', e.target.value)}
-                    style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
+                    style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid var(--border-md)', borderRadius: '2px' }}>
                     {STRATEGY_OPTIONS.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}
                   </select>
                 </div>
@@ -163,7 +163,7 @@ export default function StrategyComposer() {
                 )}
                 {rules.length > 1 && (
                   <button onClick={() => setRules(prev => prev.filter((_, i) => i !== idx))}
-                    style={{ fontSize: '12px', color: 'var(--red-lit)', background: 'none', border: 'none', cursor: 'pointer' }}>
+                    style={{ fontSize: '14px', color: 'var(--red-lit)', background: 'none', border: 'none', cursor: 'pointer' }}>
                     Remove
                   </button>
                 )}
@@ -172,7 +172,7 @@ export default function StrategyComposer() {
           })}
 
           <button onClick={() => setRules(prev => [...prev, { ...EMPTY_RULE, strategy: 'macd', params: { fastPeriod: 12, slowPeriod: 26, signalPeriod: 9 } }])}
-            style={{ fontSize: '12px', marginBottom: '12px', cursor: 'pointer' }}>
+            style={{ fontSize: '14px', marginBottom: '12px', cursor: 'pointer' }}>
             + Add Strategy
           </button>
 
@@ -196,24 +196,24 @@ export default function StrategyComposer() {
           <button className="primary-btn" onClick={handleSave} disabled={!canSave} style={{ opacity: canSave ? 1 : 0.5 }}>
             Save Config
           </button>
-          {message && <div style={{ marginTop: '8px', fontSize: '13px', color: validationErrors.length ? 'var(--red-lit)' : '#6f9a64' }}>{message}</div>}
+          {message && <div style={{ marginTop: '8px', fontSize: '15px', color: validationErrors.length ? 'var(--red-lit)' : '#6f9a64' }}>{message}</div>}
         </div>
 
         <div>
           <div className="card" style={{ padding: '16px', marginBottom: '16px' }}>
-            <h3 style={{ fontSize: '14px', marginBottom: '12px' }}>Saved Configs</h3>
+            <h3 style={{ fontSize: '16px', marginBottom: '12px' }}>Saved Configs</h3>
             {configs.length === 0 ? (
               <div style={{ color: 'var(--fg-2)' }}>No saved configs yet</div>
             ) : (
               configs.map(c => (
-                <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid rgba(168, 130, 58, 0.2)' }}>
+                <div key={c.name} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid var(--border-md)' }}>
                   <div>
                     <div style={{ fontWeight: 'bold' }}>{c.name}</div>
-                    <div style={{ fontSize: '11px', color: 'var(--fg-2)' }}>{c.combineMode} — {c.rules.length} rules</div>
+                    <div style={{ fontSize: '12px', color: 'var(--fg-2)' }}>{c.combineMode} — {c.rules.length} rules</div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
-                    <button onClick={() => loadConfig(c)} style={{ fontSize: '12px', cursor: 'pointer' }}>Load</button>
-                    <button onClick={() => handleDelete(c.name)} style={{ fontSize: '12px', color: 'var(--red-lit)', cursor: 'pointer' }}>Delete</button>
+                    <button onClick={() => loadConfig(c)} style={{ fontSize: '14px', cursor: 'pointer' }}>Load</button>
+                    <button onClick={() => handleDelete(c.name)} style={{ fontSize: '14px', color: 'var(--red-lit)', cursor: 'pointer' }}>Delete</button>
                   </div>
                 </div>
               ))
@@ -221,14 +221,14 @@ export default function StrategyComposer() {
           </div>
 
           <div className="card" style={{ padding: '16px' }}>
-            <h3 style={{ fontSize: '14px', marginBottom: '12px' }}>Notifications</h3>
+            <h3 style={{ fontSize: '16px', marginBottom: '12px' }}>Notifications</h3>
             {[
               ['arbOpportunities', 'Arb Opportunities'],
               ['arbExecutions', 'Arb Executions'],
               ['listingAlerts', 'Listing Alerts'],
               ['botSignals', 'Bot Signals'],
             ].map(([key, label]) => (
-              <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '13px' }}>
+              <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', fontSize: '15px' }}>
                 <input type="checkbox" checked={notifPrefs[key]}
                   onChange={e => setNotifPrefs(p => ({ ...p, [key]: e.target.checked }))} />
                 {label}

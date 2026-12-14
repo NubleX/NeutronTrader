@@ -8,6 +8,7 @@ import {
   onArbitrageExecuted, getRiskStatus, resetCircuitBreaker, updateRiskConfig
 } from '../services/arbitrageService';
 import { onArbitrageOpportunity } from '../services/multiExchangeService';
+import { DexGapsView } from './engine/DexGapsView';
 
 const DEFAULT_CONFIG = {
   minProfitPct: 0.3,
@@ -45,8 +46,8 @@ function OpportunityRow({ opp }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '140px 90px 90px 90px 90px 1fr',
-      gap: '8px', fontSize: '13px', padding: '6px 0',
-      borderBottom: '1px solid rgba(168, 130, 58, 0.2)', alignItems: 'center'
+      gap: '8px', fontSize: '15px', padding: '6px 0',
+      borderBottom: '1px solid var(--border-md)', alignItems: 'center'
     }}>
       <span style={{ fontWeight: 'bold' }}>{opp.symbol}</span>
       <span style={{ color: 'var(--gold)' }}>{opp.buyExchange}</span>
@@ -66,12 +67,12 @@ function HistoryRow({ entry }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '100px 140px 120px 90px 90px 1fr',
-      gap: '8px', fontSize: '13px', padding: '6px 0',
-      borderBottom: '1px solid rgba(168, 130, 58, 0.2)', alignItems: 'center'
+      gap: '8px', fontSize: '15px', padding: '6px 0',
+      borderBottom: '1px solid var(--border-md)', alignItems: 'center'
     }}>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{isOpp ? 'OPP' : 'EXEC'}</span>
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>{isOpp ? 'OPP' : 'EXEC'}</span>
       <span style={{ fontWeight: 'bold' }}>{entry.symbol}</span>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>
         {entry.buyExchange} → {entry.sellExchange}
       </span>
       <span style={{ color: isOpp ? 'var(--gold-lit)' : (pnl >= 0 ? '#6f9a64' : 'var(--red-lit)') }}>
@@ -80,7 +81,7 @@ function HistoryRow({ entry }) {
       <span style={{ color: entry.success !== false ? '#6f9a64' : 'var(--red-lit)' }}>
         {isOpp ? '—' : (entry.success ? 'OK' : 'FAILED')}
       </span>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>
         {entry.executedAt || entry.timestamp
           ? new Date(entry.executedAt || entry.timestamp).toLocaleString()
           : '—'}
@@ -202,12 +203,12 @@ export default function ArbitragePanel() {
         <h2 style={{ margin: 0 }}>Arbitrage Engine</h2>
         <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
           {circuitOpen && (
-            <span style={{ color: 'var(--red-lit)', fontSize: '13px', fontWeight: 'bold' }}>
+            <span style={{ color: 'var(--red-lit)', fontSize: '15px', fontWeight: 'bold' }}>
               CIRCUIT BREAKER OPEN
             </span>
           )}
           <span style={{
-            padding: '4px 12px', borderRadius: '2px', fontSize: '13px',
+            padding: '4px 12px', borderRadius: '2px', fontSize: '15px',
             background: running ? 'rgba(111, 154, 100, 0.14)' : 'var(--walnut)',
             color: running ? '#6f9a64' : 'var(--fg-2)'
           }}>
@@ -218,11 +219,11 @@ export default function ArbitragePanel() {
               Reset Circuit Breaker
             </button>
           ) : running ? (
-            <button onClick={handleStop} style={{ background: 'var(--red)', color: 'var(--cream)', border: 'none', padding: '8px 16px', borderRadius: '2px', cursor: 'pointer' }}>
+            <button onClick={handleStop} className="btn-stop">
               Stop
             </button>
           ) : (
-            <button onClick={handleStart} className="primary-btn">
+            <button onClick={handleStart} className="btn-go">
               Start
             </button>
           )}
@@ -238,7 +239,7 @@ export default function ArbitragePanel() {
           { label: 'Daily Loss', value: `${fmt(riskStatus?.dailyLoss || 0, 2)} USDT`, color: 'var(--gold-lit)' },
         ].map(({ label, value, color }) => (
           <div key={label} className="card" style={{ padding: '12px' }}>
-            <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginBottom: '4px' }}>{label}</div>
+            <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginBottom: '4px' }}>{label}</div>
             <div style={{ fontSize: '20px', fontWeight: 'bold', color: color || 'var(--cream)' }}>{value}</div>
           </div>
         ))}
@@ -246,14 +247,14 @@ export default function ArbitragePanel() {
 
       {/* Tabs */}
       <div style={{ display: 'flex', gap: '2px', marginBottom: '16px' }}>
-        {['live', 'history', 'config'].map(t => (
+        {['live', 'dex', 'history', 'config'].map(t => (
           <button key={t} onClick={() => setTab(t)} style={{
             padding: '8px 16px', border: 'none', cursor: 'pointer',
             background: tab === t ? 'var(--walnut)' : 'var(--obsidian)',
             color: tab === t ? 'var(--gold)' : 'var(--fg-2)',
             borderBottom: tab === t ? '2px solid var(--gold)' : '2px solid transparent'
           }}>
-            {t.charAt(0).toUpperCase() + t.slice(1)}
+            {t === 'live' ? 'CEX live' : t === 'dex' ? 'Solana DEX gaps' : t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
         ))}
       </div>
@@ -262,8 +263,8 @@ export default function ArbitragePanel() {
         <div className="card">
           <div style={{
             display: 'grid', gridTemplateColumns: '140px 90px 90px 90px 90px 1fr',
-            gap: '8px', fontSize: '11px', color: 'var(--fg-2)', padding: '4px 0',
-            borderBottom: '1px solid rgba(168, 130, 58, 0.2)', marginBottom: '4px'
+            gap: '8px', fontSize: '12px', color: 'var(--fg-2)', padding: '4px 0',
+            borderBottom: '1px solid var(--border-md)', marginBottom: '4px'
           }}>
             <span>SYMBOL</span><span>BUY ON</span><span>SELL ON</span><span>BUY PRICE</span><span>SELL PRICE</span><span>NET PROFIT</span>
           </div>
@@ -277,6 +278,8 @@ export default function ArbitragePanel() {
         </div>
       )}
 
+      {tab === 'dex' && <DexGapsView />}
+
       {tab === 'history' && (
         <div className="card">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', marginBottom: '16px' }}>
@@ -284,7 +287,7 @@ export default function ArbitragePanel() {
               <label>Type</label>
               <select value={historyFilters.arbType}
                 onChange={e => setHistoryFilters(p => ({ ...p, arbType: e.target.value }))}
-                style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px' }}>
+                style={{ width: '100%', padding: '8px', background: 'var(--obsidian)', color: 'var(--cream)', border: '1px solid var(--border-md)', borderRadius: '2px' }}>
                 <option value="">All</option>
                 <option value="opportunity">Opportunities</option>
                 <option value="executed">Executions</option>
@@ -307,8 +310,8 @@ export default function ArbitragePanel() {
           </button>
           <div style={{
             display: 'grid', gridTemplateColumns: '100px 140px 120px 90px 90px 1fr',
-            gap: '8px', fontSize: '11px', color: 'var(--fg-2)', padding: '4px 0',
-            borderBottom: '1px solid rgba(168, 130, 58, 0.2)', marginBottom: '4px'
+            gap: '8px', fontSize: '12px', color: 'var(--fg-2)', padding: '4px 0',
+            borderBottom: '1px solid var(--border-md)', marginBottom: '4px'
           }}>
             <span>TYPE</span><span>SYMBOL</span><span>ROUTE</span><span>P&L / %</span><span>STATUS</span><span>TIME</span>
           </div>
@@ -323,7 +326,7 @@ export default function ArbitragePanel() {
       {tab === 'config' && (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
           <div className="card">
-            <h3 style={{ fontSize: '14px', marginBottom: '16px' }}>Engine Config</h3>
+            <h3 style={{ fontSize: '16px', marginBottom: '16px' }}>Engine Config</h3>
             <div className="form-group">
               <label>Min Profit % (after fees)</label>
               <input type="number" step="0.05" value={config.minProfitPct}
@@ -351,7 +354,7 @@ export default function ArbitragePanel() {
           </div>
 
           <div className="card">
-            <h3 style={{ fontSize: '14px', marginBottom: '16px' }}>Risk Limits</h3>
+            <h3 style={{ fontSize: '16px', marginBottom: '16px' }}>Risk Limits</h3>
             <div className="form-group">
               <label>Daily Loss Limit (USDT)</label>
               <input type="number" value={riskConfig.dailyLossLimitUSDT}

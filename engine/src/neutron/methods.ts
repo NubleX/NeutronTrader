@@ -2,12 +2,14 @@
 // Electron main mirrors this list as its allowlist (electron/engineHost.js).
 
 import { resolve } from 'node:path';
+import { DEFAULT_FILTERS, DexLedgerFeed, ledgerRows, ledgerVenues, type LedgerFilters } from '../arb/dexLedger.ts';
 import { crossVenueArbitrage, discoverTrending, fetchMint } from '../data/aggregator.ts';
 import { governor } from '../data/governor.ts';
 import { Tradebook } from '../paper/tradebook.ts';
-import { PluginHost } from '../plugin/loader.ts';
 import { keyVault } from '../security/keyVault.ts';
 import { score } from '../signals/momentum.ts';
+import { PoolReader, type RpcCall } from '../pools/reader.ts';
+import { PoolService } from '../pools/lookup.ts';
 import { CarryService } from './carryService.ts';
 import { PaperDesk } from './paperDesk.ts';
 import { SessionStore } from './sessionStore.ts';
@@ -39,13 +41,20 @@ export function createEngine(deps: EngineDeps): Engine {
   const desk = new PaperDesk(tradebook, deps.emit, sessions);
   const routes = new RoutesService(governor);
   const carry = new CarryService();
-  const plugin = new PluginHost(() => ({
-    dataDir: deps.dataDir,
-    apiKey: (name) => keyVault.getApiKey(name),
-    emit: (event, data) => deps.emit(`plugin:${event}`, data),
-    log: deps.log,
-    governor,
-  }));
+  // Solana JSON-RPC: a Helius key when set, else NEUTRON_RPC_URL, else the public mainnet endpoint.
+  const solanaRpc: RpcCall = async <T>(method: string, params: unknown[]): Promise<T> => {
+    const helius = keyVault.getApiKey('helius');
+    const url = helius ? `https://mainnet.helius-rpc.com/?api-key=${helius}` : (process.env.NEUTRON_RPC_URL || 'https://api.mainnet-beta.solana.com');
+    const res = await governor.governedFetch('solana_rpc', url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+    }, { timeoutMs: 20_000 });
+    const body = (await res.json()) as { result?: T; error?: { message?: string } };
+    if (body.error) throw new Error(`RPC ${method}: ${body.error.message ?? 'error'}`);
+    return body.result as T;
+  };
+  const pools = new PoolService(new PoolReader(solanaRpc), async (url) => (await governor.governedFetch('dexscreener', url, undefined, { timeoutMs: 15_000 })).json());
 
   const reg = (method: string, h: (p: unknown) => unknown): void => server.register(method, h);
 
@@ -57,7 +66,6 @@ export function createEngine(deps: EngineDeps): Engine {
     uptimeSec: Math.round((Date.now() - startedAt) / 1000),
     dataDir: deps.dataDir,
     keys: keyVault.names(),
-    plugin: plugin.status(),
     methods: server.methods(),
   }));
   reg('engine.setKeys', (p) => {
@@ -118,49 +126,31 @@ export function createEngine(deps: EngineDeps): Engine {
   });
   reg('market.arb', async (p) => crossVenueArbitrage(str(obj(p), 'mint', { re: MINT_RE })));
 
-  // optional private strategy plugin
-  reg('plugin.status', () => plugin.status());
-  reg('plugin.load', async (p) => {
-    const st = await plugin.load(str(obj(p), 'path', { max: 500 }));
-    deps.emit('plugin:status', st);
-    return st;
+  // Solana DEX gaps: the shared ID ArtCraft ledger feed, or a local build when it is unreachable.
+  const dexFeed = new DexLedgerFeed({ onUpdate: (snap, via) => deps.emit('arb:dexLedger', { updatedAt: snap.updatedAt, via }) });
+  reg('arb.dexGaps', async (p) => {
+    const o = p === undefined ? {} : obj(p);
+    const f: LedgerFilters = {
+      minLiquidityUsd: optNum(o, 'minLiquidityUsd', { min: 0, max: 1e9 }) ?? DEFAULT_FILTERS.minLiquidityUsd,
+      minVolumeUsd: optNum(o, 'minVolumeUsd', { min: 0, max: 1e10 }) ?? DEFAULT_FILTERS.minVolumeUsd,
+      minGapPct: optNum(o, 'minGapPct', { min: 0, max: 1000 }) ?? DEFAULT_FILTERS.minGapPct,
+      quote: (optStr(o, 'quote', { re: /^(any|SOL|USDC)$/ }) ?? 'any') as LedgerFilters['quote'],
+      venue: optStr(o, 'venue', { re: /^[a-z0-9_-]{1,24}$/ }) ?? 'any',
+      verifiedOnly: o.verifiedOnly === true,
+    };
+    dexFeed.touch();
+    const { snapshot, status } = dexFeed.current();
+    return { status, venues: ledgerVenues(snapshot), rows: ledgerRows(snapshot, f, optNum(o, 'limit', { min: 1, max: 50 }) ?? 10) };
   });
-  reg('plugin.start', async () => {
-    const st = await plugin.start();
-    deps.emit('plugin:status', st);
-    return st;
-  });
-  reg('plugin.stop', async () => {
-    const st = await plugin.stop();
-    deps.emit('plugin:status', st);
-    return st;
-  });
-  reg('plugin.unload', async () => {
-    const st = await plugin.unload();
-    deps.emit('plugin:status', st);
-    return st;
-  });
-  reg('plugin.snapshot', async (p) => {
-    const o = obj(p);
-    try {
-      return await plugin.snapshot(str(o, 'kind', { max: 40 }), o.params);
-    } catch (e) {
-      throw new RpcError('plugin', e instanceof Error ? e.message : String(e));
-    }
-  });
-  reg('plugin.command', async (p) => {
-    const o = obj(p);
-    try {
-      return await plugin.command(str(o, 'name', { max: 60 }), o.params ?? {});
-    } catch (e) {
-      throw new RpcError('plugin', e instanceof Error ? e.message : String(e));
-    }
-  });
+
+  // Solana pools: every pool of a token across the Solana DEXs, read from chain (paper and read-only).
+  reg('pools.lookup', async (p) => pools.lookup(str(obj(p), 'mint', { re: MINT_RE })));
+  reg('pools.solUsd', async () => ({ solUsd: await pools.solUsd() }));
 
   return {
     server,
     async shutdown() {
-      await plugin.unload();
+      dexFeed.stop();
       sessions.close();
       tradebook.close();
     },

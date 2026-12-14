@@ -1,5 +1,6 @@
 // NeutronTrader engine - pure exit rules for an open paper position: breakeven after the first take-profit,
-// trailing stop (fixed or ATR-scaled), time stop, liquidity drain and caller hazards. Each rule only ever raises the exit floor
+// trailing stop (fixed or ATR-scaled), time stop, liquidity drain, caller hazards, a progress mark (whole or split
+// exit) and a venue change (a bonding curve migrating to a pool, a token moving to a new exchange). Each rule only ever raises the exit floor
 // above the initial stop (or exits on an explicit hazard), so none of them
 // can make a losing exit worse than the fixed stop already did.
 
@@ -20,6 +21,14 @@ export interface ExitPolicy {
   minHoldMin: number; // signal-sell is ignored this long after entry (price stops still apply); 0 disables
   sellConfirmSteps: number; // consecutive SELL signals needed before signal-sell closes; 1 = immediately
   freeRoll: boolean; // after the first take-profit tier the rest ignores signal-sell and rides the trail
+  // Progress mark: the caller reports how far the market has run toward a known end (0..1: a curve's fill toward
+  // migration, a sale's raise toward its cap, a listing countdown). At the mark the position closes, or with
+  // markSplitFrac < 1 only that fraction of it closes and the rest rides the trail as after a take-profit. 0 disables.
+  progressMark: number;
+  markSplitFrac: number;
+  // When the market moves venue mid-position: 'hold' keeps it and prices exits on the new venue (the trail re-arms
+  // from there), 'exit' sells on the new venue at its first price.
+  onVenueChange: 'hold' | 'exit';
 }
 
 export const DEFAULT_EXIT_POLICY: ExitPolicy = {
@@ -33,15 +42,20 @@ export const DEFAULT_EXIT_POLICY: ExitPolicy = {
   minHoldMin: 0,
   sellConfirmSteps: 1,
   freeRoll: false,
+  progressMark: 0,
+  markSplitFrac: 1,
+  onVenueChange: 'hold',
 };
 
-export type ExitReason = 'stop-loss' | 'breakeven-stop' | 'trailing-stop' | 'time-stop' | 'hazard' | 'forced-exit';
+export type ExitReason = 'stop-loss' | 'breakeven-stop' | 'trailing-stop' | 'time-stop' | 'hazard' | 'forced-exit' | 'progress-mark' | 'venue-change';
 
 export interface ExitContext {
   priceNow: number;
   nowMs: number;
   liquidityUsd?: number | null; // 0 or missing means unknown (normalizers map an absent field to 0), never "drained"
   hazard?: string | null; // caller-detected danger (e.g. a banned wallet trading the pool)
+  progress?: number | null; // 0..1 toward the market's known end, when the caller knows one
+  venue?: string | null; // where the market trades now
 }
 
 export interface ExitDecision {
@@ -58,6 +72,12 @@ export function evaluateExit(
   roundTripFeePct = 0,
 ): ExitDecision | null {
   if (ctx.hazard) return { reason: 'hazard', detail: ctx.hazard };
+  if (policy.onVenueChange === 'exit' && venueChanged(pos, ctx.venue)) {
+    return { reason: 'venue-change', detail: `moved from ${pos.venue} to ${ctx.venue}` };
+  }
+  if (policy.progressMark > 0 && policy.markSplitFrac >= 1 && markReached(ctx.progress, policy)) {
+    return { reason: 'progress-mark', detail: `progress ${(ctx.progress! * 100).toFixed(0)}% >= mark ${(policy.progressMark * 100).toFixed(0)}%` };
+  }
 
   const entryLiq = pos.entryLiquidityUsd;
   if (policy.liqDrainPct > 0 && entryLiq != null && entryLiq > 0 && ctx.liquidityUsd != null && ctx.liquidityUsd > 0) {
@@ -73,7 +93,7 @@ export function evaluateExit(
   // Highest active floor wins; its rule names the exit.
   let floorPct = pos.stopPct;
   let reason: ExitReason = 'stop-loss';
-  if (policy.breakevenAfterFirstTier && pos.tiersHit.length > 0 && roundTripFeePct > floorPct) {
+  if (policy.breakevenAfterFirstTier && tookProfit(pos) && roundTripFeePct > floorPct) {
     floorPct = roundTripFeePct;
     reason = 'breakeven-stop';
   }
@@ -91,13 +111,32 @@ export function evaluateExit(
 
   if (
     policy.timeStopMin > 0 &&
-    pos.tiersHit.length === 0 &&
+    !tookProfit(pos) &&
     ctx.nowMs - pos.openedAtMs >= policy.timeStopMin * 60_000 &&
     changePct < policy.timeStopMinGainPct
   ) {
     return { reason: 'time-stop', detail: `${policy.timeStopMin}m held at ${changePct.toFixed(1)}%` };
   }
   return null;
+}
+
+// A take-profit tier or a split at the mark has already banked part of the position.
+export function tookProfit(pos: Position): boolean {
+  return pos.tiersHit.length > 0 || pos.markHit === true;
+}
+
+export function venueChanged(pos: Position, venue: string | null | undefined): boolean {
+  return !!venue && !!pos.venue && venue !== pos.venue;
+}
+
+function markReached(progress: number | null | undefined, policy: ExitPolicy): boolean {
+  return progress != null && Number.isFinite(progress) && progress >= policy.progressMark;
+}
+
+// The fraction of the original position to close at the mark when the policy splits there; null when not due.
+export function markSplitDue(pos: Position, progress: number | null | undefined, policy: ExitPolicy): number | null {
+  if (policy.progressMark <= 0 || policy.markSplitFrac >= 1 || pos.markHit === true) return null;
+  return markReached(progress, policy) && policy.markSplitFrac > 0 ? policy.markSplitFrac : null;
 }
 
 // Trail geometry for one position right now. Fixed percentages unless the policy scales them by the

@@ -73,14 +73,14 @@ describe('429 cooldown', () => {
     const events: StateChange[] = [];
     h.gov.onStateChange((e) => events.push(e));
     h.respond((url) => (url.includes('rdap.org') ? new Response('', { status: 429, headers: { 'retry-after': '300' } }) : new Response('{}', { status: 200 })));
-    await expect(h.gov.governedFetch('metadata', 'https://rdap.org/domain/a.com', undefined, { perHost: true })).rejects.toBeInstanceOf(SourceHttpError);
-    await expect(h.gov.governedFetch('metadata', 'https://rdap.org/domain/b.com', undefined, { perHost: true })).rejects.toBeInstanceOf(SourceCoolingError);
-    await h.gov.governedFetch('metadata', 'https://ipfs.io/ipfs/x', undefined, { perHost: true });
+    await expect(h.gov.governedFetch('dexscreener', 'https://rdap.org/domain/a.com', undefined, { perHost: true })).rejects.toBeInstanceOf(SourceHttpError);
+    await expect(h.gov.governedFetch('dexscreener', 'https://rdap.org/domain/b.com', undefined, { perHost: true })).rejects.toBeInstanceOf(SourceCoolingError);
+    await h.gov.governedFetch('dexscreener', 'https://ipfs.io/ipfs/x', undefined, { perHost: true });
     expect(h.calls).toEqual(['https://rdap.org/domain/a.com', 'https://ipfs.io/ipfs/x']);
     expect(events.filter((e) => e.to === 'cooling')).toEqual([]);
     h.advance(300_001);
     h.respond(() => new Response('{}', { status: 200 }));
-    await h.gov.governedFetch('metadata', 'https://rdap.org/domain/c.com', undefined, { perHost: true });
+    await h.gov.governedFetch('dexscreener', 'https://rdap.org/domain/c.com', undefined, { perHost: true });
     expect(h.calls).toHaveLength(3);
   });
 
@@ -349,7 +349,7 @@ describe('health and events', () => {
 
   test('formatSourceHealth is compact', () => {
     const h = harness(tight);
-    expect(formatSourceHealth(h.gov.health(), tight)).toBe('GT ok 0/60  CG ok 0/25  DS ok 0/60  BE ok 0/30  ST ok 0/20  SX ok 0/6  TR ok 0/2  JU ok 0/40  RA ok 0/20  OR ok 0/20  ME ok 0/20  HL ok 0/600  MD ok 0/180  HY ok 0/40  DL ok 0/30  GP ok 0/20');
+    expect(formatSourceHealth(h.gov.health(), tight)).toBe('GT ok 0/60  CG ok 0/25  DS ok 0/60  BE ok 0/30  ST ok 0/20  SX ok 0/6  TR ok 0/2  JU ok 0/40  RA ok 0/20  OR ok 0/20  ME ok 0/20  RP ok 0/120  HY ok 0/40  DL ok 0/30  GP ok 0/20');
   });
 
   test('reset clears cooldowns and budgets', async () => {

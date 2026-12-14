@@ -13,7 +13,10 @@
 - [x] **Cross-chain routes** - risk-scored USDC route quotes (read-only)
 - [x] **Funding carry** - Hyperliquid funding scan and carry replay (read-only)
 - [x] **Solana market data** - trending pools, per-mint view, cross-venue spread alerts
-- [x] **Optional engine modules** - a Solana launch engine module can be installed under Exchanges > Engine
+- [x] **Solana pools** - every pool of a token on Raydium, Orca, Meteora and PumpSwap read from chain: price, fee, depth
+- [x] **Market-event exits** - progress-mark exit (whole or split) and follow-the-venue (hold or sell when a market migrates or lists elsewhere)
+- [x] **Sniper depth gate** - a snipe must fill within a slippage cap against a minimum order book depth
+- [x] **Solana DEX gaps** - live cross-venue gaps from web3.idarti.com, with a local fallback
 - [x] **Automated test suite (engine)** - bun test over the engine modules
 - [x] **Durable paper sessions** - bots, open positions, cash and risk state survive engine and app restarts
 - [ ] DeFi arbitrage: CEX spot vs DEX pool deltas through the engine's market-data peers

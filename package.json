@@ -17,7 +17,7 @@
     "engine:install": "cd engine && bun install --frozen-lockfile",
     "engine:test": "cd engine && bun test",
     "engine:scrub": "cd engine && bun run scripts/scrubCheck.ts",
-    "engine:build": "cd engine && bun build --compile --target=bun-linux-x64 server.ts --outfile ../build/engine/neutron-engine && bun build --target=bun server.ts --outfile ../build/engine/server.js",
+    "engine:build": "cd engine && bun build --compile --target=bun-linux-x64 server.ts --outfile ../build/engine/neutron-engine",
     "dist": "npm run build && npm run engine:build && electron-builder --config electron-builder.js",
     "clean": "rimraf node_modules package-lock.json dist build",
     "preview": "vite preview"

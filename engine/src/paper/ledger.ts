@@ -29,6 +29,8 @@ export interface Position {
   entryLiquidityUsd: number | null; // pool liquidity at entry, for the liquidity-drain exit
   atrPct: number | null; // 1m ATR % at entry: scales the chandelier trail
   sellStreak: number; // consecutive SELL signals seen while open (signal-sell confirmation)
+  venue?: string | null; // where the position's market trades (exits follow it when it moves)
+  markHit?: boolean; // part of the position was closed at the progress mark
 }
 
 export interface OpenOptions {
@@ -37,6 +39,7 @@ export interface OpenOptions {
   entryLiquidityUsd?: number | null;
   nowMs?: number;
   atrPct?: number | null;
+  venue?: string | null;
 }
 
 export interface LedgerStats {
@@ -196,6 +199,8 @@ export class PaperLedger {
       entryLiquidityUsd: opts.entryLiquidityUsd ?? null,
       atrPct: opts.atrPct ?? null,
       sellStreak: 0,
+      venue: opts.venue ?? null,
+      markHit: false,
     };
     this.balance -= size;
     this.open.set(pool, pos);

@@ -18,6 +18,9 @@ const DEFAULT_CONFIG = {
   stopLossPct: 10,
   sellWindowMs: 900000,
   dryRun: false,
+  maxSlippagePct: 2,
+  depthPct: 2,
+  minDepthUSDT: 0,
 };
 
 function fmt(n, d = 2) { return Number(n).toFixed(d); }
@@ -28,14 +31,14 @@ function ListingAlert({ alert }) {
     <div style={{
       display: 'flex', gap: '12px', alignItems: 'center',
       padding: '8px 12px', background: 'rgba(111, 154, 100, 0.12)', borderRadius: '2px',
-      border: '1px solid rgba(111, 154, 100, 0.3)', marginBottom: '8px', fontSize: '13px'
+      border: '1px solid rgba(111, 154, 100, 0.3)', marginBottom: '8px', fontSize: '15px'
     }}>
       <span style={{ fontWeight: 'bold', color: '#6f9a64', width: '100px' }}>{alert.symbol}</span>
       <span style={{ color: 'var(--fg-2)', width: '80px' }}>{alert.exchange}</span>
       <span style={{ color: 'var(--fg-2)', width: '100px' }}>{alert.source}</span>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>{age < 60 ? `${age}s ago` : `${Math.round(age/60)}m ago`}</span>
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>{age < 60 ? `${age}s ago` : `${Math.round(age/60)}m ago`}</span>
       {alert.title && (
-        <span style={{ color: 'var(--fg-2)', fontSize: '11px', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ color: 'var(--fg-2)', fontSize: '12px', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {alert.title}
         </span>
       )}
@@ -49,20 +52,20 @@ function SnipeRow({ entry }) {
   return (
     <div style={{
       display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr',
-      gap: '8px', fontSize: '13px', padding: '6px 0',
-      borderBottom: '1px solid rgba(168, 130, 58, 0.2)', alignItems: 'center'
+      gap: '8px', fontSize: '15px', padding: '6px 0',
+      borderBottom: '1px solid var(--border-md)', alignItems: 'center'
     }}>
       <span style={{ fontWeight: 'bold' }}>{entry.symbol}</span>
       <span style={{ color: 'var(--fg-2)' }}>{entry.exchange}</span>
       <span>${fmt(entry.entryPrice || 0)}</span>
-      <span style={{ color: isPending ? 'var(--gold-lit)' : (pnl >= 0 ? '#6f9a64' : 'var(--red-lit)') }}>
-        {entry.dryRun ? 'DRY RUN' : isPending ? 'OPEN' : `${pnl >= 0 ? '+' : ''}${fmt(pnl)} USDT`}
+      <span style={{ color: entry.skipped ? 'var(--fg-2)' : isPending ? 'var(--gold-lit)' : (pnl >= 0 ? '#6f9a64' : 'var(--red-lit)') }}>
+        {entry.skipped ? 'SKIPPED' : entry.dryRun ? 'DRY RUN' : isPending ? 'OPEN' : `${pnl >= 0 ? '+' : ''}${fmt(pnl)} USDT`}
       </span>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
-        {entry.source || '—'}
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }} title={entry.reason || ''}>
+        {entry.skipped ? entry.reason : entry.depth?.slippagePct != null ? `slip ${fmt(entry.depth.slippagePct)}%` : (entry.source || '-')}
       </span>
-      <span style={{ color: 'var(--fg-2)', fontSize: '11px' }}>
-        {entry.executedAt ? new Date(entry.executedAt).toLocaleTimeString() : '—'}
+      <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>
+        {entry.executedAt ? new Date(entry.executedAt).toLocaleTimeString() : '-'}
       </span>
     </div>
   );
@@ -136,37 +139,37 @@ export default function SniperPanel() {
     setRunning(false);
   };
 
-  const winRate = stats.total > 0 ? ((stats.won / stats.total) * 100).toFixed(0) : '—';
+  const winRate = stats.total > 0 ? ((stats.won / stats.total) * 100).toFixed(0) : '-';
 
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <h2 style={{ margin: 0 }}>Listing Sniper</h2>
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <span style={{ fontSize: '12px', color: 'var(--fg-2)' }}>Detector:</span>
+          <span style={{ fontSize: '14px', color: 'var(--fg-2)' }}>Detector:</span>
           <span style={{
-            padding: '3px 10px', borderRadius: '2px', fontSize: '12px',
+            padding: '3px 10px', borderRadius: '2px', fontSize: '14px',
             background: detecting ? 'rgba(111, 154, 100, 0.14)' : 'var(--walnut)',
             color: detecting ? '#6f9a64' : 'var(--fg-2)'
           }}>
             {detecting ? 'ON' : 'OFF'}
           </span>
           {detecting
-            ? <button onClick={handleStopDetector} style={{ fontSize: '12px', padding: '4px 10px', cursor: 'pointer' }}>Stop Detector</button>
-            : <button onClick={handleStartDetector} className="primary-btn" style={{ fontSize: '12px', padding: '4px 10px' }}>Start Detector</button>
+            ? <button onClick={handleStopDetector} className="btn-stop" style={{ fontSize: '14px', padding: '4px 10px' }}>Stop Detector</button>
+            : <button onClick={handleStartDetector} className="btn-go" style={{ fontSize: '14px', padding: '4px 10px' }}>Start Detector</button>
           }
 
-          <span style={{ fontSize: '12px', color: 'var(--fg-2)', marginLeft: '8px' }}>Auto-Sniper:</span>
+          <span style={{ fontSize: '14px', color: 'var(--fg-2)', marginLeft: '8px' }}>Auto-Sniper:</span>
           <span style={{
-            padding: '3px 10px', borderRadius: '2px', fontSize: '12px',
+            padding: '3px 10px', borderRadius: '2px', fontSize: '14px',
             background: running ? 'rgba(150, 35, 35, 0.22)' : 'var(--walnut)',
             color: running ? 'var(--red-lit)' : 'var(--fg-2)'
           }}>
             {running ? 'ARMED' : 'OFF'}
           </span>
           {running
-            ? <button onClick={handleStopSniper} style={{ background: 'var(--red)', color: 'var(--cream)', border: 'none', padding: '4px 10px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px' }}>Disarm</button>
-            : <button onClick={handleStartSniper} style={{ background: 'var(--bark)', color: 'var(--cream)', border: 'none', padding: '4px 10px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px' }}>Arm Sniper</button>
+            ? <button onClick={handleStopSniper} className="btn-stop" style={{ padding: '4px 10px', fontSize: '14px' }}>Disarm</button>
+            : <button onClick={handleStartSniper} className="btn-go" style={{ padding: '4px 10px', fontSize: '14px' }}>Arm Sniper</button>
           }
         </div>
       </div>
@@ -175,12 +178,12 @@ export default function SniperPanel() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '20px' }}>
         {[
           { label: 'Total Snipes', value: stats.total },
-          { label: 'Win Rate', value: stats.total ? `${winRate}%` : '—' },
+          { label: 'Win Rate', value: stats.total ? `${winRate}%` : '-' },
           { label: 'Total P&L', value: `${stats.totalPnl >= 0 ? '+' : ''}${fmt(stats.totalPnl)} USDT`, color: stats.totalPnl >= 0 ? '#6f9a64' : 'var(--red-lit)' },
           { label: 'Listings Detected', value: alerts.length },
         ].map(({ label, value, color }) => (
           <div key={label} className="card" style={{ padding: '12px' }}>
-            <div style={{ fontSize: '11px', color: 'var(--fg-2)', marginBottom: '4px' }}>{label}</div>
+            <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginBottom: '4px' }}>{label}</div>
             <div style={{ fontSize: '20px', fontWeight: 'bold', color: color || 'var(--cream)' }}>{value}</div>
           </div>
         ))}
@@ -197,7 +200,7 @@ export default function SniperPanel() {
           }}>
             {t.charAt(0).toUpperCase() + t.slice(1)}
             {t === 'alerts' && alerts.length > 0 && (
-              <span style={{ marginLeft: '6px', background: '#2c3a26', color: 'var(--cream)', borderRadius: '2px', padding: '1px 6px', fontSize: '11px' }}>
+              <span style={{ marginLeft: '6px', background: '#2c3a26', color: 'var(--cream)', borderRadius: '2px', padding: '1px 6px', fontSize: '12px' }}>
                 {alerts.length}
               </span>
             )}
@@ -207,7 +210,7 @@ export default function SniperPanel() {
 
       {tab === 'alerts' && (
         <div className="card">
-          <div style={{ fontSize: '12px', color: 'var(--fg-2)', marginBottom: '12px' }}>
+          <div style={{ fontSize: '14px', color: 'var(--fg-2)', marginBottom: '12px' }}>
             Live listing alerts from exchange APIs, announcement scrapers, and webhooks (localhost:7890)
           </div>
           {alerts.length === 0 ? (
@@ -226,8 +229,8 @@ export default function SniperPanel() {
         <div className="card">
           <div style={{
             display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr',
-            gap: '8px', fontSize: '11px', color: 'var(--fg-2)', padding: '4px 0',
-            borderBottom: '1px solid rgba(168, 130, 58, 0.2)', marginBottom: '4px'
+            gap: '8px', fontSize: '12px', color: 'var(--fg-2)', padding: '4px 0',
+            borderBottom: '1px solid var(--border-md)', marginBottom: '4px'
           }}>
             <span>SYMBOL</span><span>EXCHANGE</span><span>ENTRY</span><span>P&L</span><span>SOURCE</span><span>TIME</span>
           </div>
@@ -241,12 +244,12 @@ export default function SniperPanel() {
 
       {tab === 'config' && (
         <div className="card" style={{ maxWidth: '400px' }}>
-          <h3 style={{ fontSize: '14px', marginBottom: '16px' }}>Sniper Configuration</h3>
+          <h3 style={{ fontSize: '16px', marginBottom: '16px' }}>Sniper Configuration</h3>
           <div className="form-group">
             <label>Target Exchanges</label>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {EXCHANGES.map(ex => (
-                <label key={ex} style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px' }}>
+                <label key={ex} style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '15px' }}>
                   <input type="checkbox" checked={(config.exchange || []).includes(ex)}
                     onChange={e => {
                       setConfig(p => {
@@ -271,6 +274,16 @@ export default function SniperPanel() {
             <label>Max per listing (USDT)</label>
             <input type="number" value={config.maxAllocPerListing}
               onChange={e => setConfig(p => ({ ...p, maxAllocPerListing: parseFloat(e.target.value) }))} />
+          </div>
+          <div className="form-group">
+            <label>Max slippage on entry (%)</label>
+            <input type="number" min="0" step="0.1" value={config.maxSlippagePct}
+              onChange={e => setConfig(p => ({ ...p, maxSlippagePct: parseFloat(e.target.value) }))} />
+          </div>
+          <div className="form-group">
+            <label>Min book depth (USDT within {config.depthPct}% of best ask)</label>
+            <input type="number" min="0" value={config.minDepthUSDT}
+              onChange={e => setConfig(p => ({ ...p, minDepthUSDT: parseFloat(e.target.value) }))} />
           </div>
           <div className="form-group">
             <label>Max concurrent snipes</label>

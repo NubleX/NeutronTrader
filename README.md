@@ -35,15 +35,17 @@ Everything runs as a desktop app via Electron - no cloud dependency, no subscrip
 
 ## What's New in v0.5.0
 
-A Bun engine sidecar joins the Electron app. It runs paper trading, extra indicators, cross-chain routes, funding carry and Solana market data, and can load optional engine modules. Everything in it is paper or read-only: it holds no signing key and places no order.
+A Bun engine sidecar joins the Electron app. It runs paper trading, extra indicators, cross-chain routes, funding carry, Solana market data, Solana pool reads and DEX gaps. Everything in it is paper or read-only: it holds no signing key and places no order.
 
 - **Paper desk** (Paper tab) - paper bots on public candles from any of the five exchanges. Each signal is booked through several exit policies side by side (signal exits, take-profit plus trail, ATR stop and trail, time stop) by a paper broker with fees, slippage and a risk gate. Bots, open positions and trades survive restarts.
 - **Performance report** - per strategy, exit policy, symbol or exchange: win rate, net P&L, average return, per-trade Sharpe and t-stat, max drawdown, profit factor.
 - **Engine indicators** - EMA cross, Supertrend, session VWAP reversion and ATR breakout, usable in the Strategy Composer, the bot and the backtest.
 - **Backtest exit policies** - replay the same backtest signals through the exit policies and compare them.
 - **Markets tab** - risk-scored cross-chain USDC routes (LI.FI, deBridge, Relay, NEAR Intents, Across with a key), each scored on bridge design and incident history; Hyperliquid funding rates with a 30-day carry replay after fees.
-- **Solana tab** - trending pools from GeckoTerminal and DexScreener with a momentum score, per-mint lookup across sources, cross-venue spread alerts. With the optional launch engine module installed: a Solana launch engine (paper) and a minter census.
-- **Optional engine modules** - Exchanges > Engine can load an extra engine module from a folder (with a confirmation). None ships with NeutronTrader; everything else works without one.
+- **Solana tab** - trending pools from GeckoTerminal and DexScreener with a momentum score, per-mint lookup across sources, cross-venue spread alerts, and **Pools**: every pool of a token on Raydium (AMM, CPMM, CLMM), Orca Whirlpool, Meteora (DLMM, DAMM v1 and v2) and PumpSwap, read straight from chain with its exact price, fee per leg and the USD a buy needs to move the price 2%.
+- **Market-event exits** - paper bots can close at a progress mark (a known end such as a curve's migration or a sale's cap), split the exit there and let the rest ride the trail, and follow a market that moves venue (hold and re-arm the trail on the new venue, or sell there).
+- **Sniper depth gate** - the listing sniper reads the order book first and skips a listing its size would move more than the slippage cap, or one without the minimum depth near the best ask.
+- **Arbitrage tab: Solana DEX gaps** - the biggest price gaps between venues of the same token, from the ID ArtCraft live ledger ([web3.idarti.com](https://web3.idarti.com)) or built locally from Jupiter and DexScreener when it is unreachable, with depth, volume, quote and venue filters. Cross-chain USDC route quotes sit next to it, with a link to [RoT BoT](https://t.me/RotAURABot) on Telegram for the same quotes on the go.
 - **Engine tests** - `npm run engine:test` (bun test).
 - **New look** - a dark interface in the ID ArtCraft / Kyber Kraaft style: void black, burnished gold, red kept for danger and losses. EB Garamond and Share Tech Mono are bundled with the app (SIL OFL), no web fonts at runtime.
 - **Security** - every open Dependabot alert fixed (`npm audit`: 0 vulnerabilities). Electron 45.6, ws 8.23, cross-spawn 7.1.2, and npm overrides for tar 8, minimatch 11, glob 14 and @electron/asar 4 where electron-builder still pins vulnerable versions. Building now needs Node 22.12 or newer.
@@ -147,7 +149,7 @@ Security maintenance release, no feature changes:
 
 - Node.js 22.12 or newer
 - npm
-- [Bun](https://bun.sh) 1.3+ (runs and builds the engine sidecar; the packaged app ships a compiled engine and needs Bun only for an optional engine module)
+- [Bun](https://bun.sh) 1.3+ (runs and builds the engine sidecar; the packaged app ships a compiled engine)
 
 ### Build from source
 
@@ -212,6 +214,7 @@ For safe testing: [Binance Testnet](https://testnet.binance.vision/)
 1. Open the **Arbitrage** tab → **Start** to enable the execution engine
 2. Set min profit % and symbols in **Config** (saved across tab switches)
 3. Dashboard MIN NET% controls which opportunities appear in the terminal table
+4. **Solana DEX gaps** lists live cross-venue gaps on Solana (read-only); **Move USDC between chains** quotes risk-scored bridge routes
 
 > **Note:** Real CEX arb on liquid pairs is typically **negative net** after taker fees (~0.2% round-trip on Binance/OKX/Bybit). The spread cards show net explicitly so threshold settings match what you see.
 
@@ -228,7 +231,8 @@ For safe testing: [Binance Testnet](https://testnet.binance.vision/)
 ### Listing Sniper
 
 1. **Sniper** tab → start listing detector
-2. Configure entry size, slippage, exchange filter, dry-run
+2. Configure entry size, max entry slippage, minimum book depth, exchange filter, dry-run
+3. Skipped listings show the reason (book too thin, slippage over the cap, no asks yet)
 
 ---
 
@@ -259,7 +263,8 @@ engine/                  ← Bun + strict TypeScript sidecar (paper and read-onl
   src/signals/           ← Indicators (EMA, ATR, Supertrend, VWAP) and the momentum display score
   src/data/              ← Rate governor, Solana market-data peers (GeckoTerminal, DexScreener, Birdeye)
   src/routes/ carry/     ← Cross-chain route quotes and risk; Hyperliquid funding
-  src/plugin/            ← Contract and loader for optional engine modules
+  src/pools/             ← Solana pool decoders and reader (Raydium, Orca, Meteora, PumpSwap), batched RPC reads
+  src/arb/               ← Solana DEX gap ledger (shared feed or local build)
   scripts/scrubCheck.ts  ← Fails on unreviewed addresses, secrets, home paths and research figures in engine/
 
 src/

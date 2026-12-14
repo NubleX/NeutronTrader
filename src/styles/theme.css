@@ -157,7 +157,7 @@ button[type="submit"]:hover, .start-bot:hover { background: var(--gold-dim); col
 table { border-color: var(--border); color: var(--cream); }
 th {
   color: var(--fg-2);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -182,3 +182,60 @@ main { animation: kk-settle 0.35s ease-out both; }
 }
 
 nav button { white-space: nowrap; }
+
+/* readability: Garamond has a small x-height, so the base size is larger; mono never below 12px */
+html { font-size: 17px; }
+body { line-height: 1.55; font-feature-settings: "kern", "liga", "onum" 0, "lnum"; }
+td, th, input, select, .mono { font-variant-numeric: tabular-nums lining-nums; }
+td { font-size: 0.85rem; padding: 0.55rem 0.75rem; }
+th { padding: 0.5rem 0.75rem; }
+p, li { color: var(--cream); }
+small, .hint { color: var(--fg-2); font-size: 0.85rem; }
+
+/* brand mark */
+.brand { display: inline-flex; align-items: center; line-height: 0; }
+.brand-mark { display: block; width: 30px; height: auto; }
+.app-header h1 { font-size: 1.35rem; margin-left: 2px; }
+
+/* layout breathing room */
+main { max-width: 1280px; padding: 2rem 2.25rem 3rem; }
+.card { padding: 1.5rem 1.6rem; margin-bottom: 1.5rem; }
+h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+h3 { font-size: 1.15rem; }
+
+a { color: var(--gold-lit); text-decoration: none; border-bottom: 1px solid rgba(196, 160, 82, 0.3); }
+a:hover { color: var(--cream); border-bottom-color: var(--gold); }
+.brand, .brand:hover { border-bottom: none; }
+.rotbot-link { font-size: 0.9rem; padding: 6px 12px; border: 1px solid var(--border-lit); background: var(--walnut); }
+.rotbot-link:hover { background: var(--bark); }
+label input, label select { margin-top: 4px; }
+
+/* header fits narrower windows */
+.app-header { padding: 0 1.25rem; gap: 1rem; }
+nav { gap: 0; flex-wrap: nowrap; }
+@media (max-width: 1280px) {
+  .app-header h1 { font-size: 1.15rem; letter-spacing: 0.1em; }
+  nav button { padding: 0.45rem 0.5rem; font-size: 0.95rem; }
+}
+@media (max-width: 1080px) {
+  .app-header h1 { display: none; }
+}
+
+/* Go and stop: gold starts, red stops, in every theme, so the two never look alike. */
+button.btn-go, .start-bot, .primary-btn {
+  background: linear-gradient(180deg, var(--gold-lit), var(--gold));
+  border: 1px solid var(--gold-lit);
+  color: #141008;
+  font-weight: 600;
+}
+button.btn-go:hover:not(:disabled), .start-bot:hover:not(:disabled), .primary-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #d4b264, var(--gold-lit));
+  color: #141008;
+}
+button.btn-stop, .stop-bot {
+  background: var(--red);
+  border: 1px solid var(--red-lit);
+  color: var(--cream);
+  font-weight: 600;
+}
+button.btn-stop:hover:not(:disabled), .stop-bot:hover:not(:disabled) { background: var(--red-mid); color: var(--cream); }

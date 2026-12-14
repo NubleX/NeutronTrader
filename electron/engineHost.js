@@ -19,8 +19,8 @@ const ENGINE_METHODS = [
   'ta.rules', 'ta.signal', 'ta.indicators',
   'routes.chains', 'routes.quote',
   'carry.scan', 'carry.history',
-  'market.trending', 'market.mint', 'market.arb',
-  'plugin.status', 'plugin.start', 'plugin.stop', 'plugin.unload', 'plugin.snapshot', 'plugin.command',
+  'market.trending', 'market.mint', 'market.arb', 'arb.dexGaps',
+  'pools.lookup', 'pools.solUsd',
 ];
 
 // API keys the engine may use for market data and route quotes. Stored in the
@@ -49,20 +49,14 @@ class EngineHost extends EventEmitter {
     this.runtime = null;
   }
 
-  // Dev: `bun engine/server.ts` from the repo. Packaged: the compiled binary in resources, except when a
-  // strategy plugin folder is set: a compiled Bun binary cannot resolve the plugin's own node_modules, so the
-  // bundled engine (resources/engine/server.js) runs on the system Bun instead (a plugin checkout needs Bun anyway).
-  command(pluginPath) {
-    const bun = process.env.BUN_BIN || findBun();
+  // Dev: `bun engine/server.ts` from the repo. Packaged: the compiled binary in resources.
+  command() {
     if (this.app.isPackaged) {
-      const src = path.join(process.resourcesPath, 'engine', 'server.js');
-      if (pluginPath && bun !== 'bun' && fs.existsSync(src)) {
-        return { cmd: bun, args: [src], cwd: path.dirname(src), runtime: 'bun (plugin)' };
-      }
       const bin = path.join(process.resourcesPath, 'engine', process.platform === 'win32' ? 'neutron-engine.exe' : 'neutron-engine');
       return { cmd: bin, args: [], cwd: path.dirname(bin), runtime: 'compiled' };
     }
     const repo = path.join(__dirname, '..');
+    const bun = process.env.BUN_BIN || findBun();
     return { cmd: bun, args: [path.join(repo, 'engine', 'server.ts')], cwd: path.join(repo, 'engine'), runtime: 'bun (dev)' };
   }
 
@@ -86,13 +80,9 @@ class EngineHost extends EventEmitter {
     this.launching = true;
     this.stopping = false;
     this.setState(this.restarts > 0 ? 'restarting' : 'starting');
-    let pluginPath = null;
-    try {
-      pluginPath = await this.storageService.getSetting('engine_plugin_path', null);
-    } catch { /* no plugin */ }
     this.launching = false;
     if (this.stopping || this.child) return;
-    const { cmd, args, cwd, runtime } = this.command(pluginPath);
+    const { cmd, args, cwd, runtime } = this.command();
     this.runtime = runtime;
     fs.mkdirSync(this.dataDir(), { recursive: true });
     let child;
@@ -165,11 +155,6 @@ class EngineHost extends EventEmitter {
     console.log(`[engine] ready v${data && data.version} pid ${data && data.pid}`);
     try {
       await this.pushKeys();
-      const pluginPath = await this.storageService.getSetting('engine_plugin_path', null);
-      if (pluginPath) {
-        const st = await this.call('plugin.load', { path: pluginPath });
-        if (st && st.state === 'loaded') await this.call('plugin.start', {});
-      }
     } catch (e) {
       console.warn('[engine] post-start setup failed:', e.message);
     }
@@ -245,26 +230,6 @@ class EngineHost extends EventEmitter {
     const out = {};
     for (const name of ENGINE_KEY_NAMES) out[name] = Boolean(await this.keyVault.getSecret(`engine_key_${name}`));
     return out;
-  }
-
-  // Remember the private plugin folder and load it now.
-  async setPluginPath(dir) {
-    const clean = dir ? String(dir).trim() : '';
-    await this.storageService.saveSetting('engine_plugin_path', clean || null);
-    if (!clean) return this.call('plugin.unload', {});
-    if (this.runtime === 'compiled') {
-      // The compiled binary cannot import a plugin: restart on the system Bun; onReady loads the plugin.
-      if (this.command(clean).runtime === 'compiled') throw new Error('a strategy plugin needs Bun installed (https://bun.sh) or BUN_BIN set');
-      this.restartNow();
-      return { state: 'loaded', path: clean, reason: 'engine restarting on Bun to load the plugin', capabilities: [] };
-    }
-    const st = await this.call('plugin.load', { path: clean });
-    if (st && st.state === 'loaded') return this.call('plugin.start', {});
-    return st;
-  }
-
-  async getPluginPath() {
-    return this.storageService.getSetting('engine_plugin_path', null);
   }
 
   restartNow() {

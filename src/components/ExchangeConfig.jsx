@@ -67,7 +67,7 @@ function ExchangeRow({ exchange, status, onSave, onPing, onModeChange }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <span style={{ fontWeight: 'bold', width: '80px' }}>{exchange.label}</span>
           <span style={{
-            fontSize: '12px', padding: '2px 8px', borderRadius: '2px',
+            fontSize: '14px', padding: '2px 8px', borderRadius: '2px',
             background: configured ? (connected ? 'rgba(111, 154, 100, 0.14)' : 'rgba(150, 35, 35, 0.22)') : 'var(--walnut)',
             color: configured ? (connected ? '#6f9a64' : 'var(--red-lit)') : 'var(--fg-2)'
           }}>
@@ -78,10 +78,10 @@ function ExchangeRow({ exchange, status, onSave, onPing, onModeChange }) {
               onClick={handleModeToggle}
               disabled={modeSaving}
               style={{
-                fontSize: '12px', padding: '2px 10px', cursor: 'pointer',
+                fontSize: '14px', padding: '2px 10px', cursor: 'pointer',
                 background: isMainnet ? 'rgba(150, 35, 35, 0.22)' : 'var(--walnut)',
                 color: isMainnet ? 'var(--red-lit)' : 'var(--gold-lit)',
-                border: '1px solid rgba(168, 130, 58, 0.2)', borderRadius: '2px',
+                border: '1px solid var(--border-md)', borderRadius: '2px',
               }}
               title="Switch between live mainnet and testnet API"
             >
@@ -92,7 +92,7 @@ function ExchangeRow({ exchange, status, onSave, onPing, onModeChange }) {
             <button
               onClick={handlePing}
               disabled={pinging}
-              style={{ fontSize: '12px', padding: '2px 8px', cursor: 'pointer' }}
+              style={{ fontSize: '14px', padding: '2px 8px', cursor: 'pointer' }}
             >
               {pinging ? 'Pinging...' : 'Ping'}
             </button>
@@ -172,7 +172,7 @@ export default function ExchangeConfig() {
   return (
     <div style={{ maxWidth: '700px', margin: '0 auto' }}>
       <h2 style={{ marginBottom: '8px' }}>Exchange Configuration</h2>
-      <p style={{ color: 'var(--fg-2)', marginBottom: '24px', fontSize: '14px' }}>
+      <p style={{ color: 'var(--fg-2)', marginBottom: '24px', fontSize: '16px' }}>
         API keys are encrypted with AES-256-GCM and stored in the OS keychain. Binance supports a MAINNET/TESTNET toggle for market data and trading.
       </p>
 
@@ -191,9 +191,9 @@ export default function ExchangeConfig() {
 
       {Object.keys(pingResults).length > 0 && (
         <div className="card" style={{ marginTop: '16px' }}>
-          <h3 style={{ fontSize: '14px', marginBottom: '8px' }}>Ping Results</h3>
+          <h3 style={{ fontSize: '16px', marginBottom: '8px' }}>Ping Results</h3>
           {Object.entries(pingResults).map(([ex, res]) => (
-            <div key={ex} style={{ fontSize: '13px', marginBottom: '4px' }}>
+            <div key={ex} style={{ fontSize: '15px', marginBottom: '4px' }}>
               <span style={{ fontWeight: 'bold' }}>{ex}</span>:{' '}
               <span style={{ color: res?.success ? '#6f9a64' : 'var(--red-lit)' }}>
                 {res?.success ? `OK (${res.latencyMs}ms)` : res?.error || 'Failed'}

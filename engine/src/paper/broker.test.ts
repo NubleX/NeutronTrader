@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { PaperBroker } from './broker.ts';
+import { DEFAULT_EXIT_POLICY, type ExitPolicy } from './exitPolicy.ts';
 import { PaperLedger } from './ledger.ts';
 import type { Scored } from '../signals/momentum.ts';
 
@@ -120,5 +121,58 @@ describe('PaperBroker.exitPartial', () => {
     expect(last).toMatchObject({ type: 'close', frac: 0.5 });
     expect(ledger.open.has('pool1')).toBe(false);
     expect(broker.risk.getStatus().openPositions).toBe(0);
+  });
+});
+
+describe('PaperBroker market-event exits', () => {
+  const policy = (p: Partial<ExitPolicy>): ExitPolicy => ({ ...DEFAULT_EXIT_POLICY, trailActivatePct: 0, timeStopMin: 0, liqDrainPct: 0, ...p });
+  const hold = scored({ signal: 'HOLD' });
+
+  test('closes the whole position at the progress mark', () => {
+    const broker = new PaperBroker({ perTrade: 0.1 }, undefined, policy({ progressMark: 0.9 }));
+    const ledger = new PaperLedger({ size: 0.1, stopLossPct: -50 });
+    broker.step(ledger, scored(), 1.0, 't0', [], 0, { progress: 0.2 });
+    expect(broker.step(ledger, hold, 1.2, 't1', [], 0, { progress: 0.5 })).toEqual([]);
+    expect(broker.step(ledger, hold, 1.3, 't2', [], 0, { progress: 0.92 })[0]).toMatchObject({ type: 'close', reason: 'progress-mark' });
+    expect(ledger.open.has('pool1')).toBe(false);
+  });
+
+  test('a split at the mark closes part once, then the rest rides the trail', () => {
+    const broker = new PaperBroker({ perTrade: 0.1 }, undefined, policy({ progressMark: 0.9, markSplitFrac: 0.5, trailActivatePct: 10, trailGivebackPct: 10 }));
+    const ledger = new PaperLedger({ size: 0.1, stopLossPct: -50 });
+    broker.step(ledger, scored(), 1.0, 't0', []);
+    const split = broker.step(ledger, hold, 1.3, 't1', [], 0, { progress: 0.95 });
+    expect(split).toEqual([expect.objectContaining({ type: 'close', reason: 'progress-mark', frac: 0.5 })]);
+    expect(ledger.open.get('pool1')!.remainingFrac).toBeCloseTo(0.5, 9);
+    expect(broker.step(ledger, hold, 1.4, 't2', [], 0, { progress: 0.99 })).toEqual([]); // the mark fires once
+    expect(broker.step(ledger, hold, 1.2, 't3', [], 0, {})[0]).toMatchObject({ type: 'close', reason: 'trailing-stop' });
+  });
+
+  test('a SELL signal does not close the free-rolling rest after a split', () => {
+    const broker = new PaperBroker({ perTrade: 0.1 }, undefined, policy({ progressMark: 0.5, markSplitFrac: 0.5, freeRoll: true }));
+    const ledger = new PaperLedger({ size: 0.1, stopLossPct: -50 });
+    broker.step(ledger, scored(), 1.0, 't0', []);
+    broker.step(ledger, hold, 1.1, 't1', [], 0, { progress: 0.6 });
+    expect(broker.step(ledger, scored({ signal: 'SELL' }), 1.1, 't2', [])).toEqual([]);
+  });
+
+  test('holds through a venue change and re-arms the trail from the new venue', () => {
+    const broker = new PaperBroker({ perTrade: 0.1 }, undefined, policy({ trailActivatePct: 10, trailGivebackPct: 10 }));
+    const ledger = new PaperLedger({ size: 0.1, stopLossPct: -50 });
+    broker.step(ledger, scored(), 1.0, 't0', [], 0, { venue: 'curve' });
+    broker.step(ledger, hold, 2.0, 't1', [], 0, { venue: 'curve' });
+    // The new venue opens lower than the curve's high: without a re-arm the trail from 2.0 would sell at once.
+    const moved = broker.step(ledger, hold, 1.6, 't2', [], 0, { venue: 'pool' });
+    expect(moved).toEqual([{ type: 'venue', pool: 'pool1', from: 'curve', to: 'pool', price: 1.6 }]);
+    expect(ledger.open.get('pool1')!.venue).toBe('pool');
+    expect(broker.step(ledger, hold, 1.42, 't3', [], 0, { venue: 'pool' })[0]).toMatchObject({ reason: 'trailing-stop' });
+  });
+
+  test('sells on the new venue when the policy says exit', () => {
+    const broker = new PaperBroker({ perTrade: 0.1 }, undefined, policy({ onVenueChange: 'exit' }));
+    const ledger = new PaperLedger({ size: 0.1, stopLossPct: -50 });
+    broker.step(ledger, scored(), 1.0, 't0', [], 0, { venue: 'binance' });
+    expect(broker.step(ledger, hold, 1.1, 't1', [], 0, { venue: 'binance' })).toEqual([]);
+    expect(broker.step(ledger, hold, 1.2, 't2', [], 0, { venue: 'okx' })[0]).toMatchObject({ type: 'close', reason: 'venue-change', price: 1.2 });
   });
 });

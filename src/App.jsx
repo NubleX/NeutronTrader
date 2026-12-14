@@ -19,6 +19,7 @@ import { SolanaPanel } from './components/engine/SolanaPanel';
 import { MarketsPanel } from './components/engine/MarketsPanel';
 import { EngineStatusBadge } from './components/engine/EngineStatusBadge';
 import './styles';
+import idMark from './assets/id-mark.svg';
 
 // The main row; the rest sits under "More" so the header fits a laptop screen.
 const TABS = [
@@ -75,6 +76,9 @@ function App() {
     <div className="app">
       <header className="app-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <a className="brand" href="https://idarti.com" target="_blank" rel="noreferrer" title="ID ArtCraft">
+            <img className="brand-mark" src={idMark} alt="ID ArtCraft" width="30" height="31" />
+          </a>
           <h1>NeutronTrader</h1>
           <EngineStatusBadge />
         </div>

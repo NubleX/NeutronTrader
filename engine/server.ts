@@ -32,7 +32,7 @@ const write = (line: string): void => {
 const engine = createEngine({
   dataDir,
   emit: (event, data) => write(pushLine(event, data)),
-  log: (msg) => console.error(`[plugin] ${msg}`),
+  log: (msg) => console.error(`[engine] ${msg}`),
 });
 
 // Requests still being answered; shutdown waits for them (at most DRAIN_MS) so no reply is dropped.

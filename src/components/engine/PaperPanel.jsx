@@ -99,9 +99,9 @@ function BotForm({ onStarted }) {
       <div className="form-group">
         <label>Exit policies (each books the same signals)</label>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
-          {variants === null && <span style={{ fontSize: '12px', color: 'var(--text-light)' }}>Loading exit policies...</span>}
+          {variants === null && <span style={{ fontSize: '14px', color: 'var(--text-light)' }}>Loading exit policies...</span>}
           {(variants || []).map((v) => (
-            <label key={v.id} title={v.label} style={{ display: 'flex', gap: '4px', alignItems: 'center', fontSize: '12px', color: 'var(--text)' }}>
+            <label key={v.id} title={v.label} style={{ display: 'flex', gap: '4px', alignItems: 'center', fontSize: '14px', color: 'var(--text)' }}>
               <input type="checkbox" style={{ width: 'auto' }} checked={form.variants.includes(v.id)}
                 onChange={() => set({ variants: form.variants.includes(v.id) ? form.variants.filter((x) => x !== v.id) : [...form.variants, v.id] })} />
               {v.id}
@@ -109,8 +109,8 @@ function BotForm({ onStarted }) {
           ))}
         </div>
       </div>
-      <button className="primary-btn" onClick={start} disabled={busy || variants === null}>{busy ? 'Starting...' : 'Start paper bot'}</button>
-      <span style={{ fontSize: '11px', color: 'var(--fg-2)', marginLeft: '12px' }}>Public candles only; no order reaches an exchange.</span>
+      <button className="btn-go" onClick={start} disabled={busy || variants === null}>{busy ? 'Starting...' : 'Start paper bot'}</button>
+      <span style={{ fontSize: '12px', color: 'var(--fg-2)', marginLeft: '12px' }}>Public candles only; no order reaches an exchange.</span>
       <ErrorLine error={error} />
     </Card>
   );
@@ -121,9 +121,9 @@ function SessionCard({ bot, session, onStop }) {
   return (
     <Card
       title={`${bot.symbol} on ${bot.exchange} - ${bot.strategy} (${bot.interval})`}
-      right={<button className="clear-button" onClick={() => onStop(bot.id)}>Stop</button>}
+      right={<button className="btn-stop" onClick={() => onStop(bot.id)}>Stop</button>}
     >
-      <div style={{ fontSize: '12px', color: 'var(--text-light)', marginBottom: '8px' }}>
+      <div style={{ fontSize: '14px', color: 'var(--text-light)', marginBottom: '8px' }}>
         last {session?.lastSignal || '-'} @ {fmtNum(session?.lastPrice, 4)} - {session?.lastReason || 'waiting for the first candle'}
         {bot.lastError && <span style={{ color: 'var(--red-lit)' }}> - {bot.lastError}</span>}
       </div>
@@ -190,7 +190,7 @@ function BotsView() {
       <ErrorLine error={error} />
       {bots.map((b) => <SessionCard key={b.id} bot={b} session={sessions.find((s) => s.id === b.sessionId)} onStop={stop} />)}
       <Card title="Paper events">
-        <pre style={{ fontSize: '11px', maxHeight: '200px', overflow: 'auto', margin: 0, color: 'var(--text)' }}>{feed.join('\n') || 'No fills yet'}</pre>
+        <pre style={{ fontSize: '12px', maxHeight: '200px', overflow: 'auto', margin: 0, color: 'var(--text)' }}>{feed.join('\n') || 'No fills yet'}</pre>
       </Card>
     </>
   );
@@ -248,7 +248,7 @@ function PerformanceView() {
           rows={report?.stats}
           empty="No closed paper trades yet"
         />
-        <div style={{ fontSize: '11px', color: 'var(--text-light)', marginTop: '8px' }}>
+        <div style={{ fontSize: '12px', color: 'var(--text-light)', marginTop: '8px' }}>
           Sharpe is per trade (mean over standard deviation of per-trade returns), not annualized; t = Sharpe x sqrt(trades). Under about 30 trades these numbers are noise.
         </div>
       </Card>

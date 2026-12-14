@@ -16,11 +16,9 @@ module.exports = {
     'package.json'
   ],
 
-  // The Bun engine sidecar (npm run engine:build): a self-contained binary, and the same engine bundled into one
-  // file (dependencies pinned at build time) that electron/engineHost.js runs on the system Bun when a strategy
-  // plugin is configured (a compiled binary cannot resolve the plugin's own node_modules).
+  // The Bun engine sidecar (npm run engine:build): one self-contained binary.
   extraResources: [
-    { from: 'build/engine', to: 'engine', filter: ['neutron-engine', 'server.js'] }
+    { from: 'build/engine', to: 'engine', filter: ['neutron-engine'] }
   ],
 
   linux: {

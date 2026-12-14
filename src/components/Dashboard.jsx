@@ -24,11 +24,11 @@ function BestSpreadHint({ bySymbol, arbThreshold }) {
     return top;
   }, [bySymbol]);
 
-  if (!best) return <div style={{ color: 'var(--cream)', fontSize: '11px' }}>Waiting for price data...</div>;
+  if (!best) return <div style={{ color: 'var(--cream)', fontSize: '12px' }}>Waiting for price data...</div>;
 
   const needed = (arbThreshold + best.totalFees).toFixed(3);
   return (
-    <div style={{ color: 'var(--fg-2)', fontSize: '11px', lineHeight: '1.7' }}>
+    <div style={{ color: 'var(--fg-2)', fontSize: '12px', lineHeight: '1.7' }}>
       Best current spread: <span style={{ color: 'var(--fg-2)' }}>{best.symbol}</span>{' '}
       <span style={{ color: 'var(--gold)' }}>{best.lo.ex}</span>→<span style={{ color: 'var(--gold-lit)' }}>{best.hi.ex}</span>{' '}
       gross <span style={{ color: 'var(--fg-2)' }}>{best.grossPct.toFixed(3)}%</span>{' '}
@@ -98,23 +98,23 @@ export default function Dashboard({
     : status === 'STALE' ? 'var(--gold-lit)' : 'var(--red-lit)';
 
   return (
-    <div style={{ fontFamily: 'var(--mono)', fontSize: '12px', padding: '16px', color: 'var(--cream)', background: 'var(--obsidian)', minHeight: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid rgba(168, 130, 58, 0.2)', paddingBottom: '12px' }}>
+    <div style={{ fontFamily: 'var(--mono)', fontSize: '14px', padding: '16px', color: 'var(--cream)', background: 'var(--obsidian)', minHeight: '100%' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid var(--border-md)', paddingBottom: '12px' }}>
         <h1 style={{ margin: 0, color: 'var(--gold-lit)', fontSize: '16px', letterSpacing: '0.2em' }}>NEUTRON TERMINAL</h1>
-        <div style={{ display: 'flex', gap: '12px', fontSize: '11px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '12px', fontSize: '12px', alignItems: 'center' }}>
           <button onClick={onTogglePause} style={{
-            background: paused ? 'rgba(150, 35, 35, 0.22)' : 'var(--obsidian)', border: '1px solid rgba(168, 130, 58, 0.2)',
-            color: paused ? 'var(--red-lit)' : 'var(--fg-2)', padding: '4px 8px', borderRadius: '2px', cursor: 'pointer', fontSize: '10px',
+            background: paused ? 'rgba(150, 35, 35, 0.22)' : 'var(--obsidian)', border: '1px solid var(--border-md)',
+            color: paused ? 'var(--red-lit)' : 'var(--fg-2)', padding: '4px 8px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px',
           }}>
             {paused ? 'RESUME' : 'PAUSE'}
           </button>
           <button onClick={onToggleFeedMode} style={{
-            background: 'var(--obsidian)', border: '1px solid rgba(168, 130, 58, 0.2)', color: 'var(--fg-2)',
-            padding: '4px 8px', borderRadius: '2px', cursor: 'pointer', fontSize: '10px',
+            background: 'var(--obsidian)', border: '1px solid var(--border-md)', color: 'var(--fg-2)',
+            padding: '4px 8px', borderRadius: '2px', cursor: 'pointer', fontSize: '12px',
           }}>
             {feedMode === 'websocket' ? 'WS' : 'REST'}
           </button>
-          <span style={{ color: 'var(--fg-2)', fontSize: '10px' }}>MIN NET%</span>
+          <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>MIN NET%</span>
           <input
             type="number"
             min="0"
@@ -125,8 +125,8 @@ export default function Dashboard({
             onKeyDown={e => e.key === 'Enter' && commitThreshold()}
             style={{
               width: '52px', padding: '3px 5px', background: 'var(--obsidian)',
-              border: '1px solid rgba(168, 130, 58, 0.2)', color: 'var(--cream)', borderRadius: '2px',
-              fontSize: '11px', textAlign: 'center',
+              border: '1px solid var(--border-md)', color: 'var(--cream)', borderRadius: '2px',
+              fontSize: '12px', textAlign: 'center',
             }}
           />
           {latencyMs != null && !paused && (
@@ -136,7 +136,7 @@ export default function Dashboard({
             ● {paused ? 'PAUSED' : status}
           </span>
           {stale && lastUpdated && (
-            <span style={{ color: 'var(--gold-lit)', fontSize: '10px' }}>
+            <span style={{ color: 'var(--gold-lit)', fontSize: '12px' }}>
               cached {new Date(lastUpdated).toLocaleTimeString()}
             </span>
           )}
@@ -145,17 +145,17 @@ export default function Dashboard({
       </div>
 
       {paused && (
-        <div style={{ background: 'var(--obsidian)', border: '1px solid rgba(168, 130, 58, 0.2)', padding: '8px 12px', marginBottom: '16px', color: 'var(--gold-lit)', fontSize: '11px' }}>
+        <div style={{ background: 'var(--obsidian)', border: '1px solid var(--border-md)', padding: '8px 12px', marginBottom: '16px', color: 'var(--gold-lit)', fontSize: '12px' }}>
           Feed paused — data is frozen. Click RESUME to continue live updates.
         </div>
       )}
 
       <div style={{ marginBottom: '24px' }}>
-        <div style={{ color: 'var(--fg-2)', fontSize: '10px', letterSpacing: '1px', marginBottom: '8px' }}>LIVE PRICES — ALL EXCHANGES</div>
+        <div style={{ color: 'var(--fg-2)', fontSize: '12px', letterSpacing: '1px', marginBottom: '8px' }}>LIVE PRICES — ALL EXCHANGES</div>
         <div style={{ display: 'grid', gridTemplateColumns: '110px repeat(5, 1fr)', gap: '4px', marginBottom: '4px' }}>
-          <div style={{ color: 'var(--fg-2)', fontSize: '10px' }}>SYMBOL</div>
+          <div style={{ color: 'var(--fg-2)', fontSize: '12px' }}>SYMBOL</div>
           {EXCHANGES.map(ex => (
-            <div key={ex} style={{ color: 'var(--fg-2)', fontSize: '10px', textAlign: 'right', textTransform: 'uppercase' }}>{ex}</div>
+            <div key={ex} style={{ color: 'var(--fg-2)', fontSize: '12px', textAlign: 'right', textTransform: 'uppercase' }}>{ex}</div>
           ))}
         </div>
         {symbols.length === 0 ? (
@@ -166,7 +166,7 @@ export default function Dashboard({
           const minPrice = prices.length ? Math.min(...prices) : null;
           const maxPrice = prices.length ? Math.max(...prices) : null;
           return (
-            <div key={symbol} style={{ display: 'grid', gridTemplateColumns: '110px repeat(5, 1fr)', gap: '4px', padding: '6px 0', borderBottom: '1px solid rgba(168, 130, 58, 0.2)' }}>
+            <div key={symbol} style={{ display: 'grid', gridTemplateColumns: '110px repeat(5, 1fr)', gap: '4px', padding: '6px 0', borderBottom: '1px solid var(--border-md)' }}>
               <div style={{ color: 'var(--cream)' }}>{symbol}</div>
               {EXCHANGES.map(ex => {
                 const d = row[ex];
@@ -186,7 +186,7 @@ export default function Dashboard({
 
       {symbols.length > 0 && (
         <div style={{ marginBottom: '24px' }}>
-          <div style={{ color: 'var(--fg-2)', fontSize: '10px', letterSpacing: '1px', marginBottom: '8px' }}>CROSS-EXCHANGE SPREAD</div>
+          <div style={{ color: 'var(--fg-2)', fontSize: '12px', letterSpacing: '1px', marginBottom: '8px' }}>CROSS-EXCHANGE SPREAD</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '8px' }}>
             {symbols.map(symbol => {
               const row = bySymbol[symbol] || {};
@@ -202,16 +202,16 @@ export default function Dashboard({
               return (
                 <div key={symbol} style={{
                   background: 'var(--obsidian)',
-                  border: netPct >= arbThreshold ? '1px solid #00ff4455' : '1px solid rgba(168, 130, 58, 0.2)',
+                  border: netPct >= arbThreshold ? '1px solid #00ff4455' : '1px solid var(--border-md)',
                   borderRadius: '2px', padding: '10px'
                 }}>
                   <div style={{ color: 'var(--cream)', marginBottom: '4px', fontWeight: 'bold' }}>{symbol}</div>
-                  <div style={{ color: 'var(--fg-2)', fontSize: '11px' }}>Buy:  <span style={{ color: 'var(--cream)' }}>{lo.ex} ${fmt(lo.p, lo.p > 100 ? 2 : 4)}</span></div>
-                  <div style={{ color: 'var(--fg-2)', fontSize: '11px' }}>Sell: <span style={{ color: 'var(--cream)' }}>{hi.ex} ${fmt(hi.p, hi.p > 100 ? 2 : 4)}</span></div>
+                  <div style={{ color: 'var(--fg-2)', fontSize: '12px' }}>Buy:  <span style={{ color: 'var(--cream)' }}>{lo.ex} ${fmt(lo.p, lo.p > 100 ? 2 : 4)}</span></div>
+                  <div style={{ color: 'var(--fg-2)', fontSize: '12px' }}>Sell: <span style={{ color: 'var(--cream)' }}>{hi.ex} ${fmt(hi.p, hi.p > 100 ? 2 : 4)}</span></div>
                   <div style={{ marginTop: '6px', display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: 'var(--fg-2)', fontSize: '10px' }}>gross {pct(grossPct)}%</span>
-                    <span style={{ color: 'var(--fg-2)', fontSize: '10px' }}>fees {pct(buyFee + sellFee)}%</span>
-                    <span style={{ color: netColor, fontSize: '11px', fontWeight: 'bold' }}>
+                    <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>gross {pct(grossPct)}%</span>
+                    <span style={{ color: 'var(--fg-2)', fontSize: '12px' }}>fees {pct(buyFee + sellFee)}%</span>
+                    <span style={{ color: netColor, fontSize: '12px', fontWeight: 'bold' }}>
                       net {netPct >= 0 ? '+' : ''}{pct(netPct)}%
                     </span>
                   </div>
@@ -223,18 +223,18 @@ export default function Dashboard({
       )}
 
       <div>
-        <div style={{ color: 'var(--fg-2)', fontSize: '10px', letterSpacing: '1px', marginBottom: '8px' }}>
+        <div style={{ color: 'var(--fg-2)', fontSize: '12px', letterSpacing: '1px', marginBottom: '8px' }}>
           ARBITRAGE OPPORTUNITIES (NET ≥ {arbThreshold}%) {opportunities.length > 0 && <span style={{ color: 'var(--gold-lit)' }}>({opportunities.length})</span>}
         </div>
         {opportunities.length === 0 ? (
           <BestSpreadHint bySymbol={bySymbol} arbThreshold={arbThreshold} />
         ) : (
           <div>
-            <div style={{ display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr', gap: '8px', fontSize: '10px', color: 'var(--fg-2)', borderBottom: '1px solid rgba(168, 130, 58, 0.2)', paddingBottom: '4px', marginBottom: '4px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr', gap: '8px', fontSize: '12px', color: 'var(--fg-2)', borderBottom: '1px solid var(--border-md)', paddingBottom: '4px', marginBottom: '4px' }}>
               <span>SYMBOL</span><span>BUY</span><span>SELL</span><span>BUY $</span><span>SELL $</span><span>NET %</span>
             </div>
             {opportunities.map((opp) => (
-              <div key={`${opp.symbol}:${opp.buyExchange}:${opp.sellExchange}`} style={{ display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr', gap: '8px', fontSize: '11px', padding: '4px 0', borderBottom: '1px solid rgba(168, 130, 58, 0.2)' }}>
+              <div key={`${opp.symbol}:${opp.buyExchange}:${opp.sellExchange}`} style={{ display: 'grid', gridTemplateColumns: '100px 80px 80px 80px 80px 1fr', gap: '8px', fontSize: '12px', padding: '4px 0', borderBottom: '1px solid var(--border-md)' }}>
                 <span style={{ color: 'var(--cream)' }}>{opp.symbol}</span>
                 <span style={{ color: 'var(--gold)' }}>{opp.buyExchange}</span>
                 <span style={{ color: 'var(--gold-lit)' }}>{opp.sellExchange}</span>
