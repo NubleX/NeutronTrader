@@ -39,13 +39,13 @@
     "@vitejs/plugin-react": "^6.3.1",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
-    "electron": "^45.6.1",
+    "electron": "^45.8.1",
     "electron-builder": "^26.18.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react": "^7.37.5",
     "globals": "^17.15.0",
-    "rimraf": "^6.1.4",
-    "vite": "^8.4.1",
+    "rimraf": "^6.1.5",
+    "vite": "^8.4.4",
     "wait-on": "^9.5.1"
   },
   "overrides": {
